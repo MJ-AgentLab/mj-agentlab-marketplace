@@ -33,7 +33,7 @@ codex plugin list --json
 codex debug prompt-input '$diagram-kit:arch-diagram'
 ~~~
 
-上面固定已发布的五插件集合，各插件可按需独立安装。调用 `$diagram-kit:arch-diagram` 或请求“给这个仓库画架构图”；Communication 和 HTML 使用下文的显式入口。开发测试使用独立候选目录或精确 SHA；远端 develop 已在 #241 合并后恢复原 head32e32c5；后续受保护同步状态见[8.3.0 账本](docs/runbook/[RUNBOOK]_Marketplace_8_3_0_Release_Readiness.md)。
+上面固定已发布的五插件集合，各插件可按需独立安装。调用 `$diagram-kit:arch-diagram` 或请求“给这个仓库画架构图”；Communication 和 HTML 使用下文的显式入口。开发测试使用独立候选目录或精确 SHA；历史上，远端 develop 在 #241 合并后恢复原 head32e32c5，当时的同步记录见[8.3.0 账本](docs/runbook/[RUNBOOK]_Marketplace_8_3_0_Release_Readiness.md)。
 
 ~~~text
 codex plugin marketplace add MJ-AgentLab/mj-agentlab-marketplace --ref ae2754dbae2a9acaedf6965ecc4a7b3df7dadd64
@@ -81,17 +81,17 @@ Communication Kit0.1.1已随v8.3.5发布；插件与技能共用显示名“Comm
 
 ### Development
 
-本地单主线候选采用短期任务分支向 main 提 PR，保留现行保护和真实 CI。公开首推须确认精确候选。普通改动保持 VERSION，发布后不预升。分支和比较命令见 [贡献指南](CONTRIBUTING.md)。
+main 是唯一集成主线。短期任务分支向 main 提 PR，公开首推前由 Owner 确认精确候选。develop 只读保留历史。分支和比较命令见[贡献指南](CONTRIBUTING.md)，合并条件见[执行规范](docs/rule/[STANDARD]_AI_Engineering_Execution_HITL_Prompt.md#epic-and-pull-requests)。
 
-维护者从[项目定义](docs/PROJECT.md)了解当前范围，从[工程宪法](docs/CONSTITUTION.md)查决策责任。两份文档是 MGA 的本地接入稿，现行保护与发布条件继续适用。任务材料和规范见[文档索引](docs/INDEX.md)。
+维护者从[项目定义](docs/PROJECT.md)了解当前范围，从[工程宪法](docs/CONSTITUTION.md)查决策责任。任务材料和规范见[文档索引](docs/INDEX.md)。
 
-README badge 跟随当前 checkout 的 VERSION。默认安装固定已核验的 v8.3.5，见[8.3.5 账本](docs/runbook/[RUNBOOK]_Marketplace_8_3_5_Release_Readiness.md)。#305 同步与 #306 的 develop 预升记录见[MGA 实查](plans/MGA-marketplace-governance-alignment/PLAN.md)。8.3.6 尚未发布。
+README badge 跟随当前 checkout 的 VERSION。默认安装固定已核验的 v8.3.5，见[8.3.5 账本](docs/runbook/[RUNBOOK]_Marketplace_8_3_5_Release_Readiness.md)。#305 同步与 #306 的 develop 预升记录见[MGA 实查](plans/MGA-marketplace-governance-alignment/PLAN.md)。8.3.6 仅为历史预升，未发布。普通 PR 保持 VERSION，发布后不再预升。
 
 历史 Learning [8.2.0 Release](https://github.com/MJ-AgentLab/mj-agentlab-marketplace/releases/tag/v8.2.0) 于 2026-10-13 发布。#241 已将完整五包作为 v8.3.0 公开，Diagram 0.3.1、Learning Evidence 0.1.0、Explain 0.1.1、Communication 0.1.0、HTML 0.1.36 均保持实际版本。当时的同步与未发布补丁预升采用独立 PR 和实际门禁，见[8.3.0 账本](docs/runbook/[RUNBOOK]_Marketplace_8_3_0_Release_Readiness.md)。共用 Learning 脚本归属安装包，不依赖仓库过渡路径。
 
 20 个开发技能位于 .agents/skills；当前开发候选公开技能为 arch-diagram、pop-quiz、learning-record-check、glossary、concept、guide、site 和 communicate。pop-quiz、learning-record-check、guide、site 与 communicate 为显式入口；全量普通发现预期为三个技能，原生清单为八个；Communication 独装普通发现为零、原生清单为一个。十三组合安装、包内资源字节核对、实际 Python 回归与无 MCP 检查的执行结果单独记录。
 
-[Epic #222](https://github.com/MJ-AgentLab/mj-agentlab-marketplace/issues/222) 管理 Communication PR1–PR5。PR1–PR4 已交付，原四包 PR5 #237 关闭且未合并，由实际五包发布 #241 替代。发布身份与上线后安装已核实；历史规则审计 bypass 与空 reviews、限定客户端覆盖和后续维护分别记录。项目指令见 [AGENTS.md](AGENTS.md)，规范和历史见 [文档索引](docs/INDEX.md)，贡献见 [CONTRIBUTING.md](CONTRIBUTING.md)。代理运行 npm ci、npm run validate、npm test、npm run check:baseline-tools 和 npm run smoke:codex。后续合并仍要求当前 head 非作者批准、required checks 及已解决审查线程，不补写既有缺项通过。
+[Epic #222](https://github.com/MJ-AgentLab/mj-agentlab-marketplace/issues/222) 管理 Communication PR1–PR5。PR1–PR4 已交付，原四包 PR5 #237 关闭且未合并，由实际五包发布 #241 替代。发布身份与上线后安装已核实；历史规则审计 bypass 与空 reviews、限定客户端覆盖和后续维护分别记录。项目指令见 [AGENTS.md](AGENTS.md)，规范和历史见 [文档索引](docs/INDEX.md)，贡献见 [CONTRIBUTING.md](CONTRIBUTING.md)。代理运行 npm ci、npm run validate、npm test、npm run check:baseline-tools 和 npm run smoke:codex。历史批准缺项保留，正式发行另按[发布操作](docs/runbook/[RUNBOOK]_Release_Operations.md)核验。
 
 仓库主标与 D 插件图标遵循 [品牌规范](docs/rule/[STANDARD]_Brand_Identity.md)。新插件或图标修改可调用 `$mp-design-icon`，先展示候选再接入；当前批准与实际验收见 [记录](docs/runbook/[RUNBOOK]_Brand_Identity_Acceptance.md)。
 

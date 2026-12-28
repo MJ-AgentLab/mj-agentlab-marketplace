@@ -6,7 +6,7 @@ owner: marketplace-maintainers
 created: 2026-10-09
 updated: 2026-12-28
 state: active
-version: v3.4
+version: v3.5
 layer: canonical
 supersedes:
   - ../archive/[DEPRECATED]_[STANDARD]_Documentation_Framework_v2.0.md
@@ -27,7 +27,7 @@ supersedes:
 
 docs 普通文档及原制任务文档必需 `type/scope/summary/owner/created/updated/state/version/layer` 九字段，使用合法 YAML。layer 只允许 canonical 或 working。目录约束用途，不能由目录、更新时间或文件名推定接受与否。
 
-项目级正本固定为 `docs/PROJECT.md`、`docs/CONSTITUTION.md`，分别使用 project、constitution 类型及 canonical 层，彼此互链。根 README、AGENTS 和 docs/INDEX 直接链接两者。项目级正本首次接入为 draft，接受记录与实际生效范围另核。
+项目级正本固定为 `docs/PROJECT.md`、`docs/CONSTITUTION.md`，分别使用 project、constitution 类型及 canonical 层，彼此互链。根 README、AGENTS 和 docs/INDEX 直接链接两者。本仓两份项目正本首次接入时为 draft，现作为 active 入口维护。接受记录与实际生效范围另核。
 
 领域正本保留于 docs/rule、adr、guide、runbook、spec、postmortem，使用 `[TAG]_<Topic>.md`；原制独立 intent 位于 docs/intent，按[INTENT 规范](./[STANDARD]_AI_Engineering_Intent.md)使用 `[INTENT]_INT-YYYY-NNN_Topic.md`、十字段（九公共字段加 intent-id）及 canonical。PLAN/REPORT 是过程用途。docs/INDEX.md 与 docs/intent/INDEX.md 为保留名导航，亦带九字段。跨任务公共台账、长期问题记录可在所属领域保留 working，必填非空 `purpose` 说明用途/维护范围并由 owner 负责；正式复盘按长期用途维护于 postmortem。不能把整个 docs 树自动判为 canonical。
 
@@ -92,9 +92,9 @@ PLAN 保存范围/非目标、原意/接受来源、完整接受基线、顺序/
 
 ## §4.3.1 A6 / Check
 
-根 AGENTS.md 的 A/M 算同步，D/T 不算；三点 diff、NUL 路径解析与 shell:false 保持。检查器来自目标 base，PR 不自选。无实质同步时，title 的 [skip a6] 与当前 head SHA 非作者 OWNER/MEMBER/COLLABORATOR 最新 APPROVED review 同时成立，body 精确等于 A6 N/A confirmed。旧批准、撤销、作者自签或仅 token 不能开门；失败 fail closed。main 现行必需检查为 Validate Structure，A6 / Check 另在 main PR 与评审事件运行，缺少 base 检查器即失败，workflow YAML 仍来自 PR merge ref，独立审查是该层约束。
+根 AGENTS.md 的 A/M 算同步，D/T 不算；三点 diff、NUL 路径解析与 shell:false 保持。检查器来自目标 base，PR 不自选。无实质同步时，title 的 [skip a6] 与当前 head SHA 非作者 OWNER/MEMBER/COLLABORATOR 最新 APPROVED review 同时成立，body 精确等于 A6 N/A confirmed。旧批准、撤销、作者自签或仅 token 不能开门；失败 fail closed。`A6 / Check` 是 main 的四项必需检查之一，在 main PR 与评审事件运行。平台人工批准数为 0，A6 例外仍须上述签核。缺少 base 检查器即失败，workflow YAML 仍来自 PR merge ref，独立审查是该层约束。
 
-各批短期分支 PR 均保留内容检查与 A6 同步，合并按[执行规范](./[STANDARD]_AI_Engineering_Execution_HITL_Prompt.md)与实际保护执行。
+各批短期分支 PR 均保留内容检查与 A6 同步，合并按[执行规范](./[STANDARD]_AI_Engineering_Execution_HITL_Prompt.md#epic-and-pull-requests)与实际保护执行。
 
 ## Links, index and acceptance
 

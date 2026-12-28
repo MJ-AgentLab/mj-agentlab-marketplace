@@ -6,13 +6,13 @@ owner: marketplace-maintainers
 created: 2026-10-09
 updated: 2026-12-28
 state: active
-version: v2.11
+version: v2.12
 layer: canonical
 ---
 
 # [RUNBOOK] Release operations
 
-**单主线本地候选**　普通 PR 保持 VERSION，发布后不再回同步和预升。发行用独立短期分支向 main 提 PR，先按[版本指南](../guide/[GUIDE]_Version_Management.md)核验合并树和授权。main push 涉及 VERSION 可自动触发发行，显式 workflow_dispatch 可指定 release_sha。两条路径均保留 draft-first、原有身份和安装检查、停止及恢复条件。现行保护继续有效。下列各次发布的执行次序、批准、缺口与证据保留原时点，旧分支操作不适用于本候选。
+**现行发行流程**　普通 PR 保持 VERSION。发行用独立短期分支向 main 提 PR，按[版本指南](../guide/[GUIDE]_Version_Management.md)核验合并树，满足[主线门禁](../rule/[STANDARD]_AI_Engineering_Execution_HITL_Prompt.md#epic-and-pull-requests)。正式发行仍须当前 head 非作者批准、适用的客户端验收和明确发布授权。main push 涉及 VERSION 可自动触发发行，显式 `workflow_dispatch` 可指定 `release_sha`。两条路径均保留 draft-first、原有身份和安装检查、停止及恢复条件。develop 只读，发布后不再回同步或预升。下列各次发布的执行次序、批准、缺口与证据保留原时点。
 
 ## Actual PR303 publication and continuation
 
