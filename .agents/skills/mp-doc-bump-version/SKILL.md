@@ -9,7 +9,7 @@ description: "Use for marketplace or plugin version preparation / 版本更新: 
 
 历史 PR4 保持 market 8.1.2、Learning Evidence 0.1.0 / Diagram 0.3.1 / Explain 0.1.1；PR5 才准备已授权 8.2.0，公开 v8.1.1 仍为旧 Understanding。当时授权、分段入口和实际证据见 [新 ADR](../../../docs/adr/[ADR]_Learning_Evidence_Kit_Migration.md)及[验收账本](../../../docs/runbook/[RUNBOOK]_Learning_Evidence_Kit_Acceptance.md)。
 
-正式发布保留当前提交非作者批准、required checks、已解决审查线程和合格入口证据；延期项不写通过。main 是唯一集成主线，develop 只读，发布后不回同步或预升。普通 PR 保持 VERSION，已授权发行用 `node scripts/check-main-version.mjs <main完整SHA> <候选完整SHA>` 检查 main 差异、badge、CHANGELOG 和本地标签，另按[发布操作](../../../docs/runbook/[RUNBOOK]_Release_Operations.md)核对远端 tag/Release 和发布授权。learn-kit 和退出候选的 understanding-kit 不再 bump；CHANGELOG 保留历史段。
+正式发布保留当前提交非作者批准、required checks、已解决审查线程和合格入口证据；延期项不写通过。main 是唯一集成主线，develop 只读，发布后不回同步或预升。普通 PR 保持 VERSION，已授权发行用 `node scripts/check-main-version.mjs <main完整SHA> <候选完整SHA>` 检查 main 差异、badge、CHANGELOG 和本地标签，另按[执行规范的验证与发布要求](../../../docs/rule/[STANDARD]_AI_Engineering_Execution_HITL_Prompt.md#verification-and-release)核对远端 tag/Release 和发布授权。learn-kit 和退出候选的 understanding-kit 不再 bump；CHANGELOG 保留历史段。
 
 在已有授权范围内由代理执行操作，owner 负责未决事项。需要决定时给出 2–3 个选项、影响及有理由的推荐；必须等待的决定等待答复，推荐不构成批准。详见 [执行与决策规范](../../../docs/rule/[STANDARD]_AI_Engineering_Execution_HITL_Prompt.md)。
 
