@@ -6,7 +6,7 @@ owner: marketplace-maintainers
 created: 2026-10-09
 updated: 2026-12-28
 state: active
-version: v2.120
+version: v2.121
 layer: canonical
 ---
 
@@ -32,21 +32,37 @@ layer: canonical
 
 当前8.3.5/#303沿Owner后续授权合并HTML0.1.40修复及Communication0.1.1新名称/英文简介；完整actualdevelop150356及补丁4248纳入，未变验收复用，新增元数据/版本/闭包与最终head保护门禁独立。见[835当前账本](runbook/[RUNBOOK]_Marketplace_8_3_5_Release_Readiness.md#current-combined-release-scope)与[274唯一任务](../plans/274-html-learning-artifact/INDEX.md#current-combined835-release-preparation)。公开仍834，旧缺口/延期和原.37限定接受保留。下一步推荐完成新增检查/独审后更新同一#303，再核真实批准与发布身份。以下为原时点记录。
 
-## 工程任务与文档分层
-
 - [835修复发行准备](runbook/[RUNBOOK]_Marketplace_8_3_5_Release_Readiness.md)：同#274以实际302/.40修复为发布来源，保完整main ancestry与Issue299范围隔离。公开834、835候选/保护/公开/真实tag各分项；旧FAIL/UNKNOWN、批准缺口、D01延期与原.37限定接受保留。实际develop新验已通过；下一步推荐完成本轮发行候选检查及独立复核，提交唯一835→protectedmain，当前head真实批准/CI/线程/latestbase满足后正常合入。后继进度以Issue274及外部冻结回执为准。
 
-- [HTML learning artifact 原意 INT-2026-003](intent/[INTENT]_INT-2026-003_HTML_Learning_Artifact.md)、[#274任务入口](../plans/274-html-learning-artifact/INDEX.md)：同一HTML包显式site、包内方法/生成器/检查及约定Sites或本地交付；[扩展ADR](adr/[ADR]_HTML_Learning_Artifact_Extension.md)、[site SPEC](spec/[SPEC]_HTML_Learning_Artifact.md)、[使用指南](guide/[GUIDE]_HTML_Learning_Artifact.md)承接[本次B2/U2选择性统一](../plans/274-html-learning-artifact/[PLAN]_HTML_Learning_Artifact.md#selective-alignment-baseline)：关键未决按需Matt grilling/设计共识、可选主题、保护既有材料及独立目录产物。guide原字节、旧完整合同/核心ACCEPTED_LIMITED、历史FAIL/缺证和窗口DEFERRED保留；新增有限核验及未覆盖见同一REPORT，保护批准及Owner最终接受分别判断。
+## 工程任务与文档分层
 
-- [计划路径统一原意 INT-2026-002](intent/[INTENT]_INT-2026-002_Plans_Path_Unification.md)：Owner 已接受 B1 并授权实施；[#269 任务入口](../plans/269-plans-path-unification/INDEX.md)承接整合与旧路径兼容撤除，其他历史文档兼容不在范围。
+2026-12-28 按主 Issue 与后续决定核对六个原制目录。沿 INDEX 查来源清单，按 PLAN 核范围，按 REPORT 查当时结果。目录、原文与证据原位保留。后续决定按所指版本接续，历史失败、未覆盖项与批准缺口仍按原记录解释。
+
+### 已完成任务的原位历史归档
+
+| 已关闭的主任务 | 原始工作目录 | 收尾范围与证据 |
+|---|---|---|
+| [HTML Guide Kit #217](https://github.com/MJ-AgentLab/mj-agentlab-marketplace/issues/217) | [INDEX](../plans/217-html-guide-kit/INDEX.md) · [PLAN](../plans/217-html-guide-kit/[PLAN]_HTML_Guide_Kit.md) · [REPORT](../plans/217-html-guide-kit/[REPORT]_HTML_Guide_Kit.md) | 0.1.36 按调整后的工程范围收尾。目录事后整理 PR1 交付链，[43 项资源回执](../plans/217-html-guide-kit/evidence/pr1-resource-verification.json)仅覆盖原清单。自检题前提缺失与使用反馈转 [#239](https://github.com/MJ-AgentLab/mj-agentlab-marketplace/issues/239)。 |
+| [任务文档分层 #257](https://github.com/MJ-AgentLab/mj-agentlab-marketplace/issues/257) | [INDEX](../plans/257-task-documentation/INDEX.md) · [PLAN](../plans/257-task-documentation/[PLAN]_Task_Documentation.md) · [REPORT](../plans/257-task-documentation/[REPORT]_Task_Documentation.md) | [Q12](../plans/257-task-documentation/evidence/sources/owner-final-acceptance-q12.json) 接受文档机制与 HTML PR1 阅读试行，按需推广。[Q13](https://github.com/MJ-AgentLab/mj-agentlab-marketplace/issues/257#issuecomment-6257443714) 接受本次收尾。#258、#262 的批准缺口保留，接受范围不含 HTML 整体产品。 |
+
+### 开放任务的原路径接续
+
+开放状态本身不表示正在实施。恢复前从原 Issue 核对当期责任、剩余范围及授权。
+
+| 主任务 | 复用原目录 | 已交付或已接受 | 保留事项 |
+|---|---|---|---|
+| [Communication Kit #222](https://github.com/MJ-AgentLab/mj-agentlab-marketplace/issues/222) | [INDEX](../plans/222-communication-kit/INDEX.md) · [PLAN](../plans/222-communication-kit/[PLAN]_Communication_Kit.md) · [REPORT](../plans/222-communication-kit/[REPORT]_Communication_Kit.md) | 0.1.1 随市场 8.3.5 公开。原计划及捕获记录仅供恢复。 | CLI 部分通过、客户端和窗口覆盖有限，现实效果未测。最终接受与关闭另核。 |
+| [INTENT 机制 #263](https://github.com/MJ-AgentLab/mj-agentlab-marketplace/issues/263) | [INDEX](../plans/263-intent-mechanism/INDEX.md) · [PLAN](../plans/263-intent-mechanism/[PLAN]_Intent_Mechanism.md) · [REPORT](../plans/263-intent-mechanism/[REPORT]_Intent_Mechanism.md) | #264 交付核心。[后续接受决定](https://github.com/MJ-AgentLab/mj-agentlab-marketplace/issues/263#issuecomment-6259305438)覆盖核心与文档成品，保留整理稿的草稿状态。 | 原生未答窗口持续显示延期，长期效果未测，历史批准缺口保留。 |
+| [计划路径统一 #269](https://github.com/MJ-AgentLab/mj-agentlab-marketplace/issues/269) | [INDEX](../plans/269-plans-path-unification/INDEX.md) · [PLAN](../plans/269-plans-path-unification/[PLAN]_Plans_Path_Unification.md) · [REPORT](../plans/269-plans-path-unification/[REPORT]_Plans_Path_Unification.md) | [INT-2026-002](intent/[INTENT]_INT-2026-002_Plans_Path_Unification.md) 的 B1 已接受。#270 统一目录并撤除旧路径兼容，#273 已合入收尾记录。 | 原生未答窗口持续显示延期，Owner 最终成品接受待确认。其他历史兼容范围不变。 |
+| [HTML 学习制品 #274](https://github.com/MJ-AgentLab/mj-agentlab-marketplace/issues/274) | [INDEX](../plans/274-html-learning-artifact/INDEX.md) · [PLAN](../plans/274-html-learning-artifact/[PLAN]_HTML_Learning_Artifact.md) · [REPORT](../plans/274-html-learning-artifact/[REPORT]_HTML_Learning_Artifact.md) | HTML 0.1.40 已公开，#304–306 导航、同步和预升已收尾。8.3.6 未发布。 | 0.1.37 限定接受不外推。D01 等客户端验证延期，效果未测，全计划与最终接受仍待接续。 |
+
+### 原制规范、模板与历史依据
+
+原制任务按[分层与交付 ADR](adr/[ADR]_Task_Documentation_Layers_And_Delivery.md)、[文档框架](rule/[STANDARD]_Documentation_Framework.md)和[执行规范](rule/[STANDARD]_AI_Engineering_Execution_HITL_Prompt.md)使用 canonical/working 两层、九字段、稳定任务目录与主 PLAN/REPORT。草稿正本和完成过程材料保持各自层次；旧文档仅按[显式兼容范围](_meta/document-layer-compatibility.json)渐进接入，不能推定全量完成。
 
 - [INTENT 规范](rule/[STANDARD]_AI_Engineering_Intent.md)、[新增 ADR](adr/[ADR]_Intent_Mechanism_Addition.md)、[原制独立正本索引](intent/INDEX.md)与[原制模板](_templates/TEMPLATE_INTENT.md)：分层唯一原意、完整接受基线、稳定身份及工程覆盖；简单明确任务继续 Issue 原意区。
-- [INTENT 任务入口 #263](../plans/263-intent-mechanism/INDEX.md)：完整来源与实际实施/验收；严格窗口、历史缺证和 Owner 最终接受分别登记，不由文档状态推定通过。
-
-[任务入口 #257](../plans/257-task-documentation/INDEX.md)导航本次规范、模板、技能/Harness 适配与 HTML PR1 有界试行；[Epic #257](https://github.com/MJ-AgentLab/mj-agentlab-marketplace/issues/257)为进度正本。原制任务按[分层与交付 ADR](adr/[ADR]_Task_Documentation_Layers_And_Delivery.md)、[文档框架](rule/[STANDARD]_Documentation_Framework.md)和[执行规范](rule/[STANDARD]_AI_Engineering_Execution_HITL_Prompt.md)使用 canonical/working 两层、九字段、稳定任务目录与主 PLAN/REPORT。草稿正本和完成过程材料保持各自层次；旧文档仅按[显式兼容范围](_meta/document-layer-compatibility.json)渐进接入，不能推定全量完成。
-
 - 原制任务接续用 [TASK INDEX 模板](_templates/TEMPLATE_TASK_INDEX.md)、[PLAN 模板](_templates/TEMPLATE_PLAN.md)、[REPORT 模板](_templates/TEMPLATE_REPORT.md)
-- [HTML 任务入口 #217](../plans/217-html-guide-kit/INDEX.md)：仅限定 PR1 历史交付链的有界试行，区分原合同、当时证据和当前 #239 交接；不追认历史缺证或恢复产品复测。
+- [HTML 学习制品原意 INT-2026-003](intent/[INTENT]_INT-2026-003_HTML_Learning_Artifact.md) · [扩展 ADR](adr/[ADR]_HTML_Learning_Artifact_Extension.md) · [site SPEC](spec/[SPEC]_HTML_Learning_Artifact.md) · [使用指南](guide/[GUIDE]_HTML_Learning_Artifact.md) · [B2/U2 选择性统一基线](../plans/274-html-learning-artifact/[PLAN]_HTML_Learning_Artifact.md#selective-alignment-baseline)
 - 历史 [Documentation Framework v2.0](archive/[DEPRECATED]_[STANDARD]_Documentation_Framework_v2.0.md)、[AI Execution v2.1](archive/[DEPRECATED]_[STANDARD]_AI_Engineering_Execution_HITL_Prompt_v2.1.md)与[Git 来源账本](archive/history-sources.json)
 
 下方历史阶段保持原范围和事实；任务完成不触发再次搬迁。
@@ -203,7 +219,6 @@ Communication PR4同步验收证据和实际发布基线，见[验收记录§6](
 
 Owner Q3已确认Communication正式发行仅为Learning已公开三包加Communication（四包六技能），HTML保留develop另发；开发集成五包七技能，两个集合各自精确验证。
 
-- [Communication 任务入口 #222](../plans/222-communication-kit/INDEX.md)：唯一主 PLAN、主 REPORT 和固定原稿/捕获来源；历史原件只供恢复，不作为并行计划入口。
 - [Communication Kit 新增决定](adr/[ADR]_Communication_Kit_Addition.md)
 - [Communicate 行为契约](spec/[SPEC]_Communication_Communicate.md)
 - [Communication Kit 使用指南](guide/[GUIDE]_Communication_Communicate.md)
