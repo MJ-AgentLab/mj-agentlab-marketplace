@@ -125,6 +125,54 @@ for (const [file, from, to, expected] of [
   bad(root, expected);
 });
 
+for (const [kind, wrap] of [
+  ["indented", line => "    " + line],
+  ["tab-indented", line => "\t" + line],
+  ["quoted indented", line => ">     " + line],
+  ["quoted fenced", line => "> ```md\n> " + line + "\n> ```"],
+  ["nested quoted fenced", line => "> > ~~~\n> > " + line + "\n> > ~~~"],
+]) {
+  test("work navigation cannot come from " + kind + " code", t => {
+    const { root } = workFixture(t), file = WORK + "/DESIGN.md";
+    const nav = fs.readFileSync(path.join(root, file), "utf8").split(/\r?\n/).find(line => line.startsWith("[主任务]"));
+    replace(root, file, nav, wrap(nav));
+    bad(root, /stable tracking URL in work introduction/);
+  });
+  test("root navigation cannot come from " + kind + " code", t => {
+    const { root } = workFixture(t);
+    write(root, "README.md", wrap(fs.readFileSync(path.join(root, "README.md"), "utf8")));
+    bad(root, /README.md must link docs\/PROJECT.md/);
+  });
+}
+
+test("ordinary and quoted navigation remain visible outside code blocks", t => {
+  const { root } = workFixture(t), file = WORK + "/DESIGN.md";
+  const nav = fs.readFileSync(path.join(root, file), "utf8").split(/\r?\n/).find(line => line.startsWith("[主任务]"));
+  replace(root, file, nav, "> ```\n> [示例](missing.md)\n> ```\n> " + nav);
+  const readme = fs.readFileSync(path.join(root, "README.md"), "utf8");
+  write(root, "README.md", "> ~~~\n> [示例](missing.md)\n" + readme);
+  assert.deepEqual(validateDocumentation(root).errors, []);
+  write(root, "README.md", "    [示例](missing.md)\n\n> > " + readme);
+  assert.deepEqual(validateDocumentation(root).errors, []);
+});
+
+for (const [fragment, valid] of [["发布-version", true], ["发布-code", false]]) {
+  test("heading anchors use inline code text: " + fragment, t => {
+    const { root } = workFixture(t);
+    fs.appendFileSync(path.join(root, WORK, "PLAN.md"), "\n## 发布 `VERSION`\n\n`[示例](missing.md)`\n");
+    replace(root, WORK + "/DESIGN.md", "(PLAN.md)", "(PLAN.md#" + fragment + ")");
+    if (valid) assert.deepEqual(validateDocumentation(root).errors, []);
+    else bad(root, /missing heading/);
+  });
+}
+
+test("inline code in headings supplies no work navigation", t => {
+  const { root } = workFixture(t), file = WORK + "/DESIGN.md";
+  replace(root, file, "[计划](PLAN.md)", "");
+  replace(root, file, "# R17", "# R17 `[计划](PLAN.md)`");
+  bad(root, /missing sibling link: PLAN/);
+});
+
 test("project documents retain their canonical roles and real root navigation", t => {
   const { root } = workFixture(t);
   replace(root, WORK + "/INTENT.md", "../../docs/PROJECT.md", "../../README.md");

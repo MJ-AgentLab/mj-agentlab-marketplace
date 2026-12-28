@@ -214,19 +214,37 @@ function trackingUrl(value) {
   return new RegExp(`^(?:codex:\/\/threads\/|https:\/\/chatgpt\\.com\/c\/)${uuid}$`, "i").test(value);
 }
 
-// Work records have no YAML. Require visible prose and a common introduction
-// even when the accepted input (including its H1) follows a registration note.
-function visibleText(body) {
-  let fence;
-  return body.split(/\r?\n/).map(line => {
+// A fence belongs to its containing quote. Leaving that quote also ends
+// an unclosed fence, and a deeper quoted marker cannot close an outer fence.
+function proseBlocks(body) {
+  let fence, paragraphDepth;
+  return body.split(/\r?\n/).map(raw => {
+    let line = raw, depth = 0;
+    while (/^ {0,3}>/.test(line)) {
+      line = line.replace(/^ {0,3}>[ \t]?/, "");
+      depth++;
+    }
+    if (fence && depth < fence.depth) fence = undefined;
     const mark = line.match(/^ {0,3}(`{3,}|~{3,})(.*)$/);
     if (fence) {
-      if (mark && mark[1].startsWith(fence) && !mark[2].trim()) fence = undefined;
+      if (depth === fence.depth && mark && mark[1].startsWith(fence.marker) && !mark[2].trim()) fence = undefined;
       return "";
     }
-    if (mark) { fence = mark[1]; return ""; }
-    return line.replace(/(`+).*?\1/g, "CODE");
+    if (mark) {
+      fence = { depth, marker: mark[1] };
+      paragraphDepth = undefined;
+      return "";
+    }
+    // Four columns cannot start an indented code block inside a paragraph.
+    if (/^(?: {4}| {0,3}\t)/.test(line) && depth !== paragraphDepth) return "";
+    paragraphDepth = !line.trim() || /^ {0,3}#{1,6}(?:[ \t]|$)/.test(line) ? undefined : depth;
+    return raw;
   }).join("\n").replace(/<!--[\s\S]*?(?:-->|$)/g, "");
+}
+function visibleText(body) {
+  // Hide code spans only from link extraction. A heading's rendered text
+  // includes its code span contents, so anchor generation uses proseBlocks.
+  return proseBlocks(body).replace(/(?<!`)(`+)(?!`).*?(?<!`)\1(?!`)/g, "CODE");
 }
 function documentSections(text, id) {
   const titles = [...text.matchAll(/^# [ \t]*(\S.*)$/gm)];
@@ -253,7 +271,7 @@ function checkedTarget(root, relative, value) {
     if (!(target ?? relative).endsWith(".md")) throw new Error("expected Markdown heading: " + value);
     const file = documentResource(root, target ?? relative);
     const anchors = new Set();
-    for (const heading of visibleText(fs.readFileSync(file, "utf8")).matchAll(/^ {0,3}#{1,6}[ \t]+(.+)$/gm)) {
+    for (const heading of proseBlocks(fs.readFileSync(file, "utf8")).matchAll(/^ {0,3}#{1,6}[ \t]+(.+)$/gm)) {
       const base = heading[1].replace(/[ \t]+#+[ \t]*$/, "").trim().toLowerCase().replace(/[^\p{L}\p{M}\p{N}_ -]/gu, "").replaceAll(" ", "-");
       let anchor = base;
       for (let i = 1; anchors.has(anchor); i++) anchor = base + "-" + i;
