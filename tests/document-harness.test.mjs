@@ -173,6 +173,43 @@ test("inline code in headings supplies no work navigation", t => {
   bad(root, /missing sibling link: PLAN/);
 });
 
+for (const ticks of ["`", "``", "```"]) {
+  test("multiline code cannot supply PLAN navigation with " + ticks.length + " backticks", t => {
+    const { root } = workFixture(t);
+    const sample = ticks + "sample\n[计划](PLAN.md)\nend" + ticks;
+    replace(root, WORK + "/DESIGN.md", "[计划](PLAN.md)", sample);
+    bad(root, /missing sibling link: PLAN/);
+  });
+  test("multiline code keeps real links on both sides with " + ticks.length + " backticks", t => {
+    const { root } = workFixture(t);
+    const sample = ticks + "sample\n[示例](missing.md)\nend" + ticks;
+    replace(root, WORK + "/DESIGN.md", "[计划](PLAN.md)", sample + " [计划](PLAN.md)");
+    assert.deepEqual(validateDocumentation(root).errors, []);
+  });
+}
+
+test("multiline code requires matching runs in the same paragraph", t => {
+  const { root } = workFixture(t), file = WORK + "/DESIGN.md";
+  const link = "[计划](PLAN.md)";
+  for (const sample of ["`open\n\n" + link + "\nclose`", "``open\n  \n" + link + "\nclose``",
+    "`open\n" + link + "\nclose``", "`open\n\n> " + link + "\n>\n> close`"]) {
+    replace(root, file, link, sample);
+    assert.deepEqual(validateDocumentation(root).errors, [], sample);
+    replace(root, file, sample, link);
+  }
+  replace(root, file, link, "``a ` literal\n" + link + "\n` b``");
+  bad(root, /missing sibling link: PLAN/);
+});
+
+test("multiline code in quoted root navigation cannot satisfy project links", t => {
+  const { root } = workFixture(t);
+  const nav = fs.readFileSync(path.join(root, "README.md"), "utf8");
+  write(root, "README.md", "> ``sample\n> " + nav + "\n> end``");
+  bad(root, /README.md must link docs\/PROJECT.md/);
+  write(root, "README.md", "> ``sample\n>\n> " + nav + "\n> end``");
+  assert.deepEqual(validateDocumentation(root).errors, []);
+});
+
 test("project documents retain their canonical roles and real root navigation", t => {
   const { root } = workFixture(t);
   replace(root, WORK + "/INTENT.md", "../../docs/PROJECT.md", "../../README.md");

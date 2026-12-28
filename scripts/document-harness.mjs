@@ -242,9 +242,22 @@ function proseBlocks(body) {
   }).join("\n").replace(/<!--[\s\S]*?(?:-->|$)/g, "");
 }
 function visibleText(body) {
-  // Hide code spans only from link extraction. A heading's rendered text
-  // includes its code span contents, so anchor generation uses proseBlocks.
-  return proseBlocks(body).replace(/(?<!`)(`+)(?!`).*?(?<!`)\1(?!`)/g, "CODE");
+  // Code spans can cross soft line breaks, but never a paragraph boundary.
+  // Keep the original text for heading anchors in proseBlocks.
+  const blocks = [];
+  let paragraphDepth;
+  for (const line of proseBlocks(body).split("\n")) {
+    const [, prefix, content] = line.match(/^((?: {0,3}>[ \t]?)*)(.*)$/);
+    const depth = prefix.split(">").length - 1;
+    const separate = !content.trim() || /^ {0,3}#{1,6}(?:[ \t]|$)/.test(content);
+    if (separate || depth !== paragraphDepth || /^ {0,3}(?:[-+*]|\d{1,9}[.)])[ \t]/.test(content)) {
+      blocks.push(line);
+    } else {
+      blocks[blocks.length - 1] += "\n" + line;
+    }
+    paragraphDepth = separate ? undefined : depth;
+  }
+  return blocks.map(block => block.replace(/(?<!`)(`+)(?!`).*?(?<!`)\1(?!`)/gs, "CODE")).join("\n");
 }
 function documentSections(text, id) {
   const titles = [...text.matchAll(/^# [ \t]*(\S.*)$/gm)];
