@@ -4,15 +4,17 @@ scope: marketplace
 summary: "Canonical INTENT originals and stable identities"
 owner: marketplace-maintainers
 created: 2026-10-19
-updated: 2026-10-20
+updated: 2026-12-28
 state: active
-version: v1.6
+version: v1.7
 layer: canonical
 ---
 
 # INTENT originals
 
-按[INTENT 规范](../rule/[STANDARD]_AI_Engineering_Intent.md)维护独立原意正本；[模板](../_templates/TEMPLATE_INTENT.md)用于新建。简单明确的单任务使用 Issue 原意区。序号先核查当前目录及归档的全部身份，退役/归档不释放编号。
+本表登记原制独立 INTENT。新 Work ID 的任务原意从 [PROJECT](../PROJECT.md) 及[工作文档模板](../_templates/TEMPLATE_WORK.md)进入，已有原意仍直接引用。
+
+按[INTENT 规范](../rule/[STANDARD]_AI_Engineering_Intent.md)维护独立原意正本；[模板](../_templates/TEMPLATE_INTENT.md)用于本集合。简单明确的单任务使用 Issue 原意区。序号先核查当前目录及归档的全部身份，退役/归档不释放编号。
 
 | 稳定 ID | 正本 | 生命周期 | 接受来源及边界 |
 |---|---|---|---|

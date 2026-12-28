@@ -17,10 +17,8 @@
 //     mention `uv tool install` / `--force` / bare `$three-views` in *negation* prose ("do NOT use
 //     …"), which must stay allowed.
 //
-// Deliberately NOT coupled to `VERSION`: this repo pre-bumps `develop` one patch ahead of the
-// released CHANGELOG (see [ADR]_Develop_PreBump_Adoption), so `VERSION` and the newest CHANGELOG
-// section legitimately disagree on `develop` and agree only on `main`. Asserting they match would
-// fail on `develop` in the normal steady state.
+// Historical disclosures survive later releases. Version changes and the current
+// release notes are checked separately by scripts/check-main-version.mjs.
 
 import { test } from "node:test";
 import assert from "node:assert/strict";
@@ -31,6 +29,20 @@ import { RUNTIME_PLUGINS } from "../scripts/validate-portable.mjs";
 
 const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const read = (rel) => fs.readFileSync(path.join(repoRoot, rel), "utf8");
+
+test("planning, authoring, validation and PR checklists distinguish both task formats", () => {
+  for (const file of [
+    ...["flow-plan", "doc-author", "doc-validate"].map(name => ".agents/skills/mp-" + name + "/SKILL.md"),
+    ".github/PULL_REQUEST_TEMPLATE.md", ".github/PULL_REQUEST_TEMPLATE/documentation.md",
+  ]) {
+    const text = read(file);
+    for (const term of ["Work ID", "INTENT", "DESIGN", "PLAN", "REPORT", "原制", "INDEX"]) {
+      assert.ok(text.includes(term), file + " missing " + term);
+    }
+    assert.match(text, /不(?:加|套)原制 YAML 或 INDEX/, file);
+    assert.match(text, /原制[^\n。]*INDEX[^\n。]*PLAN/, file);
+  }
+});
 
 /** All fenced code blocks: [{ lang, code, lines }]. */
 function fences(text) {

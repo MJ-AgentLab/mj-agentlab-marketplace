@@ -13,7 +13,7 @@ const AsyncFunction = Object.getPrototypeOf(async function () {}).constructor;
 const executeInline = new AsyncFunction("github", "context", "core", "require", "process", script);
 const require = createRequire(import.meta.url);
 const A = "a".repeat(40), B = "b".repeat(40), C = "c".repeat(40), D = "d".repeat(40);
-const repoId = 1183002256, branch = "codex/issue-245-cancel";
+const repoId = 1183002256, branch = "feature/245-cancel";
 const hash = text => crypto.createHash("sha256").update(text).digest("hex");
 const apiError = (status, message = "API failure") => Object.assign(new Error(message), { status });
 function content(text = source) {
@@ -22,15 +22,15 @@ function content(text = source) {
     content: bytes.toString("base64") + "\n", sha: crypto.createHash("sha1").update(`blob ${bytes.length}\0`).update(bytes).digest("hex") };
 }
 function association(head = B, changes = {}) {
-  return { number: 249, head: { ref: branch, sha: head, repo: { id: repoId } }, base: { ref: "develop", sha: C, repo: { id: repoId } }, ...changes };
+  return { number: 249, head: { ref: branch, sha: head, repo: { id: repoId } }, base: { ref: "main", sha: C, repo: { id: repoId } }, ...changes };
 }
 function run(id = 200, number = 20, head = B, changes = {}) {
   return { id, workflow_id: 247197116, run_number: number, run_attempt: 1, event: "pull_request", repository: { id: repoId },
     head_repository: { id: repoId }, path: ".github/workflows/ci.yml", head_branch: branch, head_sha: head, status: "in_progress", conclusion: null,
-    display_title: `ci-v1|event=pull_request|pr=249|repo=${repoId}|headrepo=${repoId}|head=${head}|baserepo=${repoId}|base=${C}|target=develop`, pull_requests: [], ...changes };
+    display_title: `ci-v1|event=pull_request|pr=249|repo=${repoId}|headrepo=${repoId}|head=${head}|baserepo=${repoId}|base=${C}|target=main`, pull_requests: [], ...changes };
 }
 function scenario({ current = run(), candidates = [run(100, 19, A)], liveHead = B, override = {} } = {}) {
-  const live = { number: 249, state: "open", head: { sha: liveHead, ref: branch, repo: { id: repoId } }, base: { sha: C, ref: "develop", repo: { id: repoId } } };
+  const live = { number: 249, state: "open", head: { sha: liveHead, ref: branch, repo: { id: repoId } }, base: { sha: C, ref: "main", repo: { id: repoId } } };
   const context = { eventName: "pull_request", runId: current.id, repo: { owner: "MJ-AgentLab", repo: "mj-agentlab-marketplace" },
     payload: { repository: { id: repoId }, pull_request: structuredClone({ ...live, head: { ...live.head, sha: current.head_sha } }) } };
   const calls = [], logs = [], runs = new Map([current, ...candidates].map(item => [item.id, item]));
@@ -52,14 +52,14 @@ const cancelled = s => s.calls.filter(([op]) => op === "cancel").map(([, input])
 
 test("the read-only dedup wrapper preserves the independent cancel job and complete merged CI", () => {
   assert.equal(workflow.name, "CI — Validate Plugin Structure");
-  assert.equal(hash(JSON.stringify(workflow.on)), "fbfd5fce8bbf8dee3a155c68735b005fd8358e4384884b5b361c506765331e68");
-  assert.equal(hash(JSON.stringify(workflow.jobs.validate)), "8173b3512724ea21c81ed5607656be141a0d72f520a3854708b047da010eaa12");
+  assert.equal(hash(JSON.stringify(workflow.on)), "7e0ad40bc8f18bf0ce310a15770ba07450d23ba79e89bd98ee5eafb15be69474");
+  assert.equal(hash(JSON.stringify(workflow.jobs.validate)), "d2683a17412414d12a6d83fa40fa5deb60ac4169c3beea49a89eebc1b72a1ced");
   const { needs, if: matrixIf, ...completeMatrix } = workflow.jobs["codex-compat"];
   assert.equal(hash(JSON.stringify(completeMatrix)), "fff03f9a2af52569280023e4c4c827ac841b5418de1ae755ee990ed07ab5d77d");
   assert.equal(needs, "deduplicate-push");
   const wrapper = "    needs: deduplicate-push\n    if: >-\n      !cancelled() && (github.event_name != 'push' || needs.deduplicate-push.result != 'success' || needs.deduplicate-push.outputs.skip_push != 'true')\n";
   assert.equal(matrixIf, "!cancelled() && (github.event_name != 'push' || needs.deduplicate-push.result != 'success' || needs.deduplicate-push.outputs.skip_push != 'true')");
-  assert.equal(hash(source.slice(source.indexOf("  validate:")).replace(/\r\n/g, "\n").replace(wrapper, "")), "2fb059b2b536215e6c8015128cfec5ac1765edd7d23c919fc8719ead5d23fa6f");
+  assert.equal(hash(source.slice(source.indexOf("  validate:")).replace(/\r\n/g, "\n").replace(wrapper, "")), "3688668062b6ca18d135cb8781be75777198f23ef0bbdf732318d04cefb4fcb5");
   assert.deepEqual(Object.keys(workflow.jobs), ["cancel-superseded", "deduplicate-push", "validate", "codex-compat"]);
   assert.equal(workflow.concurrency, undefined); assert.equal(workflow.permissions, undefined); assert.equal(job.needs, undefined);
   assert.deepEqual(job.permissions, { actions: "write", "pull-requests": "read", contents: "read" });
@@ -70,19 +70,17 @@ test("the read-only dedup wrapper preserves the independent cancel job and compl
   assert.equal(workflow["run-name"], `ci-v1|event=${expression("github.event_name")}|pr=${expression("github.event.pull_request.number || 0")}|repo=${expression("github.repository_id")}|headrepo=${expression("github.event.pull_request.head.repo.id || github.repository_id")}|head=${expression("github.event.pull_request.head.sha || github.sha")}|baserepo=${expression("github.event.pull_request.base.repo.id || github.repository_id")}|base=${expression("github.event.pull_request.base.sha || github.sha")}|target=${expression("github.event.pull_request.base.ref || '-'")}`);
 });
 
-test("internal integration targets retain exact same-PR superseded-run proofs and fork isolation", async () => {
-  const target = "codex/task.documentation/batch-1", old = run(100, 19, A), current = run();
-  for (const candidate of [old, current]) candidate.display_title = candidate.display_title.replace("target=develop", `target=${target}`);
-  const s = scenario({ current, candidates: [old] });
-  s.live.base.ref = target; s.context.payload.pull_request.base.ref = target;
-  await s.execute(); assert.deepEqual(cancelled(s), [100]);
-  const fork = scenario({ current, candidates: [old] });
-  fork.live.base.ref = target; fork.context.payload.pull_request.base.ref = target;
+test("even matching markers cannot authorize cancellation for retired PR targets", async () => {
+  for (const target of ["develop", "codex/task.documentation/batch-1"]) {
+    const old = run(100, 19, A), current = run();
+    for (const candidate of [old, current]) candidate.display_title = candidate.display_title.replace("target=main", "target=" + target);
+    const s = scenario({ current, candidates: [old] });
+    s.live.base.ref = target; s.context.payload.pull_request.base.ref = target;
+    await s.execute(); assert.deepEqual(cancelled(s), []);
+  }
+  const fork = scenario({ candidates: [run(100, 19, A)] });
   fork.context.payload.pull_request.head.repo.id = 2;
   await fork.execute(); assert.deepEqual(cancelled(fork), []);
-  const mismatch = scenario({ current, candidates: [{ ...old, display_title: old.display_title.replace("task.documentation", "taskXdocumentation") }] });
-  mismatch.live.base.ref = target; mismatch.context.payload.pull_request.base.ref = target;
-  await mismatch.execute(); assert.deepEqual(cancelled(mismatch), []);
 });
 
 test("only older obsolete same-PR queued/in-progress targets receive requests", async () => {
@@ -126,7 +124,7 @@ test("other PR/workflow/repository/branch/base markers and unknown fields remain
   const title = run(100, 19, A).display_title;
   const changes = [{ display_title: title.replace("pr=249", "pr=250") }, { workflow_id: 99 }, { event: "push" },
     { head_repository: { id: 2 } }, { repository: { id: 2 } }, { head_branch: "other" }, { path: ".github/workflows/a6.yml" },
-    { display_title: title.replace("target=develop", "target=main") }, { display_title: "user PR title" },
+    { display_title: title.replace("target=main", "target=develop") }, { display_title: "user PR title" },
     { display_title: title.replace("pr=249", "pr=0249") }, { run_attempt: null }];
   for (const change of changes) { const s = scenario({ candidates: [run(100, 19, A, change)] }); await s.execute(); assert.deepEqual(cancelled(s), [], JSON.stringify(change)); }
 });
@@ -146,7 +144,7 @@ test("a nonempty REST association cannot contradict marker identity or fresh PR 
   const valid = association();
   const contradictory = [{ ...valid, number: 250 }, { ...valid, head: { ...valid.head, ref: "other" } },
     { ...valid, head: { ...valid.head, repo: { id: 2 } } }, { ...valid, head: { ...valid.head, sha: D } },
-    { ...valid, base: { ...valid.base, ref: "main" } }, { ...valid, base: { ...valid.base, repo: { id: 2 } } },
+    { ...valid, base: { ...valid.base, ref: "develop" } }, { ...valid, base: { ...valid.base, repo: { id: 2 } } },
     { ...valid, base: { ...valid.base, sha: D } }];
   for (const item of contradictory) { const s = scenario({ candidates: [run(100, 19, A, { pull_requests: [item] })] }); await s.execute(); assert.deepEqual(cancelled(s), []); }
   const multiple = scenario({ candidates: [run(100, 19, A, { pull_requests: [valid, association(B, { number: 250 })] })] });
@@ -173,13 +171,13 @@ test("historical run SHA stays fixed while its REST association follows the fres
 });
 test("historical marker base stays fixed while association base follows the fresh PR base", async () => {
   const current = run(200, 20, B, { display_title: run().display_title.replace(`base=${C}`, `base=${D}`) });
-  const linked = association(B, { base: { ref: "develop", sha: D, repo: { id: repoId } } });
+  const linked = association(B, { base: { ref: "main", sha: D, repo: { id: repoId } } });
   const s = scenario({ current, candidates: [run(100, 19, A, { pull_requests: [linked] })] });
   s.live.base.sha = D; s.context.payload.pull_request.base.sha = D;
   const report = await s.execute(); assert.deepEqual(cancelled(s), [100]); assert.equal(report.cancellationRequests[0].headSha, A);
 });
 test("a stale controller with current dynamic association SHAs can only cancel its own original attempt", async () => {
-  const linked = association(B, { base: { ref: "develop", sha: D, repo: { id: repoId } } });
+  const linked = association(B, { base: { ref: "main", sha: D, repo: { id: repoId } } });
   const s = scenario({ current: run(300, 30, A, { pull_requests: [linked] }), liveHead: B });
   s.live.base.sha = D; // The original event/marker base snapshot remains C.
   const report = await s.execute(); assert.deepEqual(cancelled(s), [300]);
@@ -187,7 +185,7 @@ test("a stale controller with current dynamic association SHAs can only cancel i
   assert.equal(report.cancellationRequests[0].headSha, A); assert.equal(s.calls.some(([op]) => op === "list"), false);
 });
 test("association SHAs different from the fresh PR are rejected even if they match historical snapshots", async () => {
-  for (const linked of [association(A), association(B, { base: { ref: "develop", sha: D, repo: { id: repoId } } })]) {
+  for (const linked of [association(A), association(B, { base: { ref: "main", sha: D, repo: { id: repoId } } })]) {
     const target = scenario({ candidates: [run(100, 19, A, { pull_requests: [linked] })] });
     await target.execute(); assert.deepEqual(cancelled(target), []);
     const controller = scenario({ current: run(200, 20, B, { pull_requests: [linked] }) });

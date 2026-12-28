@@ -1,10 +1,21 @@
 # Contributing
 
-在独立 worktree 和 codex/ 任务分支实施，main/develop 通过 PR。已授权编辑、测试、提交、推送和 PR 由代理执行，owner 只负责未决决定；[AI 工程规范](docs/rule/[STANDARD]_AI_Engineering_Execution_HITL_Prompt.md) 是权威规则。
+先核[项目范围](docs/PROJECT.md)、[决策责任](docs/CONSTITUTION.md)及[工程执行规范](docs/rule/[STANDARD]_AI_Engineering_Execution_HITL_Prompt.md)。在独立 worktree 和任务分支实施。MGA 的单主线方案尚未生效，main/develop 仍按真实保护走 PR。编辑、提交和对外操作各按实际授权执行。
+
+## 单主线候选
+
+- 先运行 `git fetch origin refs/heads/main:refs/remotes/origin/main` 并核对 SHA。失败就停止依赖该基准的操作。从该提交创建独立工作树，默认 `feature/<Issue>-<slug>`，修复、文档和维护也可用 `fix/`、`docs/`、`chore/`，均带 Issue 编号和小写短横线描述。
+- 用 `bash scripts/validate-commits.sh` 或 `pwsh ./scripts/validate-commits.ps1` 检查 `refs/remotes/origin/main..HEAD`。用 `node scripts/check-main-version.mjs <main完整SHA> <候选完整SHA>` 预检版本。普通任务不改 VERSION，不预升。
+- 首次公开推送由 Owner 确认精确提交、目标与公开内容。短期分支推送与目标为 main 的 PR 分别执行 CI。PR 使用事件 base/head 校验提交，在候选合并树做结构及版本检查。独立审查、验证、真实规则和授权满足后用 Merge commit，禁止强推。
+- main 收到涉及 VERSION 的 push 可触发发布，显式调度也可发布。两条路径均须核对授权及[发布操作](docs/runbook/[RUNBOOK]_Release_Operations.md)。文档与普通代码 PR 不能代替发行决定。
+
+[文档框架](docs/rule/[STANDARD]_Documentation_Framework.md)区分简单 Issue、新 Work ID 目录与既有任务。用 `node scripts/document-harness.mjs` 核对两套文档结构。
 
 提交遵循 [提交规范](docs/rule/[STANDARD]_Commit_Message_Convention.md) 的 type(scope): summary，使用实际 Codex 协作者署名。发布历史提交保留，不改写旧版本记录。
 
 验证 npm run validate、npm test、npm run check:baseline-tools、npm run smoke:codex 和实际客户端调用；Python 图表校验必须实际执行。A6 同步根 AGENTS.md；required checks、独立审查与 resolved threads 均须满足，禁止绕过。VERSION 与各 plugins/*/plugin.json 的根 version 分别为市场及插件版本权威，README badge 为派生。新插件边界及代理执行原则见 [Explain Kit ADR](docs/adr/[ADR]_Explain_Kit_Addition.md)与 [Communication Kit ADR](docs/adr/[ADR]_Communication_Kit_Addition.md)。新包版本不连带修改其他插件；正式发布仍需完整客户端验收、独立批准和发布授权，旧阶段调整见 [迁移 ADR](docs/adr/[ADR]_ChatGPT_Codex_Portable_Migration_And_LearnKit_Retirement.md)。
+
+以下两段保留 Communication 筹备时的版本与验收边界，现行清单见 [README](README.md)。
 
 Communication PR3 必须原子接入插件、注册、严格集合、冻结资源、图标及安装预期。候选五插件七技能、20 开发技能；pop-quiz / learning-record-check / guide / communicate 为四个显式入口，全量普通发现3/原生7，Communication 独装普通0/原生1。十三组合及 S01–S12 / C01–C18、双客户端基本可用性分别记实测结果；功能或真实客户端缺项保持 draft，静态检查、离线回放和模型自评不替代实际交互。源码目录用于来源追溯，安装运行使用包内三份冻结摘要及哈希。
 

@@ -4,9 +4,10 @@ scope: marketplace
 summary: 在 develop 分支引入 post-release 预 bump 机制，使 develop VERSION 始终领先 main
 owner: ranzuozhou
 created: 2026-05-18
-updated: 2026-07-16
+updated: 2026-12-28
 state: active
-version: v1.2
+version: v1.3
+layer: canonical
 domain: release
 related:
   - "../runbook/[RUNBOOK]_Release_Operations.md"
@@ -19,6 +20,8 @@ revision: |
 ---
 
 # [ADR] develop 分支 Post-Release 预 bump 机制
+
+> 适用范围（2026-12-28）　下文保留双分支时期的决定与证据。MGA 单 main 候选按[版本指南](../guide/[GUIDE]_Version_Management.md)检查发行差异，不执行发布后预升。远端保护及历史分支仍保留。
 
 | Field | Value |
 |-------|-------|

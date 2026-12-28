@@ -4,9 +4,9 @@ scope: marketplace
 summary: "Preserve original meaning, recoverable acceptance and engineering coverage"
 owner: marketplace-maintainers
 created: 2026-10-19
-updated: 2026-10-19
+updated: 2026-12-28
 state: active
-version: v1.0
+version: v1.2
 layer: canonical
 ---
 
@@ -20,9 +20,15 @@ INTENT 保存提出者的问题、期望结果和有出处的原话；项目事�
 
 新需求及后续实质修订增量接入；直接受影响的旧任务补来源和覆盖关系。既有有效决定继续引用，缺失历史证据保持缺失，不追认历史接受。仅缺必要决定时暂停依赖部分，独立调查和旧接受仍覆盖的工作继续。
 
-## Independent INTENT and Issue original section
+## Work ID 与原意入口
 
-独立文件位于 `docs/intent/`，命名 `[INTENT]_INT-YYYY-NNN_Topic.md`；`YYYY` 为首次分配年份，`NNN` 为该年三位序号（001–999）。先扫描全正式集合再分配，`intent-id` 为 `INT-YYYY-NNN`。ID 是身份，`version` 是内容修订，`owner` 是维护责任，均不推定接受权。
+[文档框架](./[STANDARD]_Documentation_Framework.md)规定任务目录。新复杂工作从[工作模板](../_templates/TEMPLATE_WORK.md)创建 `INTENT.md`，链接所属 [PROJECT](../PROJECT.md)、DESIGN、PLAN 及主跟踪项。按顺序写明“问题与现状”“期望结果”“成功判断”“范围与约束”“来源与接受基线”“未决项”。已有独立正本时引用准确版本，只写本次承担范围与接受关系。不得复制一份作为第二原意。
+
+任务级 INTENT 随 Work ID 保留，正文记录提出者、来源、时间、接受责任与可恢复版本。未知或待确认如实写明。已接受部分在对应范围内具有权威性。它使用 Working 格式，无须另分配 INT 编号。旧集合的声明、扫描和唯一性约束保持，任何新路径中的原制声明仍按原制校验。
+
+## 原制独立 INTENT 与轻量 Issue
+
+原制独立文件位于 `docs/intent/`，命名 `[INTENT]_INT-YYYY-NNN_Topic.md`；`YYYY` 为首次分配年份，`NNN` 为该年三位序号（001–999）。先扫描全正式集合再分配，`intent-id` 为 `INT-YYYY-NNN`。ID 是身份，`version` 是内容修订，`owner` 是维护责任，均不推定接受权。
 
 Topic 沿用本仓英文文件命名：以英文字母或数字起始，后续允许英文字母、数字、下划线和短横线。ID 年份与首次正式创建的 `created` 年份一致；后续改题、跨年维护仍保持 ID/created。分配前刷新共享集合，合并前按最新基线再次检查身份冲突；已共享的身份冲突由有职责的人决定，不能自动改号。
 
@@ -55,7 +61,7 @@ Topic 沿用本仓英文文件命名：以英文字母或数字起始，后续�
 
 ## Engineering handoff and coverage
 
-INTENT 回答问题与结果；Intake 核实承接、差距和风险；SPEC 定义行为/边界/口径/验收，重要取舍用 ADR；PLAN 安排实施与验证；Issue 维护承担者、进度和证据；REPORT 或既有 RUNBOOK 报告实际结果和限制。按现有 canonical/working、稳定任务 INDEX 和主 PLAN/REPORT 组织，保持 20 个开发技能，无新增访谈技能。
+INTENT 回答问题与结果；Intake 核实承接、差距和风险；SPEC 定义行为/边界/口径/验收，重要取舍用 ADR；PLAN 安排实施与验证；Issue 维护承担者、进度和证据；REPORT 或既有 RUNBOOK 报告实际结果和限制。按适用格式从任务 INTENT 或原制 INDEX 进入，保持 20 个开发技能，无新增访谈技能。
 
 一个原意可以暂时没有 Issue；进入待办后指定一个主跟踪入口。一个原意可拆多个任务，共享 Issue 也可承接多个原意，但分别列出正本、接受基线、承担范围、验收标准和依赖。关联标明实际交付、依赖支撑或背景参考，不以关联数充交付。
 
@@ -69,8 +75,8 @@ INTENT 保留必要关联，进度正本为 Issue。REPORT 对照原意报告工
 
 ## Harness and evidence boundaries
 
-首版即纳入现有严格校验/CI，沿用结构化诊断及非零失败退出：类型、十字段、真实日期及先后、目录/命名/ID 一致、索引/链接、全正式集合唯一性和扫描完整性。单文件检查仍扫描完整集合；集合不可读/不完整不得报告唯一性通过。声明为 INTENT 的文件名前缀或类型/身份字段不能通过格式错误退出治理；模板与完整历史快照按各自用途识别。
+原制独立 INTENT 首版即纳入现有严格校验/CI，沿用结构化诊断及非零失败退出：类型、十字段、真实日期及先后、目录/命名/ID 一致、索引/链接、全正式集合唯一性和扫描完整性。单文件检查仍扫描完整集合；集合不可读/不完整不得报告唯一性通过。声明为 INTENT 的文件名前缀或类型/身份字段不能通过格式错误退出治理；模板与完整历史快照按各自用途识别。
 
-机器提供结构证据；来源忠实、未知是否补造、职责/接受真实性及范围由语义审查和决定证据核实。Agent 按[执行规范](./[STANDARD]_AI_Engineering_Execution_HITL_Prompt.md)自主验证/修复、隔离风险、保留失败和重跑、完成独立合成验收；子 PR 与受保护主 PR 使用各自实际门禁，不扩大到全仓历史回填。
+机器提供结构证据；来源忠实、未知是否补造、职责/接受真实性及范围由语义审查和决定证据核实。Agent 按[执行规范](./[STANDARD]_AI_Engineering_Execution_HITL_Prompt.md)自主验证/修复、隔离风险、保留失败和重跑、完成独立合成验收；每批 PR 按受保护 main 的实际门禁办理，不扩大到全仓历史回填。
 
 未提交、默认、推荐、预选、沉默、超时及关闭/消失不算答复。原生未答窗口持续显示须实际客户端实证；文字 pending 不是窗口证据。缺非核心能力只延期对应入口，记录影响、责任和恢复条件，核心通过自身验收可先交付；延期不标 PASS，Owner 最终接受另记。

@@ -1,9 +1,9 @@
 ---
 name: Hotfix PR
-about: 紧急修复 (hotfix/*) 的 Pull Request，目标分支为 main
+about: 紧急修复 (fix/*) 的 Pull Request，目标分支为 main
 ---
 
-> [!warning] Hotfix PR 目标分支为 `main`，合并后需同步到 `develop`
+> [!warning] Hotfix PR 目标分支为 `main`，所需检查和审批与其他 main PR 相同
 
 ## 问题描述
 <!-- 一句话描述问题现象 -->
@@ -24,5 +24,5 @@ about: 紧急修复 (hotfix/*) 的 Pull Request，目标分支为 main
 - [ ] 问题已复现并验证修复
 - [ ] 无引入新的回归问题
 - [ ] 仅包含 `fix` 类型 commit
-- [ ] 合并后已计划同步到 develop
-- [ ] CHANGELOG.md 已直接写入正式版本节（hotfix 不走 `[Unreleased]`；参 [`[RUNBOOK]_Release_Operations.md`](../../docs/runbook/[RUNBOOK]_Release_Operations.md) §4.2）
+- [ ] 已核对最新 main、候选合并树和恢复条件
+- [ ] 普通修复保持 VERSION，需发布时另核授权并按[发布操作](../../docs/runbook/[RUNBOOK]_Release_Operations.md)准备对应 CHANGELOG 和 badge

@@ -42,6 +42,222 @@ function replace(root, relative, from, to) {
 }
 const bad = (root, pattern) => { const result = validateDocumentation(root); assert.equal(result.ok, false); assert.match(result.errors.join("\n"), pattern); };
 
+const WORK = "plans/R17-example-work";
+function workFixture(t) {
+  const root = fixture(t);
+  const nav = "[Project](PROJECT.md) · [Constitution](CONSTITUTION.md)";
+  for (const name of ["AGENTS.md", "README.md"]) write(root, name, nav.replaceAll("](", "](docs/"));
+  write(root, "docs/INDEX.md", document("guide", {}, nav));
+  for (const type of ["project", "constitution"]) {
+    const body = "# Document\n\n## Scope\n\n" + nav + "\n\n## Status\n\nDraft\n";
+    write(root, "docs/" + type.toUpperCase() + ".md", document(type, {}, body));
+  }
+  const template = fs.readFileSync(path.join(REPO, "docs/_templates/TEMPLATE_WORK.md"), "utf8");
+  const examples = [...template.matchAll(/```markdown\r?\n([\s\S]+?)```/g)].map(match =>
+    match[1].replaceAll("〈ID〉", "R17").replaceAll("〈URL〉", "https://github.com/MJ-AgentLab/mj-agentlab-marketplace/issues/321")
+      .replace(/〈[^〉]+〉/g, "测试内容"));
+  assert.equal(examples.length, 4);
+  for (const [i, name] of ["INTENT.md", "DESIGN.md", "PLAN.md"].entries()) write(root, WORK + "/" + name, examples[i]);
+  return { root, report: examples[3] };
+}
+
+test("instantiated Work ID templates coexist with strict INDEX tasks and an optional report", t => {
+  const { root, report } = workFixture(t);
+  const result = validateDocumentation(root, { file: WORK + "/PLAN.md" });
+  assert.deepEqual(result.errors, []);
+  assert.equal(result.tasks.length, 2);
+  assert.deepEqual(result.tasks.find(task => task.workId === "R17"), {
+    task: path.posix.basename(WORK), workId: "R17", intent: WORK + "/INTENT.md", design: WORK + "/DESIGN.md",
+    plan: WORK + "/PLAN.md", report: null,
+  });
+  write(root, WORK + "/REPORT.md", report);
+  bad(root, /PLAN must link .*REPORT/);
+  fs.appendFileSync(path.join(root, WORK, "PLAN.md"), "\n[结果](REPORT.md#实施与证据)\n");
+  assert.deepEqual(validateDocumentation(root).errors, []);
+  replace(root, TASK + "/INDEX.md", "plan:", "wrong:");
+  bad(root, /INDEX plan metadata/);
+});
+
+for (const file of ["INTENT.md", "DESIGN.md", "PLAN.md"]) {
+  test("missing work record fails full collection validation: " + file, t => {
+    const { root } = workFixture(t);
+    fs.unlinkSync(path.join(root, WORK, file));
+    const result = validateDocumentation(root, { file: TASK + "/INDEX.md" });
+    assert.equal(result.ok, false);
+    assert.ok(result.errors.some(message => message.includes(file)), result.errors.join("\n"));
+  });
+}
+
+test("independent Work IDs may coexist but a second slug cannot reserve the same identity", t => {
+  const { root } = workFixture(t);
+  for (const file of ["INTENT.md", "DESIGN.md", "PLAN.md"]) {
+    const original = fs.readFileSync(path.join(root, WORK, file), "utf8");
+    write(root, "plans/XY-other/" + file, original.replaceAll("R17", "XY"));
+  }
+  assert.deepEqual(validateDocumentation(root).errors, []);
+  fs.cpSync(path.join(root, WORK), path.join(root, "plans/R17-another"), { recursive: true });
+  const result = validateDocumentation(root, { file: "plans/XY-other/INTENT.md" });
+  assert.equal(result.ok, false);
+  assert.match(result.errors.join("\n"), /duplicate Work ID R17/);
+});
+
+for (const [file, from, to, expected] of [
+  ["INTENT.md", "来源与接受基线", "其他", /ordered unique INTENT/],
+  ["DESIGN.md", "# R17", "# R18", /H1 starting with Work ID/],
+  ["PLAN.md", "issues/321", "issues/999", /share the same stable tracking/],
+  ["INTENT.md", "../../docs/PROJECT.md", "../../docs/INDEX.md", /must link PROJECT/],
+  ["PLAN.md", "DESIGN.md", "INTENT.md", /missing sibling link: DESIGN/],
+  ["DESIGN.md", "[计划](PLAN.md)", "<!-- [计划](PLAN.md) -->", /missing sibling link: PLAN/],
+  ["DESIGN.md", "[计划](PLAN.md)", "![计划](PLAN.md)", /missing sibling link: PLAN/],
+  ["DESIGN.md", "[计划](PLAN.md)", "计划](PLAN.md)", /missing sibling link: PLAN/],
+  ["DESIGN.md", "[计划](PLAN.md)", "\\[计划](PLAN.md)", /missing sibling link: PLAN/],
+  ["DESIGN.md", "[计划](PLAN.md)", "[计划](../321-document-test/[PLAN]_Execution.md)", /missing sibling link: PLAN/],
+  ["INTENT.md", "[方案](DESIGN.md)", "`[方案](DESIGN.md)`", /missing sibling link: DESIGN/],
+  ["INTENT.md", "PLAN.md", "PLAN.md#absent", /missing heading/],
+  ["INTENT.md", "PLAN.md", "PLAN.md#阶段与分工#extra", /missing heading/],
+  ["DESIGN.md", "PLAN.md", "missing.md", /ENOENT/],
+  ["PLAN.md", "测试内容", "〈主题〉", /template prompts/],
+  ["PLAN.md", "[方案](DESIGN.md)", "[方案](../../../outside.md)", /invalid owned path/],
+  ["PLAN.md", "## 阶段与分工", "## 待办\n\n## 阶段与分工", /empty section/],
+]) test("work record rejects invalid " + file + " " + from, t => {
+  const { root } = workFixture(t);
+  replace(root, WORK + "/" + file, from, to);
+  bad(root, expected);
+});
+
+for (const [kind, wrap] of [
+  ["indented", line => "    " + line],
+  ["tab-indented", line => "\t" + line],
+  ["quoted indented", line => ">     " + line],
+  ["quoted fenced", line => "> ```md\n> " + line + "\n> ```"],
+  ["nested quoted fenced", line => "> > ~~~\n> > " + line + "\n> > ~~~"],
+]) {
+  test("work navigation cannot come from " + kind + " code", t => {
+    const { root } = workFixture(t), file = WORK + "/DESIGN.md";
+    const nav = fs.readFileSync(path.join(root, file), "utf8").split(/\r?\n/).find(line => line.startsWith("[主任务]"));
+    replace(root, file, nav, wrap(nav));
+    bad(root, /stable tracking URL in work introduction/);
+  });
+  test("root navigation cannot come from " + kind + " code", t => {
+    const { root } = workFixture(t);
+    write(root, "README.md", wrap(fs.readFileSync(path.join(root, "README.md"), "utf8")));
+    bad(root, /README.md must link docs\/PROJECT.md/);
+  });
+}
+
+test("ordinary and quoted navigation remain visible outside code blocks", t => {
+  const { root } = workFixture(t), file = WORK + "/DESIGN.md";
+  const nav = fs.readFileSync(path.join(root, file), "utf8").split(/\r?\n/).find(line => line.startsWith("[主任务]"));
+  replace(root, file, nav, "> ```\n> [示例](missing.md)\n> ```\n> " + nav);
+  const readme = fs.readFileSync(path.join(root, "README.md"), "utf8");
+  write(root, "README.md", "> ~~~\n> [示例](missing.md)\n" + readme);
+  assert.deepEqual(validateDocumentation(root).errors, []);
+  write(root, "README.md", "    [示例](missing.md)\n\n> > " + readme);
+  assert.deepEqual(validateDocumentation(root).errors, []);
+});
+
+for (const [fragment, valid] of [["发布-version", true], ["发布-code", false]]) {
+  test("heading anchors use inline code text: " + fragment, t => {
+    const { root } = workFixture(t);
+    fs.appendFileSync(path.join(root, WORK, "PLAN.md"), "\n## 发布 `VERSION`\n\n`[示例](missing.md)`\n");
+    replace(root, WORK + "/DESIGN.md", "(PLAN.md)", "(PLAN.md#" + fragment + ")");
+    if (valid) assert.deepEqual(validateDocumentation(root).errors, []);
+    else bad(root, /missing heading/);
+  });
+}
+
+test("inline code in headings supplies no work navigation", t => {
+  const { root } = workFixture(t), file = WORK + "/DESIGN.md";
+  replace(root, file, "[计划](PLAN.md)", "");
+  replace(root, file, "# R17", "# R17 `[计划](PLAN.md)`");
+  bad(root, /missing sibling link: PLAN/);
+});
+
+for (const ticks of ["`", "``", "```"]) {
+  test("multiline code cannot supply PLAN navigation with " + ticks.length + " backticks", t => {
+    const { root } = workFixture(t);
+    const sample = ticks + "sample\n[计划](PLAN.md)\nend" + ticks;
+    replace(root, WORK + "/DESIGN.md", "[计划](PLAN.md)", sample);
+    bad(root, /missing sibling link: PLAN/);
+  });
+  test("multiline code keeps real links on both sides with " + ticks.length + " backticks", t => {
+    const { root } = workFixture(t);
+    const sample = ticks + "sample\n[示例](missing.md)\nend" + ticks;
+    replace(root, WORK + "/DESIGN.md", "[计划](PLAN.md)", sample + " [计划](PLAN.md)");
+    assert.deepEqual(validateDocumentation(root).errors, []);
+  });
+}
+
+test("multiline code requires matching runs in the same paragraph", t => {
+  const { root } = workFixture(t), file = WORK + "/DESIGN.md";
+  const link = "[计划](PLAN.md)";
+  for (const sample of ["`open\n\n" + link + "\nclose`", "``open\n  \n" + link + "\nclose``",
+    "`open\n" + link + "\nclose``", "`open\n\n> " + link + "\n>\n> close`"]) {
+    replace(root, file, link, sample);
+    assert.deepEqual(validateDocumentation(root).errors, [], sample);
+    replace(root, file, sample, link);
+  }
+  replace(root, file, link, "``a ` literal\n" + link + "\n` b``");
+  bad(root, /missing sibling link: PLAN/);
+});
+
+test("multiline code in quoted root navigation cannot satisfy project links", t => {
+  const { root } = workFixture(t);
+  const nav = fs.readFileSync(path.join(root, "README.md"), "utf8");
+  write(root, "README.md", "> ``sample\n> " + nav + "\n> end``");
+  bad(root, /README.md must link docs\/PROJECT.md/);
+  write(root, "README.md", "> ``sample\n>\n> " + nav + "\n> end``");
+  assert.deepEqual(validateDocumentation(root).errors, []);
+});
+
+test("project documents retain their canonical roles and real root navigation", t => {
+  const { root } = workFixture(t);
+  replace(root, WORK + "/INTENT.md", "../../docs/PROJECT.md", "../../README.md");
+  assert.deepEqual(validateDocumentation(root).errors, []);
+  replace(root, "README.md", "[Project](docs/PROJECT.md)", "PROJECT");
+  bad(root, /README.md must link docs\/PROJECT.md/);
+  replace(root, "README.md", "PROJECT", "[Project](docs/PROJECT.md)");
+  replace(root, "AGENTS.md", "[Project](docs/PROJECT.md)", "PROJECT");
+  bad(root, /AGENTS.md must link docs\/PROJECT.md/);
+  replace(root, "docs/CONSTITUTION.md", "layer: canonical", "layer: working");
+  bad(root, /project documents must be canonical/);
+  replace(root, "docs/PROJECT.md", "type: project", "type: guide");
+  bad(root, /unsupported document type/);
+});
+
+test("a Work ID needs real records even if a task is empty or still lacks all three documents", t => {
+  const { root } = workFixture(t);
+  fs.mkdirSync(path.join(root, "plans/NEW-empty"));
+  bad(root, /NEW-empty.*missing or invalid work document/);
+  write(root, "plans/NEW-empty/INDEX.md", document("guide"));
+  bad(root, /unexpected Work ID document/);
+});
+
+test("work bodies check local targets outside the introductory links", t => {
+  const { root } = workFixture(t);
+  const file = path.join(root, WORK, "PLAN.md");
+  fs.appendFileSync(file, "\n[原意](INTENT.md#成功判断)\n[本页](#阶段与分工)\n");
+  assert.deepEqual(validateDocumentation(root).errors, []);
+  fs.appendFileSync(file, "\n[证据](missing.json)\n");
+  bad(root, /missing.json/);
+});
+
+test("work records cannot hide old declarations, unbound Markdown, or invalid source bindings", t => {
+  const { root } = workFixture(t);
+  const source = snapshot(root), original = fs.readFileSync(path.join(root, TASK, source.path));
+  binding(root, [source]);
+  write(root, WORK + "/" + source.path, original);
+  bad(root, /unexpected Work ID document/);
+  write(root, WORK + "/source-bindings.json", JSON.stringify({ schemaVersion: 1, task: path.posix.basename(WORK), sources: [source] }));
+  bad(root, /PLAN must link .*source-bindings/);
+  fs.appendFileSync(path.join(root, WORK, "PLAN.md"), "\n[原件](source-bindings.json)\n");
+  assert.deepEqual(validateDocumentation(root).errors, []);
+  write(root, WORK + "/" + source.path, "tampered");
+  bad(root, /SHA-256 differs/);
+  write(root, WORK + "/INTENT.md", "---\ntype: intent\nintent-id: invalid\n---\n");
+  bad(root, /INTENT requires explicit/);
+});
+
 for (const kind of ["empty-directory", "populated-directory", "file", "directory-link", "dangling-link"]) {
   test(`current documentation and navigation reject legacy plan root ${kind}`, t => {
     const root = fixture(t), legacy = path.join(root, "plan"), expected = /legacy plan root is forbidden/;

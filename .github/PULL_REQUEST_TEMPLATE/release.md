@@ -1,6 +1,6 @@
 ---
 name: Release PR
-about: 版本发布 (develop → main) 的 Pull Request
+about: 版本发布 (已授权短期分支 → main) 的 Pull Request
 ---
 
 ## Release vX.Y.Z — <版本主题>
@@ -9,6 +9,7 @@ about: 版本发布 (develop → main) 的 Pull Request
 <!-- 核心变更列表 -->
 
 ### 审核要点
+- [ ] 已对照 main 与合并树运行 `node scripts/check-main-version.mjs <base-sha> <merge-sha>`，核对发行授权、远端标签与已有 Release。普通 PR 不预升
 - [ ] CHANGELOG.md 完整性（`[Unreleased]` 已转为正式版本节）
 - [ ] VERSION 与 README badge 一致；市场索引与磁盘、严格白名单、安装预期包含完整批准集合（本候选 diagram-kit / learning-evidence-kit / explain-kit / html-guide-kit / communication-kit），不携带版本
 - [ ] 各 plugins/*/plugin.json 根 version 与各自插件 CHANGELOG 一致
@@ -21,6 +22,6 @@ about: 版本发布 (develop → main) 的 Pull Request
 - [ ] 无未关闭的阻塞性 Issue
 
 ### Details
-See [CHANGELOG.md](CHANGELOG.md) for full release notes.
+See [CHANGELOG.md](../../CHANGELOG.md) for full release notes.
 
 Learning 8.2.0 独立公开范围保持 Diagram/Learning Evidence/Explain 三插件五技能；开发全集与正式发行范围分别核对。Communication PR4 才明确实际 From/To 和后续新增发行范围，不因本模板的开发集合扩展而视为发布授权。

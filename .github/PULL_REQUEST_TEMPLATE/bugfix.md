@@ -1,6 +1,6 @@
 ---
 name: Bugfix PR
-about: 常规 Bug 修复 (bugfix/*) 的 Pull Request
+about: 常规 Bug 修复 (fix/*) 的 Pull Request
 ---
 
 ## Bug 描述

@@ -7,7 +7,7 @@
     `.agents/skills/mp-git-cleanup/SKILL.md` §Bulk Cleanup Mode.
 
     Pre-flight checks (all must pass; otherwise STOP):
-      1. No unmerged branches vs integration branch (default: develop)
+      1. No unmerged branches vs integration branch (default: main)
       2. No open PRs (gh)
       3. Only protected worktrees exist (.bare + integration worktree)
       4. Candidate list dry-printed for human inspection
@@ -29,7 +29,7 @@
     after local cleanup, excluding protected). Only meaningful with -Apply.
 
 .PARAMETER IntegrationBranch
-    Base branch used for merge check. Defaults to "develop".
+    Base branch used for merge check. Defaults to "main".
 
 .PARAMETER Repo
     GitHub repo for `gh pr list` check. Defaults to
@@ -51,7 +51,7 @@
 param(
     [switch]$Apply,
     [switch]$IncludeRemote,
-    [string]$IntegrationBranch = "develop",
+    [string]$IntegrationBranch = "main",
     [string]$Repo = "MJ-AgentLab/mj-agentlab-marketplace"
 )
 
@@ -230,8 +230,8 @@ if (-not $Apply) {
     Write-Host "  pwsh ./scripts/safe-bulk-cleanup.ps1 -Apply $(if ($IncludeRemote) { '-IncludeRemote' })"
 } else {
     Write-Host "Cleanup applied. Verify with:" -ForegroundColor Cyan
-    Write-Host "  git branch                          # expect only $IntegrationBranch + main"
-    Write-Host "  git branch -r                       # expect only origin/$IntegrationBranch + origin/main + HEAD pointer"
+    Write-Host "  git branch                          # expect only $IntegrationBranch and any retained protected branches"
+    Write-Host "  git branch -r                       # expect only origin/$IntegrationBranch, retained protected branches and HEAD pointer"
     Write-Host "  git worktree list                   # expect .bare + $IntegrationBranch only"
 }
 

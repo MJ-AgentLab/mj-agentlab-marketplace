@@ -4,15 +4,9 @@ run-name: >-
 
 on:
   push:
-    branches:
-      - 'codex/**'
-      - 'feature/*'
-      - 'bugfix/*'
-      - 'documentation/*'
-      - 'maintain/*'
-      - 'hotfix/*'
+    branches: ['feature/*', 'fix/*', 'docs/*', 'chore/*']
   pull_request:
-    branches: [develop, main, 'codex/**']
+    branches: [main]
 
 jobs:
   cancel-superseded:
@@ -39,7 +33,7 @@ jobs:
               const sha = value => typeof value === "string" && /^[a-f0-9]{40}$/.test(value);
               const marker = value => {
                 if (typeof value !== "string") return null;
-                const match = /^ci-v1\|event=(pull_request|push)\|pr=(0|[1-9]\d*)\|repo=([1-9]\d*)\|headrepo=([1-9]\d*)\|head=([a-f0-9]{40})\|baserepo=([1-9]\d*)\|base=([a-f0-9]{40})\|target=(develop|main|codex\/[A-Za-z0-9][A-Za-z0-9._/-]*|-)$/.exec(value);
+                const match = /^ci-v1\|event=(pull_request|push)\|pr=(0|[1-9]\d*)\|repo=([1-9]\d*)\|headrepo=([1-9]\d*)\|head=([a-f0-9]{40})\|baserepo=([1-9]\d*)\|base=([a-f0-9]{40})\|target=(main|-)$/.exec(value);
                 if (!match) return null;
                 const named = { event: match[1], pr: Number(match[2]), repositoryId: Number(match[3]), headRepositoryId: Number(match[4]), head: match[5], baseRepositoryId: Number(match[6]), baseSha: match[7], base: match[8] };
                 return id(named.pr) && id(named.repositoryId) && id(named.headRepositoryId) && id(named.baseRepositoryId) ? named : null;
@@ -52,7 +46,7 @@ jobs:
               const request = { timeout: 10000 };
               const getRun = async runId => (await github.rest.actions.getWorkflowRun({ owner, repo, run_id: runId, request })).data;
               const getPr = async () => (await github.rest.pulls.get({ owner, repo, pull_number: event.number, request })).data;
-              const target = ref => ["develop", "main"].includes(ref) || typeof ref === "string" && /^codex\/[A-Za-z0-9][A-Za-z0-9._/-]*$/.test(ref);
+              const target = ref => ref === "main";
               const liveIdentity = live => live?.state === "open" && live.number === event.number && live.head?.repo?.id === repositoryId && live.base?.repo?.id === repositoryId && target(live.base?.ref) && typeof live.head?.ref === "string" && sha(live.head?.sha) && sha(live.base?.sha);
               const liveMatches = live => liveIdentity(live) && live.base.ref === event.base?.ref && live.base.sha === event.base.sha && live.head.ref === event.head?.ref && live.head.sha === event.head.sha;
               const identityMatches = (run, live, current) => {
@@ -195,7 +189,7 @@ jobs:
             const branch = typeof context.ref === "string" && context.ref.startsWith("refs/heads/") ? context.ref.slice(11) : "";
             const marker = (event, pr, head, base, target) => `ci-v1|event=${event}|pr=${pr}|repo=${repositoryId}|headrepo=${repositoryId}|head=${head}|baserepo=${repositoryId}|base=${base}|target=${target}`;
             const samePR = (a, b) => a.number === b.number && a.head.repo.id === b.head.repo.id && a.head.ref === b.head.ref && a.head.sha === b.head.sha && a.base.repo.id === b.base.repo.id && a.base.ref === b.base.ref && a.base.sha === b.base.sha && a.merge_commit_sha === b.merge_commit_sha;
-            const target = ref => ["develop", "main"].includes(ref) || typeof ref === "string" && /^codex\/[A-Za-z0-9][A-Za-z0-9._/-]*$/.test(ref);
+            const target = ref => ref === "main";
             const exactPR = pr => id(pr?.number) && pr.state === "open" && repositoryMatches(pr.head?.repo) && repositoryMatches(pr.base?.repo) && pr.head.ref === branch && pr.head.sha === context.sha && target(pr.base.ref) && sha(pr.base.sha) && sha(pr.merge_commit_sha);
             const association = (run, live) => Array.isArray(run.pull_requests) && (run.pull_requests.length === 0 || run.pull_requests.length === 1 && run.pull_requests[0]?.number === live.number && run.pull_requests[0].head?.repo?.id === repositoryId && run.pull_requests[0].head.ref === live.head.ref && run.pull_requests[0].head.sha === live.head.sha && run.pull_requests[0].base?.repo?.id === repositoryId && run.pull_requests[0].base.ref === live.base.ref && run.pull_requests[0].base.sha === live.base.sha);
             const coarseRun = run => id(run?.id) && id(run.run_number) && id(run.run_attempt) && run.workflow_id === workflowId && pathOf(run) === workflowPath && repositoryMatches(run.repository) && repositoryMatches(run.head_repository) && run.head_branch === branch && sha(run.head_sha);
@@ -348,36 +342,34 @@ jobs:
           fetch-depth: 0
 
       - name: Validate commit message format
-        # Skipped on release/* PRs + pushes: release branches re-publish already-vetted develop content, and historical
-        # commits in the main..develop range may predate the current PATTERN (e.g., scope whitelist tightening in v4.x).
-        # Hotfix branches still validate — they introduce new commits that should conform.
-        #
-        # Delegates to scripts/validate-commits.sh (single source of validation logic — PATTERN + per-commit
-        # suggestion output identical to local validator + commit-msg hook + pre-push hook).
-        # The script writes structured output (per-commit FAIL lines with Reason / Suggest detail) which the
-        # comment-on-pr.yml workflow can parse + post as PR review comment.
-        if: >-
-          (github.event_name == 'pull_request' && !startsWith(github.head_ref, 'release/'))
-          || (github.event_name == 'push' && github.ref != 'refs/heads/develop' && github.ref != 'refs/heads/main' && !startsWith(github.ref, 'refs/heads/release/'))
+        id: range
+        shell: bash
+        env:
+          PR_BASE: ${{ github.event.pull_request.base.sha }}
+          PR_HEAD: ${{ github.event.pull_request.head.sha }}
         run: |
-          if [ "${{ github.event_name }}" = "pull_request" ]; then
-            BASE_SHA="${{ github.event.pull_request.base.sha }}"
-            HEAD_SHA="${{ github.event.pull_request.head.sha }}"
-            RANGE="$BASE_SHA..$HEAD_SHA"
+          set -euo pipefail
+          [[ "$(git rev-parse HEAD)" == "$GITHUB_SHA" ]]
+          if [[ "$GITHUB_EVENT_NAME" == pull_request ]]; then
+            # Validate the contributor's commits and check the actual merge tree below.
+            [[ "$PR_BASE" =~ ^[0-9a-f]{40}$ && "$PR_HEAD" =~ ^[0-9a-f]{40}$ ]]
+            [[ "$(git rev-parse HEAD^1)" == "$PR_BASE" && "$(git rev-parse HEAD^2)" == "$PR_HEAD" ]]
+            BASE_SHA="$PR_BASE"
+            HEAD_SHA="$PR_HEAD"
+          elif [[ "$GITHUB_EVENT_NAME" == push ]]; then
+            # Never reuse a stale tracking ref if the main fetch fails.
+            git fetch --no-tags origin refs/heads/main
+            BASE_SHA=$(git rev-parse --verify 'FETCH_HEAD^{commit}')
+            HEAD_SHA="$GITHUB_SHA"
           else
-            # push event: validate commits in this push (since branch base)
-            # heuristic: compare against develop (the integration target)
-            git fetch origin develop --depth=50 2>/dev/null || true
-            RANGE="origin/develop..HEAD"
+            exit 1
           fi
-
-          # Tee output to artifact-ready file for downstream comment-on-pr.yml workflow
-          bash scripts/validate-commits.sh "$RANGE" | tee validate-commits-output.txt
-          # Preserve exit code from the script (PIPESTATUS[0] is the validator; tee always succeeds)
-          exit ${PIPESTATUS[0]}
+          git merge-base "$BASE_SHA" "$HEAD_SHA" >/dev/null
+          bash scripts/validate-commits.sh "$BASE_SHA..$HEAD_SHA" | tee validate-commits-output.txt
+          echo "base=$BASE_SHA" >> "$GITHUB_OUTPUT"
 
       - name: Upload commit validation output (for PR comment bot)
-        if: always() && github.event_name == 'pull_request' && !startsWith(github.head_ref, 'release/')
+        if: always() && github.event_name == 'pull_request'
         uses: actions/upload-artifact@v4
         with:
           name: validate-commits-output
@@ -388,6 +380,10 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: Check main version and release intent
+        env:
+          BASE_SHA: ${{ steps.range.outputs.base }}
+        run: node scripts/check-main-version.mjs "$BASE_SHA" "$GITHUB_SHA"
       - run: npm ci
       - name: Portable marketplace, manifests, skills and document contracts
         run: npm run validate
