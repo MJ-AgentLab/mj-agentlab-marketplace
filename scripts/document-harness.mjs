@@ -12,6 +12,10 @@ export const COMPATIBILITY_SOURCE = "a2a57d11cfb2a43ccc19bf0c54c44a242a3cc9cd";
 // Pins the reviewed inventory, not a signature or a replacement for PR review.
 export const COMPATIBILITY_SHA256 = "88677eef5e88ed1d3e8592d2f3d0d255d37ee96c64302ca98b509fddf2ba3796";
 const TYPES = new Set(["adr", "guide", "runbook", "spec", "standard", "postmortem", "plan", "report", "intent"]);
+const PROJECT_DOCS = new Map([["docs/PROJECT.md", "project"], ["docs/CONSTITUTION.md", "constitution"]]);
+const WORK_DIRECTORY = /^([A-Z][A-Z0-9]*)-[a-z0-9]+(?:-[a-z0-9]+)*$/;
+const WORK_CORE = ["INTENT.md", "DESIGN.md", "PLAN.md"];
+const WORK_INTENT_SECTIONS = ["问题与现状", "期望结果", "成功判断", "范围与约束", "来源与接受基线", "未决项"];
 const FIELDS = ["type", "scope", "summary", "owner", "created", "updated", "state", "version"];
 const LOCATORS = ["related", "supersedes", "replaced-by", "plan", "report", "canonical", "sources", "requirements", "acceptance", "implementation", "evidence"];
 const SHA = /^[0-9a-f]{64}$/, COMMIT = /^[0-9a-f]{40}$/;
@@ -210,6 +214,90 @@ function trackingUrl(value) {
   return new RegExp(`^(?:codex:\/\/threads\/|https:\/\/chatgpt\\.com\/c\/)${uuid}$`, "i").test(value);
 }
 
+// Work records have no YAML. Require visible prose and a common introduction
+// even when the accepted input (including its H1) follows a registration note.
+function visibleText(body) {
+  let fence;
+  return body.split(/\r?\n/).map(line => {
+    const mark = line.match(/^ {0,3}(`{3,}|~{3,})(.*)$/);
+    if (fence) {
+      if (mark && mark[1].startsWith(fence) && !mark[2].trim()) fence = undefined;
+      return "";
+    }
+    if (mark) { fence = mark[1]; return ""; }
+    return line.replace(/(`+).*?\1/g, "CODE");
+  }).join("\n").replace(/<!--[\s\S]*?(?:-->|$)/g, "");
+}
+function documentSections(text, id) {
+  const titles = [...text.matchAll(/^# [ \t]*(\S.*)$/gm)];
+  if (titles.length !== 1 || id && !new RegExp("^" + id + "[ ·｜|:：—-]").test(titles[0][1]))
+    throw new Error("expected one H1" + (id ? " starting with Work ID " + id : ""));
+  const headings = [...text.matchAll(/^## [ \t]*(\S.*)$/gm)];
+  if (headings.length < 2) throw new Error("expected at least two substantive H2 sections");
+  for (const [i, heading] of headings.entries()) {
+    const content = text.slice(heading.index + heading[0].length, headings[i + 1]?.index);
+    if (!content.trim()) throw new Error("empty section: " + heading[1]);
+  }
+  return { intro: text.slice(0, headings[0].index), sections: headings.map(match => match[1].trim()) };
+}
+// Images, escaped links and stray closing brackets never supply navigation.
+function navigationLinks(text) {
+  return [...text.matchAll(/(?<![!\\])\[[^\]\r\n]+\]\(([^)\r\n]+)\)/g)].map(match => match[1].trim());
+}
+function checkedTarget(root, relative, value) {
+  if (trackingUrl(value)) return null;
+  const target = localTarget(root, relative, value);
+  const locator = value.trim().replace(/^<|>$/g, "");
+  const fragment = locator.slice(locator.indexOf("#") + 1);
+  if (fragment && locator.includes("#") && (target || locator.startsWith("#"))) {
+    if (!(target ?? relative).endsWith(".md")) throw new Error("expected Markdown heading: " + value);
+    const file = documentResource(root, target ?? relative);
+    const anchors = new Set();
+    for (const heading of visibleText(fs.readFileSync(file, "utf8")).matchAll(/^ {0,3}#{1,6}[ \t]+(.+)$/gm)) {
+      const base = heading[1].replace(/[ \t]+#+[ \t]*$/, "").trim().toLowerCase().replace(/[^\p{L}\p{M}\p{N}_ -]/gu, "").replaceAll(" ", "-");
+      let anchor = base;
+      for (let i = 1; anchors.has(anchor); i++) anchor = base + "-" + i;
+      anchors.add(anchor);
+    }
+    if (!anchors.has(decodeURIComponent(fragment))) throw new Error("missing heading: " + value);
+  }
+  return target;
+}
+function workDocument(root, relative, id, body) {
+  const name = path.posix.basename(relative);
+  if (relative.split("/").length !== 3 || ![...WORK_CORE, "REPORT.md"].includes(name))
+    throw new Error("unexpected Work ID document; do not mix task formats");
+  if (/^---\r?\n/.test(body) || /〈[^〉\r\n]+〉/.test(body)) throw new Error("use instantiated Markdown work records without YAML or template prompts");
+  const text = visibleText(body), { intro, sections } = documentSections(text, id);
+  if (name === "INTENT.md" && WORK_INTENT_SECTIONS.some((title, i) => sections[i] !== title || sections.lastIndexOf(title) !== i))
+    throw new Error("expected ordered unique INTENT sections including 来源与接受基线");
+  const links = navigationLinks(intro);
+  const tracking = links.filter(trackingUrl);
+  if (tracking.length !== 1) throw new Error("expected one stable tracking URL in work introduction");
+  const destinations = new Map(proseLinks(text).map(link => [link.trim(), checkedTarget(root, relative, link)]));
+  const nav = links.map(link => destinations.get(link));
+  const directory = path.posix.dirname(relative);
+  for (const other of name === "REPORT.md" ? ["PLAN.md"] : WORK_CORE) {
+    if (other !== name && !nav.includes(directory + "/" + other)) throw new Error("missing sibling link: " + other);
+  }
+  if (name === "INTENT.md" && !nav.includes("docs/PROJECT.md") && !nav.includes("README.md"))
+    throw new Error("INTENT must link PROJECT directly or via README");
+  const targets = navigationLinks(text).map(link => destinations.get(link)).filter(Boolean);
+  return { metadata: { type: name.slice(0, -3).toLowerCase(), layer: "working", tracking: tracking[0] }, body, targets, legacy: false };
+}
+
+function validateProjectNavigation(root, documents) {
+  for (const relative of ["README.md", "AGENTS.md", "docs/INDEX.md", ...PROJECT_DOCS.keys()]) {
+    const body = relative.startsWith("docs/") ? documents.get(relative)?.body : fs.readFileSync(documentResource(root, relative), "utf8");
+    if (!body) throw new Error("missing project entry: " + relative);
+    const links = navigationLinks(visibleText(body));
+    const targets = links.map(link => checkedTarget(root, relative, link));
+    for (const required of PROJECT_DOCS.keys()) {
+      if (required !== relative && !targets.includes(required)) throw new Error(relative + " must link " + required);
+    }
+  }
+}
+
 export function validateSourceBindings(root, taskDirectory) {
   relativePath(taskDirectory);
   if (!/^plans\/[^/]+$/.test(taskDirectory)) throw new Error("source binding must belong to one task directory");
@@ -256,7 +344,21 @@ export function validateDocumentation(root, { file } = {}) {
   check("task document root", () => rejectLegacyPlanRoot(root));
   const compatibility = check(COMPATIBILITY_PATH, () => validateCompatibility(root));
   const entries = compatibility?.entries ?? new Map();
-  const inventory = check("documentation inventory", () => { documentResource(root, "docs", { allowDirectory: true }); return [...walk(root, "docs"), ...walk(root, "plans")]; });
+  const taskNames = new Set(), workIds = new Map();
+  const inventory = check("documentation inventory", () => {
+    documentResource(root, "docs", { allowDirectory: true });
+    const paths = [...walk(root, "docs"), ...walk(root, "plans")];
+    if (fs.existsSync(path.join(root, "plans"))) {
+      for (const task of fs.readdirSync(path.join(root, "plans"))) {
+        taskNames.add(task);
+        const id = WORK_DIRECTORY.exec(task)?.[1];
+        if (!id) continue;
+        if (workIds.has(id)) errors.push("duplicate Work ID " + id + ": " + workIds.get(id) + ", " + task);
+        workIds.set(id, task);
+      }
+    }
+    return paths;
+  });
   const paths = inventory ?? [];
   if (file !== undefined) check("requested document", () => { relativePath(file); documentResource(root, file); if (!paths.includes(file)) throw new Error("requested document is outside the formal collection"); });
   const rawSources = new Set();
@@ -274,20 +376,29 @@ export function validateDocumentation(root, { file } = {}) {
   });
   const intents = validateIntentInventory(intentFiles, { complete: inventory !== undefined, excludedSnapshots: rawSources });
   errors.push(...intents.errors);
-  for (const relative of paths.filter(relative => relative.endsWith(".md") && !/^docs\/(?:archive|_templates)\//.test(relative) && !rawSources.has(relative))) check(relative, () => {
+  for (const relative of paths.filter(relative => /\.md$/i.test(relative) && !/^docs\/(?:archive|_templates)\//.test(relative) && !rawSources.has(relative))) check(relative, () => {
     const bytes = contents.get(relative) ?? fs.readFileSync(documentResource(root, relative)), text = bytes.toString("utf8");
+    const workId = relative.startsWith("plans/") && WORK_DIRECTORY.exec(relative.split("/")[1])?.[1];
+    if (workId) {
+      documents.set(relative, workDocument(root, relative, workId, text));
+      return;
+    }
     const { metadata, body } = parse(text);
     for (const field of FIELDS) if (!nonempty(metadata[field])) throw new Error(`missing or invalid document field ${field}`);
-    if (!TYPES.has(metadata.type)) throw new Error("unsupported document type");
+    const projectType = PROJECT_DOCS.get(relative);
+    if (projectType ? metadata.type !== projectType : !TYPES.has(metadata.type)) throw new Error("unsupported document type");
     if (!["draft", "active", "deprecated", "archived"].includes(metadata.state)) throw new Error("unsupported document state");
     if (!validDate(metadata.created) || !validDate(metadata.updated) || metadata.updated < metadata.created) throw new Error("invalid document dates");
     const filename = path.posix.basename(relative);
-    if (filename !== "INDEX.md" && !filename.startsWith(`[${metadata.type.toUpperCase()}]_`)) throw new Error("document filename must match its type");
+    if (!projectType && filename !== "INDEX.md" && !filename.startsWith(`[${metadata.type.toUpperCase()}]_`)) throw new Error("document filename must match its type");
     if (filename === "INDEX.md" && metadata.type !== "guide") throw new Error("INDEX document type must be guide");
     const legacy = !Object.hasOwn(metadata, "layer") && entries.has(relative) && legacyMatches(bytes, entries.get(relative));
     if (!legacy && !["canonical", "working"].includes(metadata.layer)) throw new Error("document layer must be canonical or working; changed/new documents cannot use legacy compatibility");
     if (["plan", "report"].includes(metadata.type) && metadata.layer !== "working") throw new Error("PLAN and REPORT must be working documents");
-    if (relative.startsWith("plans/")) {
+    if (projectType) {
+      if (metadata.layer !== "canonical") throw new Error("project documents must be canonical");
+      documentSections(visibleText(body));
+    } else if (relative.startsWith("plans/")) {
       const parts = relative.split("/");
       if (parts.length !== 3 || !/^(?:[1-9]\d*-)?[a-z0-9]+(?:-[a-z0-9]+)*$/.test(parts[1]) || metadata.layer !== "working" || metadata.task !== parts[1] || !trackingUrl(metadata.tracking)) throw new Error("task document requires plans/<stable-task>/, working layer, matching task and stable tracking URL");
     } else {
@@ -312,10 +423,27 @@ export function validateDocumentation(root, { file } = {}) {
       if (count !== 1) throw new Error(`INTENT INDEX must register every formal original exactly once: ${relative} (found ${count})`);
     }
   });
-  const taskNames = new Set(paths.filter(relative => relative.startsWith("plans/")).map(relative => relative.split("/")[1]));
+  if (workIds.size || [...PROJECT_DOCS.keys()].some(relative => paths.includes(relative)))
+    check("project navigation", () => validateProjectNavigation(root, documents));
   for (const task of taskNames) check(`plans/${task}`, () => {
     const directory = `plans/${task}`, index = documents.get(`${directory}/INDEX.md`);
     const members = [...documents.entries()].filter(([relative]) => relative.startsWith(`${directory}/`));
+    const workId = WORK_DIRECTORY.exec(task)?.[1];
+    if (workId) {
+      const [intent, design, plan] = WORK_CORE.map(name => directory + "/" + name);
+      const report = directory + "/REPORT.md", sources = directory + "/source-bindings.json";
+      for (const required of [intent, design, plan]) {
+        if (!documents.has(required)) throw new Error("missing or invalid work document: " + required);
+      }
+      if (new Set(members.map(([, item]) => item.metadata.tracking)).size !== 1)
+        throw new Error("work documents must share the same stable tracking URL");
+      for (const target of [report, sources]) {
+        if (paths.includes(target) && !documents.get(plan).targets.includes(target))
+          throw new Error("PLAN must link " + target);
+      }
+      tasks.push({ task, workId, intent, design, plan, report: documents.has(report) ? report : null });
+      return;
+    }
     const plans = members.filter(([, item]) => item.metadata.type === "plan"), reports = members.filter(([, item]) => item.metadata.type === "report");
     if (!index || plans.length !== 1 || reports.length > 1) throw new Error("task requires one INDEX, exactly one main PLAN and at most one main REPORT");
     if (members.some(([, item]) => item.metadata.tracking !== index.metadata.tracking)) throw new Error("task documents must share the same stable tracking URL");
