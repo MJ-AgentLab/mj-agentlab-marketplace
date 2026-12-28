@@ -3,17 +3,17 @@
 # 支持增量模式：项目目录已存在时，跳过初始化，仅添加新 worktree
 #
 # Usage:
-#   .\clone-bare.ps1 -RepoUrl <url> [-Branches "develop"]
+#   .\clone-bare.ps1 -RepoUrl <url> [-Branches "main"]
 #
 # Examples:
-#   # 新成员入职（克隆 develop worktree）
+#   # 新成员入职（克隆 main worktree）
 #   powershell -ExecutionPolicy Bypass -File .\clone-bare.ps1 -RepoUrl https://github.com/MJ-AgentLab/mj-agentlab-marketplace
 #
 #   # 获取特定分支
-#   powershell -ExecutionPolicy Bypass -File .\clone-bare.ps1 -RepoUrl https://github.com/MJ-AgentLab/mj-agentlab-marketplace -Branches "maintain/add-version-management"
+#   powershell -ExecutionPolicy Bypass -File .\clone-bare.ps1 -RepoUrl https://github.com/MJ-AgentLab/mj-agentlab-marketplace -Branches "feature/123-add-version-management"
 #
 #   # 同时创建多个 worktree
-#   powershell -ExecutionPolicy Bypass -File .\clone-bare.ps1 -RepoUrl https://github.com/MJ-AgentLab/mj-agentlab-marketplace -Branches "develop,main"
+#   powershell -ExecutionPolicy Bypass -File .\clone-bare.ps1 -RepoUrl https://github.com/MJ-AgentLab/mj-agentlab-marketplace -Branches "main,feature/123-example"
 #
 #   # 增量添加新分支（项目已存在时自动跳过初始化）
 #   powershell -ExecutionPolicy Bypass -File .\clone-bare.ps1 -RepoUrl https://github.com/MJ-AgentLab/mj-agentlab-marketplace -Branches "feature/12-add-release-skill"
@@ -23,7 +23,7 @@ param(
     [string]$RepoUrl,
 
     [Parameter(Mandatory=$false)]
-    [string]$Branches = "develop"
+    [string]$Branches = "main"
 )
 
 $BranchList = @($Branches -split "," | ForEach-Object { $_.Trim() })

@@ -17,10 +17,8 @@
 //     mention `uv tool install` / `--force` / bare `$three-views` in *negation* prose ("do NOT use
 //     …"), which must stay allowed.
 //
-// Deliberately NOT coupled to `VERSION`: this repo pre-bumps `develop` one patch ahead of the
-// released CHANGELOG (see [ADR]_Develop_PreBump_Adoption), so `VERSION` and the newest CHANGELOG
-// section legitimately disagree on `develop` and agree only on `main`. Asserting they match would
-// fail on `develop` in the normal steady state.
+// Historical disclosures survive later releases. Version changes and the current
+// release notes are checked separately by scripts/check-main-version.mjs.
 
 import { test } from "node:test";
 import assert from "node:assert/strict";

@@ -23,23 +23,16 @@ $ErrorActionPreference = "Stop"
 
 $ProjectRoot = Split-Path -Parent (Split-Path -Parent $MyInvocation.MyCommand.Path)
 
-# Resolve hooks directory (handle bare repo + worktree)
-$GitPath = Join-Path $ProjectRoot ".git"
-if (Test-Path $GitPath -PathType Leaf) {
-    # .git is a file (pointer to bare repo)
-    $GitDir = (Get-Content $GitPath).Trim() -replace "^gitdir:\s*", ""
-    if (-not [System.IO.Path]::IsPathRooted($GitDir)) {
-        $GitDir = Join-Path $ProjectRoot $GitDir
-    }
-    $HooksDir = Join-Path $GitDir "hooks"
-} else {
-    $HooksDir = Join-Path $GitPath "hooks"
+# Linked worktrees normally share the common repository's hooks. Ask Git for
+# its effective path and leave configured hook managers entirely alone.
+if (-not (Test-Path -LiteralPath (Join-Path $ProjectRoot ".git"))) { throw "Missing project .git" }
+$null = & git -C $ProjectRoot config --get core.hooksPath
+if ($LASTEXITCODE -eq 0) { throw "Custom core.hooksPath configured. Keep the existing hook manager." }
+if ($LASTEXITCODE -ne 1) { throw "Cannot inspect core.hooksPath" }
+$HooksDir = & git -C $ProjectRoot rev-parse --path-format=absolute --git-path hooks
+if ($LASTEXITCODE -ne 0 -or -not $HooksDir -or -not [IO.Path]::IsPathRooted($HooksDir)) {
+    throw "Cannot resolve Git hooks directory"
 }
-
-if (-not (Test-Path $HooksDir)) {
-    New-Item -ItemType Directory -Path $HooksDir -Force | Out-Null
-}
-
 $HookFile = Join-Path $HooksDir "commit-msg"
 
 $HookContent = @'
@@ -73,8 +66,6 @@ if ! echo "$MSG" | grep -qE "$PATTERN"; then
 fi
 '@
 
-Set-Content -Path $HookFile -Value $HookContent -Encoding UTF8 -NoNewline
-
 # ============================================================================
 # pre-push hook — batch validation via scripts/validate-commits.sh
 # ============================================================================
@@ -90,13 +81,12 @@ $PrePushContent = @'
 #   <local ref> <local sha> <remote ref> <remote sha>
 # For a brand-new branch (no remote yet), <remote sha> is 0000000000...
 
-REPO_ROOT=$(git rev-parse --show-toplevel 2>/dev/null) || exit 0
+REPO_ROOT=$(git rev-parse --show-toplevel) || exit 1
 VALIDATOR="$REPO_ROOT/scripts/validate-commits.sh"
 
-if [ ! -x "$VALIDATOR" ] && [ ! -r "$VALIDATOR" ]; then
-  # Script missing — skip hook (don't block push). User likely on an
-  # older revision pre-dating this hook installer.
-  exit 0
+if [ ! -r "$VALIDATOR" ]; then
+  echo "pre-push hook: missing $VALIDATOR" >&2
+  exit 1
 fi
 
 ZERO='0000000000000000000000000000000000000000'
@@ -109,9 +99,12 @@ while read -r LOCAL_REF LOCAL_SHA REMOTE_REF REMOTE_SHA; do
   fi
 
   if [ "$REMOTE_SHA" = "$ZERO" ]; then
-    # New branch — validate against upstream develop as fallback base.
-    # Use 3-dot to find the merge-base implicitly.
-    RANGE="origin/develop..$LOCAL_SHA"
+    # First push needs an actual tracking ref. Never fall back to an empty range.
+    BASE=$(git rev-parse --verify 'refs/remotes/origin/main^{commit}') || {
+      echo "pre-push hook: fetch origin/main before the first push" >&2
+      exit 1
+    }
+    RANGE="$BASE..$LOCAL_SHA"
   else
     # Existing branch — validate only the newly added commits
     RANGE="$REMOTE_SHA..$LOCAL_SHA"
@@ -126,15 +119,35 @@ done
 
 if [ $EXIT -ne 0 ]; then
   echo ""
-  echo "pre-push hook: validation failed. To bypass (NOT recommended):"
-  echo "  git push --no-verify"
-  echo "Better: fix the offending commit(s) per the suggestions above, then re-push."
+  echo "pre-push hook: validation failed. Check the Git range and commit subjects."
 fi
 
 exit $EXIT
 '@
 
-Set-Content -Path $PrePushFile -Value $PrePushContent -Encoding UTF8 -NoNewline
+# Check both destinations before writing either. Preserve existing local hooks,
+# including earlier installer versions, until the owner has reviewed them.
+$Hooks = [ordered]@{ $HookFile = $HookContent; $PrePushFile = $PrePushContent }
+foreach ($File in $Hooks.Keys) {
+    $Content = $Hooks[$File].Replace("`r`n", "`n")
+    if ((Test-Path -LiteralPath $File) -and [IO.File]::ReadAllText($File) -cne $Content) {
+        throw "Refusing to replace existing hook: $File"
+    }
+}
+[IO.Directory]::CreateDirectory($HooksDir) | Out-Null
+foreach ($File in $Hooks.Keys) {
+    if (-not (Test-Path -LiteralPath $File)) {
+        $Stream = [IO.File]::Open($File, [IO.FileMode]::CreateNew)
+        try {
+            $Bytes = [Text.Encoding]::UTF8.GetBytes($Hooks[$File].Replace("`r`n", "`n"))
+            $Stream.Write($Bytes, 0, $Bytes.Length)
+        } finally { $Stream.Dispose() }
+    }
+    if ($env:OS -ne "Windows_NT") {
+        & chmod +x -- $File
+        if ($LASTEXITCODE -ne 0) { throw "Cannot make hook executable: $File" }
+    }
+}
 
 Write-Host "Installed commit-msg hook to: $HookFile" -ForegroundColor Green
 Write-Host "Installed pre-push  hook to: $PrePushFile" -ForegroundColor Green

@@ -2,29 +2,30 @@
 # validate-commits.sh — bulk validator for marketplace commit subjects
 #
 # Synopsis:
-#   ./scripts/validate-commits.sh                       # default range: origin/develop..HEAD
-#   ./scripts/validate-commits.sh origin/main..HEAD     # custom range
-#   ./scripts/validate-commits.sh HEAD~5..HEAD          # last 5 commits
+#   bash scripts/validate-commits.sh                       # default range: refs/remotes/origin/main..HEAD
+#   bash scripts/validate-commits.sh origin/main..HEAD     # custom range
+#   bash scripts/validate-commits.sh HEAD~5..HEAD          # last 5 commits
 #
-# Exit code: 0 = all pass; 1 = >=1 failure
+# Exit code: 0 = all pass; 1 = invalid subject; 2 = unreadable range
 #
-# PATTERN is kept in sync with scripts/install-hooks.ps1 + .github/workflows/ci.yml
-# + docs/rule/[STANDARD]_Commit_Message_Convention.md §3 / §4. Single-source
-# consolidation is tracked as a future P2 refactor; for now, 4 sites must match.
+# Match validate-commits.ps1 and the generated commit-msg hook. CI delegates here.
 
 set -u
 
-RANGE="${1:-origin/develop..HEAD}"
+RANGE="${1:-refs/remotes/origin/main..HEAD}"
 
-# Canonical PATTERN — verbatim from install-hooks.ps1 line 52 + ci.yml line 32
+# See docs/rule/[STANDARD]_Commit_Message_Convention.md §3 / §4.
 PATTERN='^(feat|fix|perf|refactor|test|docs|infra)\((learn-kit|diagram-kit|explain-kit|html-guide-kit|communication-kit|marketplace|ci|scripts|deps|infra|docs-rule|docs-adr|docs-guide|docs-runbook|docs-spec|release)\): .{1,72}$'
 ALLOWED_TYPES='feat | fix | perf | refactor | test | docs | infra'
 ALLOWED_SCOPES='learn-kit | diagram-kit | explain-kit | html-guide-kit | communication-kit | marketplace | ci | scripts | deps | infra | docs-rule | docs-adr | docs-guide | docs-runbook | docs-spec | release'
 
 # Fetch commits in range (skip merges per CI convention)
-COMMITS=$(git log --no-merges --format='%H%x09%s' "$RANGE" 2>/dev/null || true)
+if ! COMMITS=$(git log --no-merges --format='%H%x09%s' --end-of-options "$RANGE" --); then
+  echo "validate-commits: cannot read range '$RANGE'" >&2
+  exit 2
+fi
 if [ -z "$COMMITS" ]; then
-  echo "validate-commits: no commits in range '$RANGE' (or range invalid)"
+  echo "validate-commits: no commits in range '$RANGE'"
   exit 0
 fi
 
@@ -98,5 +99,5 @@ echo "[FAIL] $FAILED of $TOTAL commit(s) failed PATTERN validation in range '$RA
 printf "%b" "$FAIL_OUTPUT"
 echo ""
 echo "See docs/rule/[STANDARD]_Commit_Message_Convention.md §3 / §4 / §11 for canonical whitelists + common-mistakes guidance."
-echo "Fix locally before push: 'git rebase -i <base> --reword <commit>' OR cherry-pick onto fresh branch."
+echo "Correct unpublished subjects locally. For published history, prepare a fresh short branch from main and revalidate."
 exit 1

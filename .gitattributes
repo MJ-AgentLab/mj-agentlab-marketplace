@@ -1,3 +1,5 @@
+# The generated pre-push hook runs this script with Git's POSIX shell on Windows.
+scripts/validate-commits.sh text eol=lf
 # Preserve the saved owner plan's original bytes for its recorded SHA-256.
 # Task source snapshots retain the exact bytes checked by source-bindings.json.
 plans/*/evidence/sources/** -text

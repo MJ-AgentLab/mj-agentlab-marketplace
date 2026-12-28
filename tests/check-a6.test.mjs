@@ -462,7 +462,7 @@ function commitAll(dir, message) {
 /** A repo with a base commit carrying VERSION + AGENTS.md. Returns { dir, baseSha }. */
 function makeRepo() {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "a6-repo-"));
-  git(dir, ["init", "-q", "-b", "develop"]);
+  git(dir, ["init", "-q", "-b", "main"]);
   git(dir, ["config", "user.email", "test@example.com"]);
   git(dir, ["config", "user.name", "Test"]);
   git(dir, ["config", "commit.gpgsign", "false"]);
@@ -625,7 +625,7 @@ test("CLI exits 1 when deleting root AGENTS.md is the only 'sync'", () => {
 });
 
 test("CLI uses a three-dot range: a base-branch AGENTS.md edit cannot satisfy the PR", () => {
-  // The pre-fix step used BASE..HEAD. When develop moves ahead with its own AGENTS.md
+  // The pre-fix step used BASE..HEAD. When main moves ahead with its own AGENTS.md
   // edit, that two-dot diff reports AGENTS.md as changed — the PR inherits a sync it
   // never made, and the gate opens. Three-dot compares against the merge base instead.
   withRepo((repo) => {
@@ -633,9 +633,9 @@ test("CLI uses a three-dot range: a base-branch AGENTS.md edit cannot satisfy th
     fs.writeFileSync(path.join(repo.dir, "VERSION"), "6.3.3\n");
     const headSha = commitAll(repo.dir, "pr: bump VERSION only");
 
-    git(repo.dir, ["checkout", "-q", "develop"]);
-    fs.writeFileSync(path.join(repo.dir, "AGENTS.md"), "# context\nedited on develop\n");
-    const newBaseSha = commitAll(repo.dir, "develop: unrelated AGENTS.md edit");
+    git(repo.dir, ["checkout", "-q", "main"]);
+    fs.writeFileSync(path.join(repo.dir, "AGENTS.md"), "# context\nedited on main\n");
+    const newBaseSha = commitAll(repo.dir, "main: unrelated AGENTS.md edit");
 
     // Sanity-check the premise: two-dot really does report AGENTS.md here.
     const twoDot = git(repo.dir, ["diff", "--name-only", `${newBaseSha}..${headSha}`]);

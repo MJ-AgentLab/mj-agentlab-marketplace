@@ -3,7 +3,7 @@ name: CI Performance — Issue 245
 on:
   pull_request:
     types: [labeled]
-    branches: [develop]
+    branches: [main]
 
 permissions:
   contents: read
@@ -14,12 +14,12 @@ jobs:
     if: >-
       github.event.label.name == 'perf-245'
       && github.event.pull_request.head.repo.full_name == github.repository
-      && github.event.pull_request.base.ref == 'develop'
-      && startsWith(github.event.pull_request.head.ref, 'codex/issue-245-')
+      && github.event.pull_request.base.ref == 'main'
+      && startsWith(github.event.pull_request.head.ref, 'feature/245-')
     runs-on: windows-latest
     timeout-minutes: 330
     env:
-      MJ_BENCHMARK_STAGE: ${{ github.event.pull_request.head.ref == 'codex/issue-245-fixtures' && 'fixtures' || 'core' }}
+      MJ_BENCHMARK_STAGE: ${{ github.event.pull_request.head.ref == 'feature/245-fixtures' && 'fixtures' || 'core' }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -53,8 +53,8 @@ jobs:
     if: >-
       github.event.label.name == 'perf-245-diagnostic'
       && github.event.pull_request.head.repo.full_name == github.repository
-      && github.event.pull_request.base.ref == 'develop'
-      && startsWith(github.event.pull_request.head.ref, 'codex/issue-245-')
+      && github.event.pull_request.base.ref == 'main'
+      && startsWith(github.event.pull_request.head.ref, 'feature/245-')
     runs-on: windows-latest
     timeout-minutes: 90
     steps:

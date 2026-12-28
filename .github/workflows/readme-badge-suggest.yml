@@ -27,7 +27,7 @@ name: PR Suggest — README Badge Auto-Fix
 #
 # Test note: workflow_run-triggered workflows run from the DEFAULT
 # branch's workflow definition, so this file's first opportunity to
-# fire is AFTER it merges to develop. Initial validation will be done
+# fire is AFTER it merges to main. Initial validation will be done
 # by intentionally introducing drift in a follow-up test PR.
 
 on:
@@ -44,7 +44,7 @@ jobs:
   suggest:
     name: Post README badge Suggested Change
     runs-on: ubuntu-latest
-    # Only run on PR events; skip push runs (release branches, main, develop)
+    # Only run on PR events; skip short-branch push runs
     if: >-
       github.event.workflow_run.event == 'pull_request'
       && github.event.workflow_run.pull_requests[0] != null

@@ -4,13 +4,10 @@
 
 .DESCRIPTION
     Validates commit message subjects in a given git range against the canonical
-    PATTERN regex. PATTERN is kept in sync with scripts/install-hooks.ps1 +
-    .github/workflows/ci.yml + docs/rule/[STANDARD]_Commit_Message_Convention.md
-    §3 / §4. Single-source consolidation is tracked as a future P2 refactor;
-    for now, 4 sites must match.
+    PATTERN regex shared with validate-commits.sh and the generated commit-msg hook.
 
 .PARAMETER Range
-    Git range to validate. Default: origin/develop..HEAD
+    Git range to validate. Default: refs/remotes/origin/main..HEAD
 
 .EXAMPLE
     pwsh .\scripts\validate-commits.ps1
@@ -18,11 +15,11 @@
     pwsh .\scripts\validate-commits.ps1 HEAD~5..HEAD
 
 .OUTPUTS
-    Exit code 0 = all pass; 1 = >= 1 failure.
+    Exit code 0 for success, 1 for invalid subjects, 2 for unreadable ranges.
 #>
 
 param(
-    [string]$Range = "origin/develop..HEAD"
+    [string]$Range = "refs/remotes/origin/main..HEAD"
 )
 
 Set-StrictMode -Version Latest
@@ -46,9 +43,13 @@ $AllowedScopesRegex = '^(learn-kit|diagram-kit|explain-kit|html-guide-kit|commun
 
 # Fetch commits in range (skip merges per CI convention)
 # Wrap in @(...) to force array (PowerShell deflates single-line output to scalar string)
-$Lines = @(& git log --no-merges --format='%H%x09%s' $Range 2>$null)
+$Lines = @(& git log --no-merges --format='%H%x09%s' --end-of-options $Range --)
+if ($LASTEXITCODE -ne 0) {
+    [Console]::Error.WriteLine("validate-commits: cannot read range '$Range'")
+    exit 2
+}
 if (-not $Lines -or $Lines.Count -eq 0) {
-    Write-Host "validate-commits: no commits in range '$Range' (or range invalid)"
+    Write-Host "validate-commits: no commits in range '$Range'"
     exit 0
 }
 
@@ -131,5 +132,5 @@ foreach ($Entry in $FailEntries) {
 }
 Write-Host ""
 Write-Host "See docs/rule/[STANDARD]_Commit_Message_Convention.md §3 / §4 / §11 for canonical whitelists + common-mistakes guidance."
-Write-Host "Fix locally before push: 'git rebase -i <base> --reword <commit>' OR cherry-pick onto fresh branch."
+Write-Host "Correct unpublished subjects locally. For published history, prepare a fresh short branch from main and revalidate."
 exit 1
