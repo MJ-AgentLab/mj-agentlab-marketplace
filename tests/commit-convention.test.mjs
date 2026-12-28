@@ -7,7 +7,7 @@ import {spawnSync} from "node:child_process";
 import {runCli} from "../scripts/run-cli.mjs";
 import {parse} from "yaml";
 
-const REPO=path.resolve(import.meta.dirname,".."),TEMP_ROOT=fs.realpathSync(os.tmpdir());
+const REPO=path.resolve(import.meta.dirname,".."),TEMP_ROOT=fs.realpathSync.native(os.tmpdir());
 // Resolve Git's shell from its reported installation, without assuming a host path.
 const gitExec=spawnSync("git",["--exec-path"],{encoding:"utf8"});
 const shells=["sh",...(process.platform==="win32"&&gitExec.status===0?
@@ -21,7 +21,7 @@ if(process.env.REQUIRE_PWSH==="1")assert.ok(HAVE_PWSH&&HAVE_SH&&HAVE_GIT,"requir
 const opts={skip:(!HAVE_PWSH||!HAVE_SH||!HAVE_GIT)&&"PowerShell, sh and git are required"};
 const dirs=[];
 test.after(()=>dirs.forEach(d=>{
- const resolved=fs.realpathSync(d),relative=path.relative(TEMP_ROOT,resolved);
+ const resolved=fs.realpathSync.native(d),relative=path.relative(TEMP_ROOT,resolved);
  assert.ok(relative&&!path.isAbsolute(relative)&&relative!==".."&&!relative.startsWith(`..${path.sep}`)&&path.basename(resolved).startsWith("commit-fixture-"),"cleanup must stay inside its temporary fixture root");
  fs.rmSync(resolved,{recursive:true,force:true});
 }));
@@ -71,20 +71,41 @@ async function objectWithSubject(f,subject,parent=f.base){
  return git(f.d,["commit-tree",f.tree,"-p",parent,"-m",subject]);
 }
 
+function checkStaleMain(result,local,remote){
+ assert.equal(result.status,1,result.stdout+result.stderr);
+ // Git fetch can write progress before the two unformatted exception lines.
+ assert.deepEqual(result.stderr.split(/\r?\n/).slice(-3),[
+  "System.Management.Automation.RuntimeException",
+  `Local main (${local}) differs from origin/main (${remote}). Local branch preserved. Review before retrying.`,""
+ ]);
+ assert.doesNotMatch(result.stdout,/Done!|git push/);
+}
+
 test("incremental bare setup refuses stale main before adding a tree and never suggests pushing main",opts,async()=>{
  const f=await fixture(false,false);
  const root=path.join(f.d,"workspace"),project=path.join(root,path.basename(f.d));
  fs.mkdirSync(root);
  await git(f.d,["update-ref","refs/heads/main",f.base]);
  const url=f.d.replaceAll("\\","/");
- const setup=()=>execute("pwsh",["-NoProfile","-File",path.join(REPO,"scripts/clone-bare.ps1"),"-RepoUrl",url],root);
+ const setup=()=>execute("pwsh",["-NoProfile","-NonInteractive","-Command",`
+  try {
+   & $env:FIXTURE_SCRIPT -RepoUrl $env:FIXTURE_URL
+   if (-not $?) { exit 1 }
+  } catch {
+   [Console]::Error.WriteLine($_.Exception.GetType().FullName)
+   [Console]::Error.WriteLine($_.Exception.Message)
+   exit 1
+  }`],root,undefined,{FIXTURE_SCRIPT:path.join(REPO,"scripts/clone-bare.ps1"),FIXTURE_URL:url});
  await git(root,["clone","--bare",url,path.join(project,".bare")]);
  fs.writeFileSync(path.join(project,".git"),"gitdir: ./.bare\n");
  const newer=await objectWithSubject(f,"test(scripts): newer main");
  await git(f.d,["update-ref","refs/heads/main",newer]);
  const stale=await setup();
- assert.notEqual(stale.status,0);assert.match(stale.stdout+stale.stderr,/Local main.*differs from origin\/main/s);
- assert.doesNotMatch(stale.stdout,/Done!|git push/);
+ checkStaleMain(stale,f.base,newer);
+ assert.throws(()=>checkStaleMain({...stale,status:0},f.base,newer),assert.AssertionError);
+ const wrongType=stale.stderr.replaceAll("System.Management.Automation.RuntimeException","System.InvalidOperationException");
+ assert.throws(()=>checkStaleMain({...stale,stderr:wrongType},f.base,newer),assert.AssertionError);
+ assert.throws(()=>checkStaleMain(stale,newer,f.base),assert.AssertionError);
  assert.equal(await git(project,["rev-parse","refs/heads/main"]),f.base);
  assert.equal(await git(project,["rev-parse","refs/remotes/origin/main"]),newer);
  assert.equal(fs.existsSync(path.join(project,"main")),false);
@@ -96,17 +117,32 @@ test("incremental bare setup refuses stale main before adding a tree and never s
  assert.equal((await setup()).status,0);
  const next=await objectWithSubject(f,"test(scripts): main moved again",newer);
  await git(f.d,["update-ref","refs/heads/main",next]);
- assert.notEqual((await setup()).status,0);
+ checkStaleMain(await setup(),newer,next);
  assert.equal(await git(path.join(project,"main"),["rev-parse","HEAD"]),newer);
 });
+
+function fixtureHooks(d,reported){
+ // Git may expand a Windows short path. Only the parent must already exist.
+ assert.ok(path.isAbsolute(reported));
+ assert.equal(path.basename(reported),"hooks");
+ const parent=path.join(d,".git");
+ assert.ok(fs.lstatSync(parent).isDirectory());
+ const actual=fs.realpathSync.native(path.dirname(reported));
+ assert.equal(actual,fs.realpathSync.native(parent));
+ const hooks=path.join(actual,"hooks");
+ const existing=fs.lstatSync(hooks,{throwIfNoEntry:false});
+ if(existing)assert.ok(existing.isDirectory());
+ return hooks;
+}
 
 test("linked worktree installs where Git runs hooks, preserving custom paths and foreign hooks",opts,async()=>{
  const f=await fixture(true,false),linked=path.join(f.d,"linked tree");
  await git(f.d,["worktree","add","--detach",linked,f.base]);
  fs.cpSync(path.join(f.d,"scripts"),path.join(linked,"scripts"),{recursive:true});
  const install=()=>execute("pwsh",["-NoProfile","-File","./scripts/install-hooks.ps1"],linked);
- const hooks=await git(linked,["rev-parse","--path-format=absolute","--git-path","hooks"]);
- assert.equal(path.resolve(hooks),path.join(f.d,".git","hooks"));
+ const hooks=fixtureHooks(f.d,await git(linked,["rev-parse","--path-format=absolute","--git-path","hooks"]));
+ assert.throws(()=>fixtureHooks(f.d,path.join(linked,"hooks")),assert.AssertionError);
+ assert.throws(()=>fixtureHooks(f.d,path.join(f.d,".git","other")),assert.AssertionError);
  const pre=path.join(hooks,"pre-push"),msg=path.join(hooks,"commit-msg");
  fs.mkdirSync(hooks,{recursive:true});
  fs.writeFileSync(pre,"custom");
