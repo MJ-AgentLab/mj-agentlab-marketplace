@@ -9,7 +9,7 @@ assignees: ""
 ## 原意依据
 
 <!-- 按 INTENT 规范分层：已有独立正本则只链接该正本和完整接受基线，并说明本任务承担范围；明确单任务直接填写下列原意区，纯格式维护可标不适用。已有清楚来源/同范围决定直接复用，不重复访谈。 -->
-<!-- 规范：https://github.com/MJ-AgentLab/mj-agentlab-marketplace/blob/develop/docs/rule/%5BSTANDARD%5D_AI_Engineering_Intent.md -->
+<!-- 规范：https://github.com/MJ-AgentLab/mj-agentlab-marketplace/blob/main/docs/rule/%5BSTANDARD%5D_AI_Engineering_Intent.md -->
 
 **问题与现状**：来源、提出者和遇到的问题；区分事实/反馈/假设。
 
@@ -37,4 +37,4 @@ assignees: ""
 涉及 Plugin、已知风险、依赖 Issue #xx
 
 > **分支命名**：`feature/<本 Issue 编号>-<简述>`（例：`feature/12-add-release-skill`）
-> 详见 [GUIDE Contributing](https://github.com/MJ-AgentLab/mj-agentlab-marketplace/blob/develop/docs/guide/%5BGUIDE%5D_Contributing.md)
+> 详见 [GUIDE Contributing](https://github.com/MJ-AgentLab/mj-agentlab-marketplace/blob/main/CONTRIBUTING.md)

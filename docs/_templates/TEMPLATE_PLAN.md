@@ -40,7 +40,7 @@ tracking: <actual repository Issue/PR URL or stable Codex/ChatGPT task URL>
 
 ## Execution, dependencies and batches
 
-<Ordered actions, dependencies, expected result and completion evidence. For split work: one Epic, one active main PR to develop, child PRs to its integration branch; link actual PRs. Each later batch keeps the original Epic and directory, with its own accepted baseline. Small tasks use existing Issue/PR.>
+<Ordered actions, dependencies, expected result and completion evidence. For split work: one Epic, one active short-branch PR to main at a time. Link the actual PR and tested base/head/tree. Each later batch keeps the original Epic and directory, with its own accepted baseline. Small tasks use existing Issue/PR.>
 
 ## Verification and recovery
 

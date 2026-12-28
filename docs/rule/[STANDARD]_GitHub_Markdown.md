@@ -1,12 +1,13 @@
 ---
 type: standard
 scope: marketplace
-summary: GitHub-Flavored Markdown v1.0 — ATX headings, GFM tables, alerts, frontmatter syntax for marketplace docs
+summary: GitHub-Flavored Markdown v1.1 — ATX headings, GFM tables, alerts, frontmatter syntax for marketplace docs
 owner: marketplace-maintainers
 created: 2026-05-15
-updated: 2026-05-15
+updated: 2026-12-28
 state: active
-version: v1.0
+version: v1.1
+layer: canonical
 domain: governance
 tags:
   - markdown
@@ -377,7 +378,7 @@ See [Marketplace Overview](../archive/[DEPRECATED]_[GUIDE]_Marketplace_Project_O
 > Always commit `plugin.json` and `SKILL.md` together — they form the plugin contract.
 
 ```bash
-gh pr create --base develop --body-file PR_BODY.md
+gh pr create --base main --body-file PR_BODY.md
 ```
 ```
 

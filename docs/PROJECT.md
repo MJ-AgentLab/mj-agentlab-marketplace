@@ -6,7 +6,7 @@ owner: marketplace-maintainers
 created: 2026-12-28
 updated: 2026-12-28
 state: draft
-version: v1.0
+version: v1.1
 layer: canonical
 ---
 
@@ -32,7 +32,7 @@ ChatGPT 桌面端和 Codex 本地用户通过[已注册的市场](../.agents/plu
 
 | 对象 | 可依赖的条件与限制 |
 |---|---|
-| 托管与协作 | [GitHub 公共仓库](https://github.com/MJ-AgentLab/mj-agentlab-marketplace)，Windows 本地共用裸仓和独立工作树。main 为默认分支，main 与 develop 现有保护继续适用。个人单 main 与零人工互审为目标，尚未生效。 |
+| 托管与协作 | [GitHub 公共仓库](https://github.com/MJ-AgentLab/mj-agentlab-marketplace)，Windows 本地共用裸仓和独立工作树。main 为默认分支，main 与 develop 现有保护继续适用。[单 main 候选](../CONTRIBUTING.md)采用短期分支 PR 和 Merge commit。零人工互审要求尚未生效，独立 Review、Validation 和真实 CI 保留。 |
 | 工具 | Codex 工程技能见 [AGENTS](../AGENTS.md)。Node.js / npm 命令和依赖见 [package.json](../package.json) 与[锁文件](../package-lock.json)。Codex CLI 验收基线 0.147.0。保留 Windows、Linux 检查与原有 Python 验证。 |
 | 门禁与发行 | [CI](../.github/workflows/ci.yml) 与[发行工作流](../.github/workflows/release.yml)仍按实有配置运行。维持原安装、品牌、清单与版本契约。治理候选仅对比插件文件和 Git 对象，常规 CI 的自然检查保留。 |
 | 资源 | 复用本机与现有 GitHub 服务。权限以实际账号和授权为准。不新建远程 EAC、Runner、Harbor 或 Gitee。尚无获准绑定的本地资产根，不引用其他项目的风险例外。 |
@@ -42,5 +42,5 @@ ChatGPT 桌面端和 Codex 本地用户通过[已注册的市场](../.agents/plu
 Main 统筹并核收，Implementation 实施，Review 与 Validation 分别独立审查、验证。Owner 决定范围、重大风险和最终接受。按[实施计划](../plans/MGA-marketplace-governance-alignment/PLAN.md)分阶段取证，逐项核对方案第 5 节 AC01–06。工程候选、远端生效和最终接受分别记录。实时进度归主 Issue。
 
 - Main 在资产使用前核定本地路径、权限、容量及恢复条件。绑定与凭证登记尚未实施。严禁提交秘密值。
-- 预升进入 main 或手动调度可能触发真实发行。Main 在首次公开推送前核准精确候选与授权，实证新门禁前保留旧保护。Ruleset 修改、删除及收尾须另核具名授权。
+- main push 涉及 VERSION 或手动调度可能触发真实发行。首次公开推送前由 Owner 确认精确候选和公开内容，实证新门禁前保留旧保护。Ruleset 修改、删除及收尾须另核具名授权。
 - 每次调整范围、资源或验收条件，原位更新本页，链接决定和可恢复版本。既有失败、延期和未获批准的环节继续按原记录解释。

@@ -6,7 +6,7 @@ owner: marketplace-maintainers
 created: 2026-10-09
 updated: 2026-12-28
 state: active
-version: v3.3
+version: v3.4
 layer: canonical
 supersedes:
   - ../archive/[DEPRECATED]_[STANDARD]_Documentation_Framework_v2.0.md
@@ -54,7 +54,7 @@ docs 普通文档及原制任务文档必需 `type/scope/summary/owner/created/u
 
 - 任务普通文档必填 `task`，精确等于目录 basename；`tracking` 是真实已知的本仓库 Issue/PR HTTPS URL，或稳定任务入口 `codex://threads/<UUID>` / `https://chatgpt.com/c/<UUID>`，同目录一致。尚无 Issue/PR 可直接使用实际任务入口，不为建目录强建 Issue，不编造身份；定位暂不可得时记录限制并补实际来源。
 - INDEX 使用 `type: guide`、working；`plan` 为本目录主 PLAN 相对链接，REPORT 存在后填写 `report`，未产生则省略；`canonical` 数组至少链接一项适用 docs 正本。
-- PLAN/REPORT 分别使用 `type: plan/report`、working 与 `[PLAN]_<Topic>.md` / `[REPORT]_<Topic>.md` 命名，由 INDEX 绑定。新会话、子 PR、失败恢复及批次切换均复用。
+- PLAN/REPORT 分别使用 `type: plan/report`、working 与 `[PLAN]_<Topic>.md` / `[REPORT]_<Topic>.md` 命名，由 INDEX 绑定。新会话、后续 PR、失败恢复及批次切换均复用。
 - 使用具名来源清单时，INDEX 的 `sources` 指向 `./source-bindings.json`，正文提供入口。原件、快照及运行闭包各按实际用途检查。
 - evidence/ 只保存必要脱敏证据和恢复信息，保留原格式；凭据、环境文件、受限备份进入各自受限存储。
 
@@ -92,9 +92,9 @@ PLAN 保存范围/非目标、原意/接受来源、完整接受基线、顺序/
 
 ## §4.3.1 A6 / Check
 
-根 AGENTS.md 的 A/M 算同步，D/T 不算；三点 diff、NUL 路径解析与 shell:false 保持。检查器来自目标 base，PR 不自选。无实质同步时，title 的 [skip a6] 与当前 head SHA 非作者 OWNER/MEMBER/COLLABORATOR 最新 APPROVED review 同时成立，body 精确等于 A6 N/A confirmed。旧批准、撤销、作者自签或仅 token 不能开门；失败 fail closed。required-check 名称保留 A6 / Check 与 Validate Structure，workflow YAML 仍来自 PR merge ref，独立审查是该层约束。
+根 AGENTS.md 的 A/M 算同步，D/T 不算；三点 diff、NUL 路径解析与 shell:false 保持。检查器来自目标 base，PR 不自选。无实质同步时，title 的 [skip a6] 与当前 head SHA 非作者 OWNER/MEMBER/COLLABORATOR 最新 APPROVED review 同时成立，body 精确等于 A6 N/A confirmed。旧批准、撤销、作者自签或仅 token 不能开门；失败 fail closed。main 现行必需检查为 Validate Structure，A6 / Check 另在 main PR 与评审事件运行，缺少 base 检查器即失败，workflow YAML 仍来自 PR merge ref，独立审查是该层约束。
 
-内部子 PR 同样保留实际内容检查与 A6 同步，其合并授权按[执行规范](./[STANDARD]_AI_Engineering_Execution_HITL_Prompt.md)区分受保护目标；不设保护不表示跳过 Harness。
+各批短期分支 PR 均保留内容检查与 A6 同步，合并按[执行规范](./[STANDARD]_AI_Engineering_Execution_HITL_Prompt.md)与实际保护执行。
 
 ## Links, index and acceptance
 

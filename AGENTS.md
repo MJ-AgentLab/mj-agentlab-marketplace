@@ -2,7 +2,7 @@
 
 ## 项目上下文
 
-先读[项目定义](docs/PROJECT.md)、[工程宪法](docs/CONSTITUTION.md)和[文档索引](docs/INDEX.md)。MGA 本地文档候选不改变实际保护与授权。公开 8.3.5 见[发行记录](docs/runbook/[RUNBOOK]_Marketplace_8_3_5_Release_Readiness.md)，develop 预升未发布。
+先读[项目定义](docs/PROJECT.md)、[工程宪法](docs/CONSTITUTION.md)和[文档索引](docs/INDEX.md)。MGA 本地单主线候选不改变实际保护与授权。公开 8.3.5 见[发行记录](docs/runbook/[RUNBOOK]_Marketplace_8_3_5_Release_Readiness.md)，develop 预升未发布。
 
 manifest 的公开示例按[插件契约](docs/spec/[SPEC]_Plugin_Json_Schema.md)保留完整路由，最多三条，各原值不超过 128 个 Unicode scalar values；严格校验防止客户端忽略超长示例而丢失公开入口，不依赖空白归一化。
 
@@ -38,9 +38,9 @@ INTENT验收与限制见[REPORT](plans/263-intent-mechanism/[REPORT]_Intent_Mech
 
 ## 开发流程
 
-使用独立 worktree 分支实施，保持 main / develop 工作区干净。变更执行前读取受影响的规范：治理用 [AI 工程规范](docs/rule/[STANDARD]_AI_Engineering_Execution_HITL_Prompt.md)，文档用 [文档框架](docs/rule/[STANDARD]_Documentation_Framework.md)，提交用 [提交规范](docs/rule/[STANDARD]_Commit_Message_Convention.md)，发布用 [发布操作](docs/runbook/[RUNBOOK]_Release_Operations.md)。
+从核实的 origin/main 派生短期 feature/<Issue>-<slug> 和独立 worktree，PR 指向 main，按授权用 Merge commit。首次公开推送由 Owner 确认精确候选和公开内容。独立审查、验证和真实 CI 均保留。当前 main/develop 保护仍生效，禁止强推或绕过。变更执行前读取受影响的规范：治理用 [AI 工程规范](docs/rule/[STANDARD]_AI_Engineering_Execution_HITL_Prompt.md)，文档用 [文档框架](docs/rule/[STANDARD]_Documentation_Framework.md)，提交用 [提交规范](docs/rule/[STANDARD]_Commit_Message_Convention.md)，发布用 [发布操作](docs/runbook/[RUNBOOK]_Release_Operations.md)。
 
-A6 同步根 AGENTS.md。常规工程门禁保留 npm test、npm run validate、npm run smoke:codex 和真实 Python 检查。MGA 本地按已放行范围核文档与文件一致性，不另跑插件功能和安装。未审验的目标流程不替代实际保护。
+A6 同步根 AGENTS.md。常规工程门禁保留 npm test、npm run validate、npm run smoke:codex 和真实 Python 检查。MGA 本地按已放行范围核文档与文件一致性，不另跑插件功能和安装。A6 只用事件 base 检查器。普通变更保持 VERSION 和 badge，合入 main 的 VERSION 路径变化及手动调度均可能触发发行，须另核发布授权。
 
 Codex latest canary 的技能路径须按同一提示文本的 Skill roots 表展开别名，再核对实际缓存与仓库作用域；缺失映射或路径越界须失败。兼容 canary 不改变 0.147.0 验收基线，实际复验见 [迁移验收记录](docs/runbook/[RUNBOOK]_ChatGPT_Codex_Migration_Acceptance.md)。
 

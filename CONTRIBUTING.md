@@ -2,6 +2,13 @@
 
 先核[项目范围](docs/PROJECT.md)、[决策责任](docs/CONSTITUTION.md)及[工程执行规范](docs/rule/[STANDARD]_AI_Engineering_Execution_HITL_Prompt.md)。在独立 worktree 和任务分支实施。MGA 的单主线方案尚未生效，main/develop 仍按真实保护走 PR。编辑、提交和对外操作各按实际授权执行。
 
+## 单主线候选
+
+- 先运行 `git fetch origin refs/heads/main:refs/remotes/origin/main` 并核对 SHA。失败就停止依赖该基准的操作。从该提交创建独立工作树，默认 `feature/<Issue>-<slug>`，修复、文档和维护也可用 `fix/`、`docs/`、`chore/`，均带 Issue 编号和小写短横线描述。
+- 用 `bash scripts/validate-commits.sh` 或 `pwsh ./scripts/validate-commits.ps1` 检查 `refs/remotes/origin/main..HEAD`。用 `node scripts/check-main-version.mjs <main完整SHA> <候选完整SHA>` 预检版本。普通任务不改 VERSION，不预升。
+- 首次公开推送由 Owner 确认精确提交、目标与公开内容。短期分支推送与目标为 main 的 PR 分别执行 CI。PR 使用事件 base/head 校验提交，在候选合并树做结构及版本检查。独立审查、验证、真实规则和授权满足后用 Merge commit，禁止强推。
+- main 收到涉及 VERSION 的 push 可触发发布，显式调度也可发布。两条路径均须核对授权及[发布操作](docs/runbook/[RUNBOOK]_Release_Operations.md)。文档与普通代码 PR 不能代替发行决定。
+
 [文档框架](docs/rule/[STANDARD]_Documentation_Framework.md)区分简单 Issue、新 Work ID 目录与既有任务。用 `node scripts/document-harness.mjs` 核对两套文档结构。
 
 提交遵循 [提交规范](docs/rule/[STANDARD]_Commit_Message_Convention.md) 的 type(scope): summary，使用实际 Codex 协作者署名。发布历史提交保留，不改写旧版本记录。

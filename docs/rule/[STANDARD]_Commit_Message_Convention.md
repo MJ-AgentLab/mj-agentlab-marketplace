@@ -1,12 +1,13 @@
 ---
 type: standard
 scope: marketplace
-summary: Commit message format v1.6 — prepare communication-kit after html-guide-kit reservation
+summary: Commit subjects, short branches and main comparison ranges
 owner: marketplace-maintainers
 created: 2026-05-15
-updated: 2026-10-12
+updated: 2026-12-28
 state: active
-version: v1.6
+version: v1.7
+layer: canonical
 domain: governance
 tags:
   - commit
@@ -106,24 +107,22 @@ Root `CONTRIBUTING.md` (per Documentation Framework v1.6 §1.1 root-level named 
 
 ### §4.1 Special: `release` scope
 
-`infra(release)` is conventionally used for VERSION-bump commits in release PRs. The `release` scope signals "this commit triggers the release.yml workflow upon merge to main" — reviewers should treat it with care. The historical commit `infra(release): bump marketplace 3.2.1 → 4.0.0` (77a0c9d) is the canonical example.
+`infra(release)` is conventionally used for VERSION-bump commits in release PRs. The release workflow responds to a main push that changes VERSION or an explicit dispatch. A commit subject alone cannot trigger it. The historical commit `infra(release): bump marketplace 3.2.1 → 4.0.0` (77a0c9d) is the canonical example.
 
 ## §5 Branch-Type × Commit-Type Matrix
 
-Marketplace uses 6 branch types (per root `CONTRIBUTING.md`). Each branch type allows a specific set of commit types:
+Short branches target main. These review conventions complement the shared subject pattern.
 
 | Branch Type | Allowed Commit Types | Common Misuse |
 |-------------|---------------------|---------------|
-| `feature/*` | `feat`, `perf`, `refactor`, `test`, `docs`, `infra` | overusing `fix` (use `bugfix/*` branch) |
-| `bugfix/*` | `fix`, `test`, `docs` | adding `feat` (cleanly split to feature/* branch) |
-| `documentation/*` | `docs` only | mixing `feat` or `fix` (must split) |
-| `maintain/*` | `infra`, `docs` | mixing `feat` or `fix` |
-| `hotfix/*` | `fix` only (occasionally `test`) | broad `feat` work; hotfix should be minimal |
-| `release/*` | `infra` (typically `infra(release)`), optionally `docs` for CHANGELOG promotion | implementing new features in a release branch |
+| `feature/*` | `feat`, `perf`, `refactor`, `test`, `docs`, `infra` | overusing `fix` (use `fix/*` branch) |
+| `fix/*` | `fix`, `test`, `docs` | adding `feat` (cleanly split to feature/* branch) |
+| `docs/*` | `docs` only | mixing `feat` or `fix` (must split) |
+| `chore/*` | `infra`, `docs` | mixing `feat` or `fix` |
 
-**Why this matters**: branch type signals reviewer expectations (e.g., a `documentation/*` PR should be quickly reviewable since no code touches; a `hotfix/*` PR is critical and should be small). Commit types that don't match the branch type confuse reviewers and break the CI 6-step assumption.
+Use a short fix branch for urgent changes. An authorized release also uses a short PR to main with `infra(release)` and any associated documentation. The same checks apply.
 
-The `/mp-git-commit` skill validates this matrix at commit time.
+Review the branch convention with `/mp-git-commit`. Hooks enforce the subject pattern independently of branch type.
 
 ## §6 Commit Splitting Guidance
 
@@ -217,20 +216,20 @@ Before pushing, run `git log --oneline -5` and inspect:
 
 ### §9.3 CI Gates (current)
 
-The complete commit-validation stack as of v1.1+ (commit-validation tooling hardening + P2 CI feedback):
+These layers share the same subject convention.
 
 | Layer | Trigger | What it does |
 |-------|---------|--------------|
 | Local `commit-msg` git hook | Each `git commit` | Inline PATTERN check; blocks bad commit at commit-time |
 | Local `pre-push` git hook | Each `git push` | Delegates to `scripts/validate-commits.sh`; catches amend / cherry-pick / rebase slips |
 | `scripts/validate-commits.{sh,ps1}` | CLI / skills / hooks | Single source of validation logic + suggest-fix output |
-| `/mp-git-commit` Step 8 | After each skill commit | Auto-runs validator on `HEAD~N..HEAD` |
-| `/mp-git-push` checklist item 8 | Before each skill push | BLOCK on FAIL regardless of hook install state |
-| `/mp-flow-self-review` item 8 | Pre-PR self-review | Mandates running validator + pasting output to «本地验证» |
+| `mp-git-commit` | Before committing | Review the diff and follow the subject convention |
+| `mp-git-push` | Before pushing | Check the main range even if hooks are absent |
+| `mp-flow-self-review` | Before opening a PR | Report the validation performed and remaining limitations |
 | `.github/workflows/ci.yml` Validate Structure job | On PR + push | Delegates to `scripts/validate-commits.sh` (same suggest-fix output) |
 | `.github/workflows/comment-on-pr.yml` | After CI completes on PR | Posts/updates sticky PR comment with per-commit FAIL details + how-to-fix |
 
-All 8 layers use the same PATTERN definition (3 sites: validate-commits.sh + install-hooks.ps1 commit-msg hook + STANDARD §3+§4). Future v1.2+ candidate: collapse to single-source (e.g., commit-msg hook reads PATTERN from a config file or generates from the script).
+Keep both validators and the generated commit-msg hook in sync with §3 and §4. CI runs the Shell validator.
 
 ## §11 Common Mistakes (post-v4.5.0 lessons)
 
@@ -270,11 +269,11 @@ Tip: when mixing Chinese / symbols, target 50-60 char summary to leave headroom.
 Bad (75 chars): `feat(docs-rule): HITL STANDARD v1.3 -> v1.4 §0 Universal Skeleton + 内化 generic HITL workflow`
 Good (64 chars): `feat(docs-rule): HITL STANDARD v1.3 -> v1.4 §0 universal skeleton internalization`
 
-### §11.4 `documentation/*` branch PR template recommendation vs CI hook reality
+### §11.4 `docs/*` branch PR template recommendation vs CI hook reality
 
-The `.github/PULL_REQUEST_TEMPLATE/documentation.md` self-check item 8 suggests «documentation/* branches use only `docs` type». This is a **stylistic recommendation**, not a hook-enforced rule. CI's PATTERN accepts the wider type set (`feat`/`refactor`/`infra`/etc.) on any branch.
+The `.github/PULL_REQUEST_TEMPLATE/documentation.md` self-check item 8 suggests «docs/* branches use only `docs` type». This is a **stylistic recommendation**, not a hook-enforced rule. CI's PATTERN accepts the wider type set (`feat`/`refactor`/`infra`/etc.) on any branch.
 
-Reviewers may choose stricter convention during PR review (e.g., asking for `docs(marketplace): ...` instead of `feat(marketplace): ...` on a documentation/* branch). CI will **not** auto-reject for type-vs-branch-type mismatch.
+Reviewers may choose stricter convention during PR review (e.g., asking for `docs(marketplace): ...` instead of `feat(marketplace): ...` on a docs/* branch). CI will **not** auto-reject for type-vs-branch-type mismatch.
 
 If unsure, prefer the more specific semantic type (`feat` for new file, `refactor` for restructuring, `chore` → use `docs`/`refactor`/`infra` per §11.1).
 
@@ -283,27 +282,29 @@ If unsure, prefer the more specific semantic type (`feat` for new file, `refacto
 Run `scripts/validate-commits.{sh,ps1}` **before** `git push`:
 
 ```bash
-./scripts/validate-commits.sh                       # default: origin/develop..HEAD
-./scripts/validate-commits.sh origin/main..HEAD     # custom range
+git fetch origin refs/heads/main:refs/remotes/origin/main
+bash scripts/validate-commits.sh                    # default refs/remotes/origin/main..HEAD
+bash scripts/validate-commits.sh HEAD~1..HEAD       # custom range
 ```
 
 ```powershell
 pwsh ./scripts/validate-commits.ps1
 ```
 
-Catches violations BEFORE CI rejection — saves the close-PR / delete-branch / cherry-pick rebuild cycle (~30 min on a real failure batch).
+Verify the fetch succeeded before using the tracking ref. An empty range passes. An unreadable range fails. CI pins PR base and head SHAs and fetches main for short-branch pushes.
 
-Alternative: install the pre-push hook once (auto-validates every push):
+With permission to install shared hooks, run the following command.
 ```powershell
 pwsh ./scripts/install-hooks.ps1
 ```
 
-This installs both `commit-msg` (per-commit validation at commit time) and `pre-push` (batch validation at push time) hooks. The latter catches violations introduced via `git commit --amend` / `git cherry-pick` / `git rebase` that bypass `commit-msg`.
+Git selects the effective hooks directory, shared by linked worktrees. The installer refuses custom `core.hooksPath` or conflicting hooks. `commit-msg` validates each subject. `pre-push` validates the local tip against the remote tip for an update or `refs/remotes/origin/main` for a first push. A missing base stops the push.
 
 ## §10 Change History
 
 | Version | Date | Summary |
 |---------|------|---------|
+| v1.7 | 2026-12-28 | Document the main comparison, short branches and shared hook installation. Refs #307. |
 | v1.6 | 2026-10-12 | Prepare communication-kit after the merged html-guide-kit scope reservation; preserve all existing scopes and synchronize generated hooks, validators and their execution tests. No runtime registration or real version transition. Refs #222. |
 | v1.5 | 2026-10-12 | Reserve html-guide-kit scope for staged implementation; synchronize generated hooks and Shell/PowerShell validators, with positive and negative execution tests. Runtime registration remains unchanged in PR1. |
 | v1.4 | 2026-10-09 | Add explain-kit for the independent two-skill plugin. Synchronize install-hooks.ps1 and validate-commits.{sh,ps1} pattern, help and diagnostics. No change to the seven types or historical scopes. |

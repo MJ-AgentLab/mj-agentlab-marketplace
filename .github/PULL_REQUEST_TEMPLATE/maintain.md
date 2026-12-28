@@ -1,6 +1,6 @@
 ---
 name: Maintain PR
-about: CI/CD、脚本、依赖等基础设施维护 (maintain/*) 的 Pull Request
+about: CI/CD、脚本、依赖等基础设施维护 (chore/*) 的 Pull Request
 ---
 
 ## 变更摘要

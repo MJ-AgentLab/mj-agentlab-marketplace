@@ -6,7 +6,7 @@ owner: marketplace-maintainers
 created: 2026-10-09
 updated: 2026-12-28
 state: active
-version: v3.1
+version: v3.2
 layer: canonical
 supersedes:
   - ../archive/[DEPRECATED]_[STANDARD]_AI_Engineering_Execution_HITL_Prompt_v2.1.md
@@ -26,7 +26,7 @@ supersedes:
 | 集中授权，条件复用 | 明确范围可集中授权；目标、对象、环境、权限、风险边界未实质变化时复用，越界重授权。常规排程、修复、阶段切换及重跑由 Agent 执行。 |
 | 可执行约束，证据驱动 | Harness 自动执行必要门禁；Agent 自主验证、诊断、修复，证据可复现可追溯。不足不称通过，修复不静默放宽冻结判准。 |
 | 风险隔离，可控恢复 | 自主执行止于技术权限边界；不可逆操作满足专门控制；发布变更具备适配风险的观测信号、停止条件、责任和恢复能力。 |
-| 单 Epic、单活动主 PR、多子 PR | 需要拆分的任务使用一个 Epic、同时一个活动主 PR、多子 PR；内部路径不设保护，Agent 在必要门禁后合并，最终主 PR 满足 develop 实际保护。 |
+| 单 Epic、单活动主 PR | 分批交付复用任务目录，每批从最新 main 派生短期分支，直接向 main 提 PR，逐批核验。 |
 
 Owner 决策时给 2–3 个明确选项、影响和有理由的推荐，必须等待的决定保持待答。已决定不重复询问，推荐不视为批准，不要求 Owner 复制命令。原生持续显示须实证；文字重述/pending 不算窗口通过，宿主不满足则延期对应入口。
 
@@ -34,19 +34,19 @@ Owner 决策时给 2–3 个明确选项、影响和有理由的推荐，必须�
 
 ## Workflow
 
-Intake → Repo Scan → Plan → ADR → Author → Compliance → Dogfood → Self-review → Commit/Push/PR → Review/Merge → Post-merge。使用独立 worktree，main/develop 工作区保持干净；阶段技能在 .agents/skills，工具受限时用可用能力完成并保留限制。
+Intake → Repo Scan → Plan → ADR → Author → Compliance → Dogfood → Self-review → Commit/Push/PR → Review/Merge → Post-merge。使用独立 worktree，保持其他工作区干净；阶段技能在 .agents/skills，工具受限时用可用能力完成并保留限制。
 
 先读 [PROJECT](../PROJECT.md) 和 [CONSTITUTION](../CONSTITUTION.md) 的适用状态。按[文档框架](./[STANDARD]_Documentation_Framework.md)复用稳定目录。新复杂工作从 INTENT 查原意和接受版本，沿 DESIGN、PLAN 查取舍、实施与验证，按需另读 REPORT。原制从 INDEX 找主 PLAN、REPORT 和独立 INTENT。简单工作沿 Issue。实际决定保留时间、范围、来源及待同步正本，交付前回写已接受的长期结论。
 
-以下分支和保护描述对应既有流程。MGA 审定方案中的单主线仍待实际切换，工作文档接入不授予推送、合并、变更保护、删除或发布权限。
+以下为 MGA 本地候选。当前 main 与 develop 真实保护继续适用。个人模式目标为零人工互审门槛，尚未生效。候选不授予推送、合并、变更保护、删除或发布权限。
 
 ## Epic and pull requests
 
-需要拆分的任务由 Epic 维护接受范围、进度、批次、责任/下一操作、延期和关闭条件。主 PR 从任务集成分支指向受保护 develop，子 PR 的 base 指向集成分支；集成分支不是仓库 main。
+需要拆分的任务由 Epic 维护接受范围、进度、批次、责任/下一操作、延期和关闭条件。每批从核实的 origin/main 派生独立短期分支，默认 feature/<Issue>-<slug>，按[贡献指南](../../CONTRIBUTING.md)直接向 main 提 PR。同一 Epic 同时最多一个活动主 PR。小任务沿 Issue 即可。旧 HTML 等阶段合同及当时拓扑原样保留。
 
-创建前核对 rulesets、权限与自动化覆盖。子分支和集成分支采用实际允许的不受保护内部路径，不擅改 main/develop；全局规则阻断时提交最小必要事实及决定选项。Agent 独立审查并执行 Harness，绑定实际 head/base 与候选合并树，范围、必要检查和线程通过后可按已有授权合并，无须额外索取内部 GitHub 非作者批准。若实际规则保护该分支则仍须满足，不 bypass；内部 A6 例外仍遵守其专门签核。
+首推前由 Owner 确认精确 SHA、目标和公开内容。先核权限、实际 Rulesets、检查覆盖与版本差异。分支 push 按本次成功抓取的 main 与推送 SHA 检查，PR 按事件 base/head 判断新增提交，实际合并树执行结构与版本检查。基准缺失即停。普通任务不得带入预升，VERSION 变化按发布操作办理。
 
-集成分支变化后复验受影响范围；最终主 PR 满足 develop 实际 CI、当前 head 非作者批准、线程和基线门禁。合并后核对实际 merge SHA/tree、复验再认定批次交付。延期留原 Epic；恢复后创建下一批主 PR，复用目录，每批接受/验证分别绑定，同时最多一个活动主 PR。旧 HTML 等阶段合同和真实拓扑保留，小任务不强制 Epic/多层 PR。
+独立 Review 和 Validation 绑定 head/base 与候选合并树，核范围、Harness、A6、CI 和线程。最新 main 基线、必需 Validate Structure、当前 head 实际非作者批准、最新推送者以外批准及适用 CODEOWNER 要求按真实保护满足。不得绕过或强推。候选变化重验受影响范围，通过后按工作授权使用 Merge commit。核实实际 merge SHA/tree 并复验，延期留原 Epic，后续批次复用目录并分别绑定接受与验证。
 
 ## Verification and release
 
