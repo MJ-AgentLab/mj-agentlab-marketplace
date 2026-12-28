@@ -6,7 +6,7 @@ owner: ranzuozhou
 created: 2026-05-18
 updated: 2026-12-28
 state: active
-version: v1.3
+version: v1.4
 layer: canonical
 domain: release
 related:
@@ -21,7 +21,7 @@ revision: |
 
 # [ADR] develop 分支 Post-Release 预 bump 机制
 
-> 适用范围（2026-12-28）　下文保留双分支时期的决定与证据。MGA 单 main 候选按[版本指南](../guide/[GUIDE]_Version_Management.md)检查发行差异，不执行发布后预升。远端保护及历史分支仍保留。
+> 适用范围（2026-12-28）　下文保留双分支时期的决定与证据。现行 main 按[版本指南](../guide/[GUIDE]_Version_Management.md)检查发行差异。develop 原位只读，发布后不再回同步或预升。
 
 | Field | Value |
 |-------|-------|

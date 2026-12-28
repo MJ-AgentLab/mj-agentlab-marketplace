@@ -5,14 +5,14 @@ summary: "工程原则、决定权、独立验证和规范入口"
 owner: marketplace-maintainers
 created: 2026-12-28
 updated: 2026-12-28
-state: draft
-version: v1.0
+state: active
+version: v1.1
 layer: canonical
 ---
 
 # MJ AgentLab Marketplace · 工程宪法
 
-适用于本市场的维护、验证和交付。首次整理依据见 [MGA 需求及审定记录](../plans/MGA-marketplace-governance-alignment/INTENT.md)。本地候选待 Owner 确认生效范围。既有授权和保护继续有效。[PROJECT](PROJECT.md)维护本期需求、环境、分工和完成条件。
+适用于本市场的维护、验证和交付。首次整理依据见 [MGA 需求及审定记录](../plans/MGA-marketplace-governance-alignment/INTENT.md)。当前主线和保护要求见[执行规范](rule/[STANDARD]_AI_Engineering_Execution_HITL_Prompt.md#epic-and-pull-requests)。规则生效与 Owner 最终接受分别记录。[PROJECT](PROJECT.md)维护本期需求、环境、分工和完成条件。
 
 ## 工程原则
 
