@@ -9,6 +9,65 @@ function parseVersion(raw) {
   return raw.trim();
 }
 
+function validDate(value) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
+  const date = new Date(value + "T00:00:00Z");
+  return Number.isFinite(date.getTime()) && date.toISOString().slice(0, 10) === value;
+}
+
+function hasReleaseNotes(changelog, version) {
+  // run-release reads the first raw matching heading and stops at the next raw
+  // "## [". A hidden heading must never select or truncate different notes.
+  const lines = changelog.split(/\r?\n/);
+  const prefix = "## [" + version + "]";
+  if (lines.filter(line => line.startsWith(prefix)).length !== 1) return false;
+  let fence, comment = false, unreleased = false, selected = false, prose = false;
+  for (const raw of lines) {
+    const boundary = raw.startsWith("## [");
+    if (boundary && (fence || comment)) return false;
+    if (fence) {
+      if (fence.test(raw)) fence = undefined;
+      continue;
+    }
+    const html = !comment && /^ {0,3}<(pre|script|style|textarea)(?=\s|>|$)/i.exec(raw);
+    if (html) {
+      const end = new RegExp("</" + html[1] + ">", "i");
+      if (!end.test(raw)) fence = end;
+      continue;
+    }
+    const opening = !comment && /^ {0,3}(`{3,}|~{3,})/.exec(raw);
+    if (opening) {
+      const run = opening[1];
+      fence = new RegExp("^ {0,3}" + run[0] + "{" + run.length + ",}[ \\t]*$");
+      continue;
+    }
+    if (boundary) {
+      if (selected) return prose;
+      if (!unreleased && raw.trimEnd() === "## [Unreleased]") {
+        unreleased = true;
+        continue;
+      }
+      if (!raw.startsWith(prefix + " - ") || !validDate(raw.slice(prefix.length + 3))) return false;
+      selected = true;
+      continue;
+    }
+    // Preserve visible text on either side of one or more multiline comments.
+    let visible = "", rest = raw;
+    while (rest) {
+      const marker = comment ? "-->" : "<!--";
+      const i = rest.indexOf(marker);
+      if (!comment) visible += i < 0 ? rest : rest.slice(0, i);
+      if (i < 0) break;
+      comment = !comment;
+      rest = rest.slice(i + marker.length);
+    }
+    if (selected && /^ {0,3}#{1,2}(?:\s|$)/.test(visible)) return false;
+    if (!selected || /^(?: {4}|\t| {0,3}#{3,6}\s)/.test(visible)) continue;
+    if (/[\p{L}\p{N}]/u.test(visible.replace(/<[^>]*>/g, ""))) prose = true;
+  }
+  return selected && prose && !fence && !comment;
+}
+
 export function checkVersion({ base, candidate, readme, changelog, tagExists }) {
   const before = parseVersion(base);
   const version = parseVersion(candidate);
@@ -23,11 +82,7 @@ export function checkVersion({ base, candidate, readme, changelog, tagExists }) 
   if (first < 0 || BigInt(next[first]) <= BigInt(previous[first])) {
     throw new Error("VERSION changes must advance the release version");
   }
-  const sections = changelog.replaceAll("\r\n", "\n").split(/^## \[/m).slice(1);
-  const top = sections[0]?.startsWith("Unreleased]") ? sections[1] : sections[0];
-  const [heading, ...body] = (top ?? "").split("\n");
-  if (!heading.startsWith(version + "] - ") || !/^\d{4}-\d{2}-\d{2}$/.test(heading.slice(version.length + 4))
-      || !body.join("\n").trim() || sections.filter(s => s.startsWith(version + "]")).length !== 1) {
+  if (!hasReleaseNotes(changelog, version)) {
     throw new Error("VERSION requires matching, dated, nonempty top CHANGELOG notes");
   }
   if (tagExists("v" + version)) throw new Error("Release tag already exists");

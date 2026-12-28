@@ -30,6 +30,20 @@ import { RUNTIME_PLUGINS } from "../scripts/validate-portable.mjs";
 const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const read = (rel) => fs.readFileSync(path.join(repoRoot, rel), "utf8");
 
+test("planning, authoring, validation and PR checklists distinguish both task formats", () => {
+  for (const file of [
+    ...["flow-plan", "doc-author", "doc-validate"].map(name => ".agents/skills/mp-" + name + "/SKILL.md"),
+    ".github/PULL_REQUEST_TEMPLATE.md", ".github/PULL_REQUEST_TEMPLATE/documentation.md",
+  ]) {
+    const text = read(file);
+    for (const term of ["Work ID", "INTENT", "DESIGN", "PLAN", "REPORT", "原制", "INDEX"]) {
+      assert.ok(text.includes(term), file + " missing " + term);
+    }
+    assert.match(text, /不(?:加|套)原制 YAML 或 INDEX/, file);
+    assert.match(text, /原制[^\n。]*INDEX[^\n。]*PLAN/, file);
+  }
+});
+
 /** All fenced code blocks: [{ lang, code, lines }]. */
 function fences(text) {
   const out = [];

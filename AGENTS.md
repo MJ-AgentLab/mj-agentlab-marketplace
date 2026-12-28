@@ -30,7 +30,7 @@ Communication 任务统一从[入口 #222](plans/222-communication-kit/INDEX.md)
 
 Agent承担授权技术操作，Owner补必要信息、作实质决定/授权及成品最终接受；五授权边界未变复用。独立合成验收须运行证据，Harness自主修复，严格窗口未答不算答复，延期非通过；核心/全计划/接受分记，权限/不可逆/恢复按[执行规范](docs/rule/[STANDARD]_AI_Engineering_Execution_HITL_Prompt.md)。决策给2–3选项及有理由推荐，待答不默认。
 
-按[文档框架](docs/rule/[STANDARD]_Documentation_Framework.md)和[原意规范](docs/rule/[STANDARD]_AI_Engineering_Intent.md)定位唯一原意。小任务用 Issue。新复杂任务读 plans/<Work-ID>-<slug>/ 的 INTENT、DESIGN、PLAN，按需 REPORT。既有任务沿 INDEX、主 PLAN/REPORT 和原独立 INTENT 接续，旧合同与冻结来源不动。文档检查运行 node scripts/document-harness.mjs。
+按[文档框架](docs/rule/[STANDARD]_Documentation_Framework.md)和[原意规范](docs/rule/[STANDARD]_AI_Engineering_Intent.md)定位唯一原意。小任务用 Issue。新复杂任务读 plans/<Work-ID>-<slug>/ 的 INTENT、DESIGN、PLAN，按需 REPORT。三正本用正文互链，不套原制 YAML 或 INDEX。既有任务沿 INDEX、主 PLAN/REPORT 和原独立 INTENT 接续，旧合同与冻结来源不动。文档检查运行 node scripts/document-harness.mjs。
 
 Harness验文档、来源和闭包；#258合入复验、批准缺口及推广决定见[REPORT](plans/257-task-documentation/[REPORT]_Task_Documentation.md)。
 

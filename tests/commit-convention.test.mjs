@@ -71,6 +71,35 @@ async function objectWithSubject(f,subject,parent=f.base){
  return git(f.d,["commit-tree",f.tree,"-p",parent,"-m",subject]);
 }
 
+test("incremental bare setup refuses stale main before adding a tree and never suggests pushing main",opts,async()=>{
+ const f=await fixture(false,false);
+ const root=path.join(f.d,"workspace"),project=path.join(root,path.basename(f.d));
+ fs.mkdirSync(root);
+ await git(f.d,["update-ref","refs/heads/main",f.base]);
+ const url=f.d.replaceAll("\\","/");
+ const setup=()=>execute("pwsh",["-NoProfile","-File",path.join(REPO,"scripts/clone-bare.ps1"),"-RepoUrl",url],root);
+ await git(root,["clone","--bare",url,path.join(project,".bare")]);
+ fs.writeFileSync(path.join(project,".git"),"gitdir: ./.bare\n");
+ const newer=await objectWithSubject(f,"test(scripts): newer main");
+ await git(f.d,["update-ref","refs/heads/main",newer]);
+ const stale=await setup();
+ assert.notEqual(stale.status,0);assert.match(stale.stdout+stale.stderr,/Local main.*differs from origin\/main/s);
+ assert.doesNotMatch(stale.stdout,/Done!|git push/);
+ assert.equal(await git(project,["rev-parse","refs/heads/main"]),f.base);
+ assert.equal(await git(project,["rev-parse","refs/remotes/origin/main"]),newer);
+ assert.equal(fs.existsSync(path.join(project,"main")),false);
+ // Only the isolated fixture owner reconciles the local ref.
+ await git(project,["update-ref","refs/heads/main",newer,f.base]);
+ const ok=await setup();assert.equal(ok.status,0,ok.stdout+ok.stderr);
+ assert.match(ok.stdout,/feature\/<Issue>-<slug>/);assert.match(ok.stdout,/Owner/);assert.doesNotMatch(ok.stdout,/git push/);
+ assert.equal(await git(path.join(project,"main"),["rev-parse","HEAD"]),newer);
+ assert.equal((await setup()).status,0);
+ const next=await objectWithSubject(f,"test(scripts): main moved again",newer);
+ await git(f.d,["update-ref","refs/heads/main",next]);
+ assert.notEqual((await setup()).status,0);
+ assert.equal(await git(path.join(project,"main"),["rev-parse","HEAD"]),newer);
+});
+
 test("linked worktree installs where Git runs hooks, preserving custom paths and foreign hooks",opts,async()=>{
  const f=await fixture(true,false),linked=path.join(f.d,"linked tree");
  await git(f.d,["worktree","add","--detach",linked,f.base]);

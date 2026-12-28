@@ -6,7 +6,7 @@ owner: marketplace-maintainers
 created: 2026-12-28
 updated: 2026-12-28
 state: draft
-version: v1.1
+version: v1.2
 layer: canonical
 ---
 
@@ -26,7 +26,7 @@ ChatGPT 桌面端和 Codex 本地用户通过[已注册的市场](../.agents/plu
 
 纳入 [MGA 原意](../plans/MGA-marketplace-governance-alignment/INTENT.md)及[审定方案](../plans/MGA-marketplace-governance-alignment/DESIGN.md)。沿用现有仓库、安装入口和证据，先接入项目文档与 Work ID，再按放行范围处理历史工作、单主线及本地资产。MGA 不改产品，不发版，不安装或复测插件功能。后继 SPE 插件接入归 SPD。
 
-文档采用 [SPE 文档管理标准](https://github.com/MJ-AgentLab/spe-framework/blob/35d49be572eda3f496e04ee84fb327c4c2b9c323/standards/documentation/README.md)，在[本仓文档框架](rule/[STANDARD]_Documentation_Framework.md)中落实新工作格式。旧任务和独立 INTENT 原位接续。首次覆盖项目入口、MGA 三份工作文档及原集合的结构回归。未改造工程技能、执行工作流或归档历史。
+文档采用 [SPE 文档管理标准](https://github.com/MJ-AgentLab/spe-framework/blob/35d49be572eda3f496e04ee84fb327c4c2b9c323/standards/documentation/README.md)，在[本仓文档框架](rule/[STANDARD]_Documentation_Framework.md)中落实新工作格式。旧任务和独立 INTENT 原位接续。2.01 仅覆盖项目入口、MGA 三份工作文档及原集合的结构回归，当时未改造工程技能、工作流或归档历史。2.02 原位整理历史索引。2.03 的本地候选已调整仓库工程指令和工作流，真实保护仍生效。
 
 ## 开发与交付条件
 

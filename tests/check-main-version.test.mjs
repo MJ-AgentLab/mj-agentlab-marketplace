@@ -28,6 +28,32 @@ test("a release needs an increase, dated top notes, badge and unused tag", () =>
   }
 });
 
+test("release headings require real calendar dates, including Gregorian leap years", () => {
+  const dated = date => checkVersion({ ...release, changelog: release.changelog.replace("2026-10-01", date) });
+  for (const date of ["2026-02-30", "2026-13-99", "2026-02-29", "1900-02-29", "2026-04-31"]) {
+    assert.throws(() => dated(date), /CHANGELOG/);
+  }
+  for (const date of ["2026-02-28", "2024-02-29", "2000-02-29"]) assert.match(dated(date), /release candidate/);
+});
+
+test("raw release extraction cannot select shadow headings or publish empty notes", () => {
+  const check = changelog => checkVersion({ ...release, changelog });
+  const heading = "## [1.10.0] - 2026-10-01";
+  for (const [start, end] of [["```md", "```"], ["  ~~~~", "~~~~"], ["<!--", "-->"], ["<pre>", "</pre>"]]) {
+    const hidden = [start, heading, "Example", end].join("\n");
+    assert.throws(() => check("## [Unreleased]\n" + hidden + "\n"), /CHANGELOG/);
+    assert.throws(() => check(hidden + "\n" + release.changelog), /CHANGELOG/);
+    const cut = [start, "## [0.0.0]", end].join("\n");
+    assert.throws(() => check(release.changelog.replace("New notes", "Real\n" + cut)), /CHANGELOG/);
+  }
+  for (const empty of ["<!-- no notes -->", "<!-- hidden\ntext -->\n<!-- more -->", "### Added",
+    "```\nCode only\n```", "    indented example", "## Other\nUnrelated notes"]) {
+    assert.throws(() => check(release.changelog.replace("New notes", empty)), /CHANGELOG/);
+  }
+  const real = release.changelog.replace("New notes", "### Fixed\n<!-- detail --> 修复问题\n~~~\nexample\n~~~");
+  assert.match(check(real.replaceAll("\n", "\r\n")), /release candidate/);
+});
+
 test("ref names and missing commits cannot stand in for the main tree", () => {
   assert.throws(() => checkTrees("main", "HEAD"), /commit SHAs/);
   assert.throws(() => checkTrees("0".repeat(40), "0".repeat(40)), /merge-base/);
