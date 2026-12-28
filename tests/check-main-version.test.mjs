@@ -17,6 +17,40 @@ test("ordinary changes retain VERSION bytes and a matching badge", () => {
   assert.throws(() => checkVersion({ ...ordinary, candidate: "1.09.0" }), /X.Y.Z/);
 });
 
+test("README requires one visible original Version image, including when another color is present", () => {
+  const right = badge("8.3.5"), wrong = badge("8.3.4").replace("-blue", "-green");
+  const check = readme => checkVersion({ ...release, base: "8.3.5\n", candidate: "8.3.5\n", readme });
+  for (const hidden of ["<!-- " + right + " -->", "<!--\n" + right + "\n-->",
+    "```md\n" + right + "\n```", "  ~~~\n" + right + "\n~~~"]) {
+    assert.throws(() => check(hidden), /badge/);
+    assert.throws(() => check(hidden + "\n" + wrong), /badge/);
+    assert.equal(check(hidden + "\r\n" + right), "unchanged");
+  }
+  for (const readme of ["https://img.shields.io/badge/version-8.3.5-blue", right.slice(1),
+    "    " + right, "`" + right + "`", wrong, right + "\n" + right,
+    right + "\n" + wrong, wrong + "\n" + right, right + " " + wrong,
+    right + "\n" + badge("8.3.4").replace("Version", "Legacy")]) {
+    assert.throws(() => check(readme), /badge/);
+  }
+});
+
+test("CHANGELOG link reference definitions cannot serve as release notes", () => {
+  const check = body => checkVersion({ ...release, changelog: release.changelog.replace("New notes", body) });
+  const link = "[8.3.6]: https://example.invalid/diff";
+  for (const body of [link, "  " + link, link + "\n   [more]: <https://example.invalid> \"Title\"",
+    "<!-- hidden -->\n" + link + "\n<!-- hidden\nagain -->", "[ref]:\n  https://example.invalid/diff\n  \"Title\""]) {
+    assert.throws(() => check(body), /CHANGELOG/);
+  }
+  assert.match(check("- Real notes\n\n" + link), /release candidate/);
+  assert.match(check(link + "\n\n详见 [变更][8.3.6]。"), /release candidate/);
+  for (const definition of ['[ref]: https://example.invalid/page "first\nsecond"',
+    '[ref]: https://example.invalid/page\n  "first\n  second"']) {
+    assert.throws(() => check(definition), /CHANGELOG/);
+    assert.throws(() => check(link + "\n" + definition + "\n<!-- hidden -->"), /CHANGELOG/);
+    assert.match(check(definition + "\n\nActual notes."), /release candidate/);
+  }
+});
+
 test("a release needs an increase, dated top notes, badge and unused tag", () => {
   assert.match(checkVersion(release), /release candidate/);
   assert.throws(() => checkVersion({ ...release, base: "2.0.0" }), /advance/);

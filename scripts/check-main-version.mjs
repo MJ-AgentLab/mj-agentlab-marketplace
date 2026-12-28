@@ -15,34 +15,79 @@ function validDate(value) {
   return Number.isFinite(date.getTime()) && date.toISOString().slice(0, 10) === value;
 }
 
+// Both files use the same line-level exclusions for code blocks and HTML comments.
+function visibleText(raw, state) {
+  if (state.fence) {
+    if (state.fence.test(raw)) state.fence = undefined;
+    return "";
+  }
+  const html = !state.comment && /^ {0,3}<(pre|script|style|textarea)(?=\s|>|$)/i.exec(raw);
+  if (html) {
+    const end = new RegExp("</" + html[1] + ">", "i");
+    if (!end.test(raw)) state.fence = end;
+    return "";
+  }
+  const opening = !state.comment && /^ {0,3}(`{3,}|~{3,})/.exec(raw);
+  if (opening) {
+    const run = opening[1];
+    state.fence = new RegExp("^ {0,3}" + run[0] + "{" + run.length + ",}[ \\t]*$");
+    return "";
+  }
+  // Preserve visible text on either side of one or more multiline comments.
+  let visible = "", rest = raw;
+  while (rest) {
+    const marker = state.comment ? "-->" : "<!--";
+    const i = rest.indexOf(marker);
+    if (!state.comment) visible += i < 0 ? rest : rest.slice(0, i);
+    if (i < 0) break;
+    state.comment = !state.comment;
+    rest = rest.slice(i + marker.length);
+  }
+  return visible;
+}
+
+function hasVersionBadge(readme, version) {
+  const expected = "![Version](https://img.shields.io/badge/version-" + version + "-blue)";
+  const versionImage = /!\[Version\]\(|!\[[^\]]*\]\(https:\/\/img\.shields\.io\/badge\/version-/i;
+  const state = {};
+  let found = false;
+  for (const raw of readme.split(/\r?\n/)) {
+    const visible = visibleText(raw, state);
+    if (/^(?: {4}|\t)/.test(visible) || !versionImage.test(visible)) continue;
+    // The repository badge occupies its own line. Count conflicting colors too.
+    if (found || visible.trim() !== expected || raw.trim() !== expected) return false;
+    found = true;
+  }
+  return found;
+}
+
+function hasNotesText(lines) {
+  // Only definitions disappear from the rendered notes. Keep actual link uses.
+  // A destination may follow a line break. A quoted title may itself span lines.
+  const label = String.raw`^ {0,3}\[(?:\\.|[^\[\]\\\n])+\]:[ \t]*(?:\n[ \t]*)?`;
+  const destination = String.raw`(?:<[^>\n]*>|\S+)`;
+  const title = String.raw`(?:"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|\((?:\\.|[^()\\])*\))`;
+  const definition = new RegExp(label + destination
+    + String.raw`(?:(?:[ \t]+|[ \t]*\n[ \t]*)` + title + String.raw`)?[ \t]*$`, "gm");
+  const text = lines.join("\n").replace(definition, "").replace(/<[^>\n]*>/g, "");
+  return /[\p{L}\p{N}]/u.test(text);
+}
+
 function hasReleaseNotes(changelog, version) {
   // run-release reads the first raw matching heading and stops at the next raw
   // "## [". A hidden heading must never select or truncate different notes.
   const lines = changelog.split(/\r?\n/);
   const prefix = "## [" + version + "]";
   if (lines.filter(line => line.startsWith(prefix)).length !== 1) return false;
-  let fence, comment = false, unreleased = false, selected = false, prose = false;
+  const state = {};
+  const body = [];
+  let unreleased = false, selected = false;
   for (const raw of lines) {
     const boundary = raw.startsWith("## [");
-    if (boundary && (fence || comment)) return false;
-    if (fence) {
-      if (fence.test(raw)) fence = undefined;
-      continue;
-    }
-    const html = !comment && /^ {0,3}<(pre|script|style|textarea)(?=\s|>|$)/i.exec(raw);
-    if (html) {
-      const end = new RegExp("</" + html[1] + ">", "i");
-      if (!end.test(raw)) fence = end;
-      continue;
-    }
-    const opening = !comment && /^ {0,3}(`{3,}|~{3,})/.exec(raw);
-    if (opening) {
-      const run = opening[1];
-      fence = new RegExp("^ {0,3}" + run[0] + "{" + run.length + ",}[ \\t]*$");
-      continue;
-    }
+    if (boundary && (state.fence || state.comment)) return false;
+    const visible = visibleText(raw, state);
     if (boundary) {
-      if (selected) return prose;
+      if (selected) return hasNotesText(body);
       if (!unreleased && raw.trimEnd() === "## [Unreleased]") {
         unreleased = true;
         continue;
@@ -51,28 +96,17 @@ function hasReleaseNotes(changelog, version) {
       selected = true;
       continue;
     }
-    // Preserve visible text on either side of one or more multiline comments.
-    let visible = "", rest = raw;
-    while (rest) {
-      const marker = comment ? "-->" : "<!--";
-      const i = rest.indexOf(marker);
-      if (!comment) visible += i < 0 ? rest : rest.slice(0, i);
-      if (i < 0) break;
-      comment = !comment;
-      rest = rest.slice(i + marker.length);
-    }
     if (selected && /^ {0,3}#{1,2}(?:\s|$)/.test(visible)) return false;
     if (!selected || /^(?: {4}|\t| {0,3}#{3,6}\s)/.test(visible)) continue;
-    if (/[\p{L}\p{N}]/u.test(visible.replace(/<[^>]*>/g, ""))) prose = true;
+    body.push(visible);
   }
-  return selected && prose && !fence && !comment;
+  return selected && !state.fence && !state.comment && hasNotesText(body);
 }
 
 export function checkVersion({ base, candidate, readme, changelog, tagExists }) {
   const before = parseVersion(base);
   const version = parseVersion(candidate);
-  const badges = [...readme.matchAll(/https:\/\/img\.shields\.io\/badge\/version-([^-)\s]+)-blue\b/g)];
-  if (badges.length !== 1 || badges[0][1] !== version) throw new Error("README version badge mismatch");
+  if (!hasVersionBadge(readme, version)) throw new Error("README version badge mismatch");
   if (base === candidate) return "unchanged";
 
   // A whitespace-only edit would also trigger a release. Compare the components numerically.
