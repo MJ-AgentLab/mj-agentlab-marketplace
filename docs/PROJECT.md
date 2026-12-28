@@ -6,7 +6,7 @@ owner: marketplace-maintainers
 created: 2026-12-28
 updated: 2026-12-28
 state: draft
-version: v1.3
+version: v1.4
 layer: canonical
 ---
 
@@ -35,7 +35,7 @@ ChatGPT 桌面端和 Codex 本地用户通过[已注册的市场](../.agents/plu
 | 托管与协作 | [GitHub 公共仓库](https://github.com/MJ-AgentLab/mj-agentlab-marketplace)，Windows 本地共用裸仓和独立工作树。main 为默认分支，main 与 develop 现有保护继续适用。[单 main 候选](../CONTRIBUTING.md)采用短期分支 PR 和 Merge commit。零人工互审要求尚未生效，独立 Review、Validation 和真实 CI 保留。 |
 | 工具 | Codex 工程技能见 [AGENTS](../AGENTS.md)。Node.js / npm 命令和依赖见 [package.json](../package.json) 与[锁文件](../package-lock.json)。Codex CLI 验收基线 0.147.0。保留 Windows、Linux 检查与原有 Python 验证。 |
 | 门禁与发行 | [CI](../.github/workflows/ci.yml) 与[发行工作流](../.github/workflows/release.yml)仍按实有配置运行。维持原安装、品牌、清单与版本契约。治理候选仅对比插件文件和 Git 对象，常规 CI 的自然检查保留。 |
-| 资源 | 复用本机与现有 GitHub 服务。权限以实际账号和授权为准。不新建远程 EAC、Runner、Harbor 或 Gitee。尚无获准绑定的本地资产根，不引用其他项目的风险例外。 |
+| 资源 | 复用本机与现有 GitHub 服务。权限以实际账号和授权为准。不新建远程 EAC、Runner、Harbor 或 Gitee。本期 Local 资产按下述单次授权办理。 |
 
 ## 授权依据
 
@@ -51,12 +51,12 @@ ChatGPT 桌面端和 Codex 本地用户通过[已注册的市场](../.agents/plu
 
 ## 本地工程资产
 
-选择 Local，候选别名 `MGA-LOCAL`。配置来源为本机受控的项目记录，由 Main 复核，Owner 决定绑定。**待配置，尚无根，未授权准备或绑定。** 仓内只记别名和状态，`_engineering-assets/` 的 Git 排除仅防误放。
+2026-12-28，Owner 在 MGA 3.02 选定 Local，根别名 `MGA-LOCAL`。配置来源为本机受控的项目记录，由 Main 负责复核。Owner 已就本项目的父级替换风险单独作出决定，授权仅限本次核定根的一份非敏感文件清单样本。风险仍在，不延伸至其他材料、批次或项目。
 
-首次有获准的非敏感材料时，按 [Local 资产规则](https://github.com/MJ-AgentLab/spe-framework/blob/35d49be572eda3f496e04ee84fb327c4c2b9c323/standards/documentation/local-assets.md)与 [EAC 规则](https://github.com/MJ-AgentLab/spe-framework/blob/35d49be572eda3f496e04ee84fb327c4c2b9c323/standards/documentation/engineering-assets.md)逐项核定。
+每次使用前按 [Local 资产规则](https://github.com/MJ-AgentLab/spe-framework/blob/35d49be572eda3f496e04ee84fb327c4c2b9c323/standards/documentation/local-assets.md)与 [EAC 规则](https://github.com/MJ-AgentLab/spe-framework/blob/35d49be572eda3f496e04ee84fb327c4c2b9c323/standards/documentation/engineering-assets.md)逐项核定。
 
 1. 对照独立记录和 Git 登记核实专属本地根，与所有工作树、Git 管理区、待回收区和其他项目相互隔离。排除链接、联接点、网络位置及路径歧义。
-2. 分别核实根的有效读写权限和父级删除、替换风险。权限未知或风险未解决时停止写入，优先另选合格位置。本项目无已批准例外。
+2. 分别核实根的身份、有效读写权限和父级删除、替换风险。权限未知、条件变化或超出明确授权时停止写入，优先另选合格位置。
 3. 获准准备后复核实际边界与权限。按实测可用量和批准上限取小，扣除保留余量并受剩余配额限制。覆盖新增材料、清单、暂存及核验副本峰值后才能申请绑定。每批写前复核，未知或不足即停。
 
 获准绑定后才可按批次封存。读回核对清单及材料，在原任务登记别名、相对回执和结果。历史证据原位保留，工作树清理授权不覆盖资产。
@@ -65,6 +65,6 @@ ChatGPT 桌面端和 Codex 本地用户通过[已注册的市场](../.agents/plu
 
 Main 统筹并核收，Implementation 实施，Review 与 Validation 分别独立审查、验证。Owner 决定范围、重大风险和最终接受。按[实施计划](../plans/MGA-marketplace-governance-alignment/PLAN.md)分阶段取证，逐项核对方案第 5 节 AC01–06。工程候选、远端生效和最终接受分别记录。实时进度归主 Issue。
 
-- 2.04 已完成无值登记与 Git 排除。Main 已核对 Local 候选边界、父级风险并完成容量试算。默认位置因父级可删除或替换根而停用。项目专属备选位置的父级与容量预检通过，两处均未建根。备选根待 Owner 选定，获准准备后还须复核实际根、权限和预算。绑定、非敏感样本封存与读回仍待取证，AC05 保持未完成。
+- 2.04 已完成无值登记与 Git 排除。3.02 已按单次授权准备并复核实根。批次引用、封存与读回结果以[原任务 #307](https://github.com/MJ-AgentLab/mj-agentlab-marketplace/issues/307)的本地 Main 签件 `MGA/307/3.02` 为准，AC05 按实际回执核验。
 - main push 涉及 VERSION 或手动调度可能触发真实发行。首次公开推送前由 Owner 确认精确候选和公开内容，实证新门禁前保留旧保护。Ruleset 修改、删除及收尾须另核具名授权。
 - 每次调整范围、资源或验收条件，原位更新本页，链接决定和可恢复版本。既有失败、延期和未获批准的环节继续按原记录解释。
