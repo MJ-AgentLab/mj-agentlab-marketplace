@@ -6,7 +6,7 @@ owner: marketplace-maintainers
 created: 2026-12-28
 updated: 2026-12-28
 state: draft
-version: v1.2
+version: v1.3
 layer: canonical
 ---
 
@@ -37,10 +37,34 @@ ChatGPT 桌面端和 Codex 本地用户通过[已注册的市场](../.agents/plu
 | 门禁与发行 | [CI](../.github/workflows/ci.yml) 与[发行工作流](../.github/workflows/release.yml)仍按实有配置运行。维持原安装、品牌、清单与版本契约。治理候选仅对比插件文件和 Git 对象，常规 CI 的自然检查保留。 |
 | 资源 | 复用本机与现有 GitHub 服务。权限以实际账号和授权为准。不新建远程 EAC、Runner、Harbor 或 Gitee。尚无获准绑定的本地资产根，不引用其他项目的风险例外。 |
 
+## 授权依据
+
+2026-12-28，按 [SPE 个人凭证规则](https://github.com/MJ-AgentLab/spe-framework/blob/35d49be572eda3f496e04ee84fb327c4c2b9c323/standards/execution/secrets-management.md)在此维护无值登记。Owner 决定操作范围，Main 在依赖步骤前按主体、目标、通道和动作核对现有授权及有效期。范围变化时重核，未就绪只暂停相关操作。
+
+| 资源与层级 | 执行角色、通道与最小用途 | 来源、核验依据及缺口 |
+|---|---|---|
+| MGA 本地 · 工具与项目 | Implementation 经当前 Codex 会话及本地 Git 读写指定任务树、定向检查和提交 | 本期本地授权与提交 `059cc08` 支持上述动作，已就绪，无需额外凭证。沿用受控的本地提交配置，提交署名不证明远端认证。 |
+| Marketplace · GitHub 仓库 | Main 通过 Git 读取引用，通过 GitHub API 核对仓库状态。按任务授权办理 Issue、推送与 PR | [MGA 计划 1.01–1.02](../plans/MGA-marketplace-governance-alignment/PLAN.md)记录了基线读取和 #307 建单。回执仅证明当时相应操作。后续各通道的读写、合并及规则管理权限待分别核验，未获本步授权。复用授权方保管的既有连接，不为核权试写。 |
+| GitHub Actions · 工作流与作业 | 作业使用平台签发的 `GITHUB_TOKEN`，按 [CI](../.github/workflows/ci.yml) 和[发行配置](../.github/workflows/release.yml)分别核读取、取消运行及发行写入范围 | Main 核对配置与历史执行记录。历史 CI 和发行回执仅对应原候选。本候选实际作业权限和结果待核，未授权调度或发行。 |
+
+秘密只留在受控来源。当前无需新增本地凭证文件。[忽略规则](../.gitignore)覆盖各层 `.env*`、原秘密配置及其后缀备份。每个工作树独立核对忽略来源、索引与暂存范围。已跟踪或疑似敏感时停止相关提交和传播，交 Owner 处置，不展示内容或改写历史。仅在确需并确认无值后例外跟踪具体模板。
+
+## 本地工程资产
+
+选择 Local，候选别名 `MGA-LOCAL`。配置来源为本机受控的项目记录，由 Main 复核，Owner 决定绑定。**待配置，尚无根，未授权准备或绑定。** 仓内只记别名和状态，`_engineering-assets/` 的 Git 排除仅防误放。
+
+首次有获准的非敏感材料时，按 [Local 资产规则](https://github.com/MJ-AgentLab/spe-framework/blob/35d49be572eda3f496e04ee84fb327c4c2b9c323/standards/documentation/local-assets.md)与 [EAC 规则](https://github.com/MJ-AgentLab/spe-framework/blob/35d49be572eda3f496e04ee84fb327c4c2b9c323/standards/documentation/engineering-assets.md)逐项核定。
+
+1. 对照独立记录和 Git 登记核实专属本地根，与所有工作树、Git 管理区、待回收区和其他项目相互隔离。排除链接、联接点、网络位置及路径歧义。
+2. 分别核实根的有效读写权限和父级删除、替换风险。权限未知或风险未解决时停止写入，优先另选合格位置。本项目无已批准例外。
+3. 获准准备后复核实际边界与权限。按实测可用量和批准上限取小，扣除保留余量并受剩余配额限制。覆盖新增材料、清单、暂存及核验副本峰值后才能申请绑定。每批写前复核，未知或不足即停。
+
+获准绑定后才可按批次封存。读回核对清单及材料，在原任务登记别名、相对回执和结果。历史证据原位保留，工作树清理授权不覆盖资产。
+
 ## 验收与未决事项
 
 Main 统筹并核收，Implementation 实施，Review 与 Validation 分别独立审查、验证。Owner 决定范围、重大风险和最终接受。按[实施计划](../plans/MGA-marketplace-governance-alignment/PLAN.md)分阶段取证，逐项核对方案第 5 节 AC01–06。工程候选、远端生效和最终接受分别记录。实时进度归主 Issue。
 
-- Main 在资产使用前核定本地路径、权限、容量及恢复条件。绑定与凭证登记尚未实施。严禁提交秘密值。
+- 2.04 已完成无值登记与 Git 排除。Main 已核对 Local 候选边界、父级风险并完成容量试算。默认位置因父级可删除或替换根而停用。项目专属备选位置的父级与容量预检通过，两处均未建根。备选根待 Owner 选定，获准准备后还须复核实际根、权限和预算。绑定、非敏感样本封存与读回仍待取证，AC05 保持未完成。
 - main push 涉及 VERSION 或手动调度可能触发真实发行。首次公开推送前由 Owner 确认精确候选和公开内容，实证新门禁前保留旧保护。Ruleset 修改、删除及收尾须另核具名授权。
 - 每次调整范围、资源或验收条件，原位更新本页，链接决定和可恢复版本。既有失败、延期和未获批准的环节继续按原记录解释。
