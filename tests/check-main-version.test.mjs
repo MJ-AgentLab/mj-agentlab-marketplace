@@ -51,6 +51,37 @@ test("CHANGELOG link reference definitions cannot serve as release notes", () =>
   }
 });
 
+test("README badge must stand alone outside soft-line code spans", () => {
+  const check = readme => checkVersion({ ...release, readme });
+  const image = release.readme;
+  for (const ticks of ["`", "``"]) {
+    assert.throws(() => check(ticks + "sample\n" + image + "\nend" + ticks), /badge/);
+    assert.match(check(ticks + "sample\n\n" + image + "\n\nend" + ticks), /release candidate/);
+  }
+  for (const adjacent of ["# Title", "<!-- comment -->", "<!--\ncomment\n-->", "```md\nexample\n```"]) {
+    assert.match(check(adjacent + "\r\n" + image + "\r\n" + adjacent), /release candidate/);
+  }
+});
+
+test("definition continuations preserve indentation and line boundaries until removed", () => {
+  const check = body => checkVersion({ ...release, changelog: release.changelog.replace("New notes", body) });
+  const url = "https://example.invalid/diff";
+  for (const indent of ["    ", "\t"]) {
+    for (const definition of [
+      `[ref]:\n${indent}${url}`,
+      `[ref]: ${url} "first\n${indent}second"`,
+      `[ref]: ${url} "start\n${indent}end"`,
+      `[ref]: ${url}\n${indent}"start\n  end"`,
+      `[ref]:\n${indent}${url}\n  "title"`,
+      `[ref]: ${url} "first\n### second"`,
+    ]) {
+      assert.throws(() => check(definition), /CHANGELOG/);
+      assert.throws(() => check(definition + "\n### Added\n    example"), /CHANGELOG/);
+      assert.match(check(definition + "\n\nReal release notes."), /release candidate/);
+    }
+  }
+});
+
 test("a release needs an increase, dated top notes, badge and unused tag", () => {
   assert.match(checkVersion(release), /release candidate/);
   assert.throws(() => checkVersion({ ...release, base: "2.0.0" }), /advance/);

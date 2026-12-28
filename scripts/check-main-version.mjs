@@ -50,12 +50,16 @@ function hasVersionBadge(readme, version) {
   const expected = "![Version](https://img.shields.io/badge/version-" + version + "-blue)";
   const versionImage = /!\[Version\]\(|!\[[^\]]*\]\(https:\/\/img\.shields\.io\/badge\/version-/i;
   const state = {};
+  const lines = readme.split(/\r?\n/);
+  const visible = lines.map(raw => visibleText(raw, state));
+  // Require the repository's standalone paragraph. Soft breaks inside a code
+  // span cannot delimit it. Comments and fenced blocks leave empty lines.
+  const boundary = line => !line?.trim() || /^ {0,3}#{1,6}(?:[ \t]|$)/.test(line);
   let found = false;
-  for (const raw of readme.split(/\r?\n/)) {
-    const visible = visibleText(raw, state);
-    if (/^(?: {4}|\t)/.test(visible) || !versionImage.test(visible)) continue;
-    // The repository badge occupies its own line. Count conflicting colors too.
-    if (found || visible.trim() !== expected || raw.trim() !== expected) return false;
+  for (const [i, line] of visible.entries()) {
+    if (/^(?: {4}| {0,3}\t)/.test(line) || !versionImage.test(line)) continue;
+    if (found || line.trim() !== expected || lines[i].trim() !== expected) return false;
+    if (!boundary(visible[i - 1]) || !boundary(visible[i + 1])) return false;
     found = true;
   }
   return found;
@@ -69,8 +73,10 @@ function hasNotesText(lines) {
   const title = String.raw`(?:"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|\((?:\\.|[^()\\])*\))`;
   const definition = new RegExp(label + destination
     + String.raw`(?:(?:[ \t]+|[ \t]*\n[ \t]*)` + title + String.raw`)?[ \t]*$`, "gm");
-  const text = lines.join("\n").replace(definition, "").replace(/<[^>\n]*>/g, "");
-  return /[\p{L}\p{N}]/u.test(text);
+  // Indented lines and heading-like lines can belong to a reference title.
+  // Remove complete definitions before testing the remaining lines for prose.
+  return lines.join("\n").replace(definition, "").split("\n").some(line =>
+    !/^(?: {4}| {0,3}\t| {0,3}#{3,6}\s)/.test(line) && /[\p{L}\p{N}]/u.test(line.replace(/<[^>]*>/g, "")));
 }
 
 function hasReleaseNotes(changelog, version) {
@@ -97,8 +103,7 @@ function hasReleaseNotes(changelog, version) {
       continue;
     }
     if (selected && /^ {0,3}#{1,2}(?:\s|$)/.test(visible)) return false;
-    if (!selected || /^(?: {4}|\t| {0,3}#{3,6}\s)/.test(visible)) continue;
-    body.push(visible);
+    if (selected) body.push(visible);
   }
   return selected && !state.fence && !state.comment && hasNotesText(body);
 }
