@@ -81,7 +81,9 @@ Communication Kit0.1.1已随v8.3.5发布；插件与技能共用显示名“Comm
 
 ### Development
 
-README badge跟随当前checkout的VERSION。v8.3.5/HTML0.1.40/Communication0.1.1已真实公开，本页默认安装固定该已核验标签；实际main、tag和Release身份及未变验收复用边界见[8.3.5账本](docs/runbook/[RUNBOOK]_Marketplace_8_3_5_Release_Readiness.md)。下一步推荐先合入本轮main导航修正，再将完整实际main同步develop，核实际develop新增闭包后才DryRun→Apply仅市场下一补丁；插件版本独立推进。保护批准、旧FAIL、延期和Owner接受分别保留。
+维护者从[项目定义](docs/PROJECT.md)了解当前范围，从[工程宪法](docs/CONSTITUTION.md)查决策责任。两份文档是 MGA 的本地接入稿，现行保护与发布条件继续适用。任务材料和规范见[文档索引](docs/INDEX.md)。
+
+README badge 跟随当前 checkout 的 VERSION。默认安装固定已核验的 v8.3.5，见[8.3.5 账本](docs/runbook/[RUNBOOK]_Marketplace_8_3_5_Release_Readiness.md)。#305 同步与 #306 的 develop 预升记录见[MGA 实查](plans/MGA-marketplace-governance-alignment/PLAN.md)。8.3.6 尚未发布。
 
 历史 Learning [8.2.0 Release](https://github.com/MJ-AgentLab/mj-agentlab-marketplace/releases/tag/v8.2.0) 于 2026-10-13 发布。#241 已将完整五包作为 v8.3.0 公开，Diagram 0.3.1、Learning Evidence 0.1.0、Explain 0.1.1、Communication 0.1.0、HTML 0.1.36 均保持实际版本。后续同步与未发布补丁预升须经独立 PR 和实际门禁，见[8.3.0 账本](docs/runbook/[RUNBOOK]_Marketplace_8_3_0_Release_Readiness.md)。共用 Learning 脚本归属安装包，不依赖仓库过渡路径。
 

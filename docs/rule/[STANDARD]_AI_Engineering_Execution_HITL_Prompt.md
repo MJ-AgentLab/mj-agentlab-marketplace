@@ -4,9 +4,9 @@ scope: marketplace
 summary: "Agent execution, owner decisions and marketplace workflow"
 owner: marketplace-maintainers
 created: 2026-10-09
-updated: 2026-10-19
+updated: 2026-12-28
 state: active
-version: v3.0
+version: v3.1
 layer: canonical
 supersedes:
   - ../archive/[DEPRECATED]_[STANDARD]_AI_Engineering_Execution_HITL_Prompt_v2.1.md
@@ -36,7 +36,9 @@ Owner 决策时给 2–3 个明确选项、影响和有理由的推荐，必须�
 
 Intake → Repo Scan → Plan → ADR → Author → Compliance → Dogfood → Self-review → Commit/Push/PR → Review/Merge → Post-merge。使用独立 worktree，main/develop 工作区保持干净；阶段技能在 .agents/skills，工具受限时用可用能力完成并保留限制。
 
-按[文档框架](./[STANDARD]_Documentation_Framework.md)启用稳定任务目录；先读 INDEX，再抵达主 Issue、PLAN、REPORT 和适用 canonical，分别读取原意/接受、实施、验证。复用主文件；小任务继续 Issue/PR。明确批准在范围内生效，PLAN 留决定原文/来源、实际时间、范围和待同步正本，同一项交付完成前同步 canonical；未同步列缺口，仅较新不改变合同。
+先读 [PROJECT](../PROJECT.md) 和 [CONSTITUTION](../CONSTITUTION.md) 的适用状态。按[文档框架](./[STANDARD]_Documentation_Framework.md)复用稳定目录。新复杂工作从 INTENT 查原意和接受版本，沿 DESIGN、PLAN 查取舍、实施与验证，按需另读 REPORT。原制从 INDEX 找主 PLAN、REPORT 和独立 INTENT。简单工作沿 Issue。实际决定保留时间、范围、来源及待同步正本，交付前回写已接受的长期结论。
+
+以下分支和保护描述对应既有流程。MGA 审定方案中的单主线仍待实际切换，工作文档接入不授予推送、合并、变更保护、删除或发布权限。
 
 ## Epic and pull requests
 

@@ -4,19 +4,29 @@ scope: marketplace
 summary: "当前 ChatGPT/Codex 文档、历史决策与退役资料导航"
 owner: marketplace-maintainers
 created: 2026-10-09
-updated: 2026-10-21
+updated: 2026-12-28
 state: active
-version: v2.119
+version: v2.120
 layer: canonical
 ---
 
 # 文档索引
 
+## 从这里开始
+
+| 要查的内容 | 入口与维护责任 |
+|---|---|
+| 安装、公开能力及版本 | 产品维护者更新 [README](../README.md) 与 [CHANGELOG](../CHANGELOG.md)，术语见 [GLOSSARY](../GLOSSARY.md) |
+| 本期需求、工程原则 | Owner 决定，维护者原位更新 [PROJECT](PROJECT.md) 和 [CONSTITUTION](CONSTITUTION.md)。两份均为本地接入稿 |
+| 工作区与领域规则 | 工程维护者维护 [AGENTS](../AGENTS.md)、[贡献入口](../CONTRIBUTING.md)和[文档框架](rule/[STANDARD]_Documentation_Framework.md)。各领域以对应规范和实际配置为准 |
+| 新工作 | 执行人按[三份工作文档模板](_templates/TEMPLATE_WORK.md)登记复杂任务。小任务用 Issue。进度和决定据真实任务记录 |
+| 本期治理 | [MGA 原意](../plans/MGA-marketplace-governance-alignment/INTENT.md) · [审定方案](../plans/MGA-marketplace-governance-alignment/DESIGN.md) · [计划与实查](../plans/MGA-marketplace-governance-alignment/PLAN.md) · [#307](https://github.com/MJ-AgentLab/mj-agentlab-marketplace/issues/307) |
+
 ## Current8.3.5 publication and continuation
 
 2026-10-21（Asia/Taipei）：[#303](https://github.com/MJ-AgentLab/mj-agentlab-marketplace/pull/303)已合入main，Marketplace8.3.5/HTML0.1.40/Communication0.1.1已真实公开；实际身份、资源复用与批准NOT_MET见[835账本当前结果](runbook/[RUNBOOK]_Marketplace_8_3_5_Release_Readiness.md#actual-pr303-publication-and-continuation)及[274唯一任务](../plans/274-html-learning-artifact/INDEX.md#actual-pr303-publication-and-continuation)。独立actualmain/tag闭包已取得PASS_LIMITED_IDENTITY_AND_REUSED_ACCEPTANCE（资源身份与既有验收复用），原.37限定接受、延期、NOT_MEASURED和完整计划OPEN保持。
 
-下一步推荐：依据已确认公开闭包，通过有界main导航/记录PR使默认安装指向835，再完整同步actualmain→develop；actualdevelop新增闭包核验后才仅市场下一补丁DryRun→Apply。每个保护PR保持当前head真实批准/CI/A6/线程/latestbase，不bypass；自身后继事实回Issue274和外部回执，不递归证据PR。
+#304 导航、#305 同步和 #306 预升已留存记录。预升未发布，当前治理边界见 [PROJECT](PROJECT.md)。
 
 以下为#303合入前的准备及历史导航快照；其中“当前”“公开仍834”“尚未发布”和旧排除299只对应各自原时点，现行公开状态以上节及835账本为准。
 
@@ -30,12 +40,12 @@ layer: canonical
 
 - [计划路径统一原意 INT-2026-002](intent/[INTENT]_INT-2026-002_Plans_Path_Unification.md)：Owner 已接受 B1 并授权实施；[#269 任务入口](../plans/269-plans-path-unification/INDEX.md)承接整合与旧路径兼容撤除，其他历史文档兼容不在范围。
 
-- [INTENT 规范](rule/[STANDARD]_AI_Engineering_Intent.md)、[新增 ADR](adr/[ADR]_Intent_Mechanism_Addition.md)、[正本索引](intent/INDEX.md)与[模板](_templates/TEMPLATE_INTENT.md)：分层唯一原意、完整接受基线、稳定身份及工程覆盖；简单明确任务继续 Issue 原意区。
+- [INTENT 规范](rule/[STANDARD]_AI_Engineering_Intent.md)、[新增 ADR](adr/[ADR]_Intent_Mechanism_Addition.md)、[原制独立正本索引](intent/INDEX.md)与[原制模板](_templates/TEMPLATE_INTENT.md)：分层唯一原意、完整接受基线、稳定身份及工程覆盖；简单明确任务继续 Issue 原意区。
 - [INTENT 任务入口 #263](../plans/263-intent-mechanism/INDEX.md)：完整来源与实际实施/验收；严格窗口、历史缺证和 Owner 最终接受分别登记，不由文档状态推定通过。
 
-[任务入口 #257](../plans/257-task-documentation/INDEX.md)导航本次规范、模板、技能/Harness 适配与 HTML PR1 有界试行；[Epic #257](https://github.com/MJ-AgentLab/mj-agentlab-marketplace/issues/257)为进度正本。新任务按[分层与交付 ADR](adr/[ADR]_Task_Documentation_Layers_And_Delivery.md)、[文档框架](rule/[STANDARD]_Documentation_Framework.md)和[执行规范](rule/[STANDARD]_AI_Engineering_Execution_HITL_Prompt.md)使用 canonical/working 两层、九字段、稳定任务目录与主 PLAN/REPORT。草稿正本和完成过程材料保持各自层次；旧文档仅按[显式兼容范围](_meta/document-layer-compatibility.json)渐进接入，不能推定全量完成。
+[任务入口 #257](../plans/257-task-documentation/INDEX.md)导航本次规范、模板、技能/Harness 适配与 HTML PR1 有界试行；[Epic #257](https://github.com/MJ-AgentLab/mj-agentlab-marketplace/issues/257)为进度正本。原制任务按[分层与交付 ADR](adr/[ADR]_Task_Documentation_Layers_And_Delivery.md)、[文档框架](rule/[STANDARD]_Documentation_Framework.md)和[执行规范](rule/[STANDARD]_AI_Engineering_Execution_HITL_Prompt.md)使用 canonical/working 两层、九字段、稳定任务目录与主 PLAN/REPORT。草稿正本和完成过程材料保持各自层次；旧文档仅按[显式兼容范围](_meta/document-layer-compatibility.json)渐进接入，不能推定全量完成。
 
-- [TASK INDEX 模板](_templates/TEMPLATE_TASK_INDEX.md)、[PLAN 模板](_templates/TEMPLATE_PLAN.md)、[REPORT 模板](_templates/TEMPLATE_REPORT.md)
+- 原制任务接续用 [TASK INDEX 模板](_templates/TEMPLATE_TASK_INDEX.md)、[PLAN 模板](_templates/TEMPLATE_PLAN.md)、[REPORT 模板](_templates/TEMPLATE_REPORT.md)
 - [HTML 任务入口 #217](../plans/217-html-guide-kit/INDEX.md)：仅限定 PR1 历史交付链的有界试行，区分原合同、当时证据和当前 #239 交接；不追认历史缺证或恢复产品复测。
 - 历史 [Documentation Framework v2.0](archive/[DEPRECATED]_[STANDARD]_Documentation_Framework_v2.0.md)、[AI Execution v2.1](archive/[DEPRECATED]_[STANDARD]_AI_Engineering_Execution_HITL_Prompt_v2.1.md)与[Git 来源账本](archive/history-sources.json)
 

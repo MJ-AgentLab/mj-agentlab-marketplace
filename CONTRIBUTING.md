@@ -1,10 +1,14 @@
 # Contributing
 
-在独立 worktree 和 codex/ 任务分支实施，main/develop 通过 PR。已授权编辑、测试、提交、推送和 PR 由代理执行，owner 只负责未决决定；[AI 工程规范](docs/rule/[STANDARD]_AI_Engineering_Execution_HITL_Prompt.md) 是权威规则。
+先核[项目范围](docs/PROJECT.md)、[决策责任](docs/CONSTITUTION.md)及[工程执行规范](docs/rule/[STANDARD]_AI_Engineering_Execution_HITL_Prompt.md)。在独立 worktree 和任务分支实施。MGA 的单主线方案尚未生效，main/develop 仍按真实保护走 PR。编辑、提交和对外操作各按实际授权执行。
+
+[文档框架](docs/rule/[STANDARD]_Documentation_Framework.md)区分简单 Issue、新 Work ID 目录与既有任务。用 `node scripts/document-harness.mjs` 核对两套文档结构。
 
 提交遵循 [提交规范](docs/rule/[STANDARD]_Commit_Message_Convention.md) 的 type(scope): summary，使用实际 Codex 协作者署名。发布历史提交保留，不改写旧版本记录。
 
 验证 npm run validate、npm test、npm run check:baseline-tools、npm run smoke:codex 和实际客户端调用；Python 图表校验必须实际执行。A6 同步根 AGENTS.md；required checks、独立审查与 resolved threads 均须满足，禁止绕过。VERSION 与各 plugins/*/plugin.json 的根 version 分别为市场及插件版本权威，README badge 为派生。新插件边界及代理执行原则见 [Explain Kit ADR](docs/adr/[ADR]_Explain_Kit_Addition.md)与 [Communication Kit ADR](docs/adr/[ADR]_Communication_Kit_Addition.md)。新包版本不连带修改其他插件；正式发布仍需完整客户端验收、独立批准和发布授权，旧阶段调整见 [迁移 ADR](docs/adr/[ADR]_ChatGPT_Codex_Portable_Migration_And_LearnKit_Retirement.md)。
+
+以下两段保留 Communication 筹备时的版本与验收边界，现行清单见 [README](README.md)。
 
 Communication PR3 必须原子接入插件、注册、严格集合、冻结资源、图标及安装预期。候选五插件七技能、20 开发技能；pop-quiz / learning-record-check / guide / communicate 为四个显式入口，全量普通发现3/原生7，Communication 独装普通0/原生1。十三组合及 S01–S12 / C01–C18、双客户端基本可用性分别记实测结果；功能或真实客户端缺项保持 draft，静态检查、离线回放和模型自评不替代实际交互。源码目录用于来源追溯，安装运行使用包内三份冻结摘要及哈希。
 
