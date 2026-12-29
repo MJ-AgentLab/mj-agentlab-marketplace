@@ -8,7 +8,7 @@ import { spawnSync } from "node:child_process";
 
 const mode = process.argv[2];
 assert.ok(["transient", "persistent", "other"].includes(mode));
-const temp = fs.realpathSync(os.tmpdir());
+const temp = fs.realpathSync.native(os.tmpdir());
 const repo = fs.mkdtempSync(path.join(temp, "cleanup-lock-fixture-"));
 const makeTemp = fs.mkdtempSync;
 const removeDir = fs.rmdirSync;
@@ -76,7 +76,7 @@ try {
   fs.mkdtempSync = makeTemp;
   for (const target of [root, repo].filter(Boolean)) {
     if (!fs.existsSync(target)) continue;
-    const relative = path.relative(temp, fs.realpathSync(target));
+    const relative = path.relative(temp, fs.realpathSync.native(target));
     assert.ok(relative && !relative.startsWith("..") && !path.isAbsolute(relative), "fixture cleanup must stay in temp");
     fs.rmSync(target, { recursive: true, force: true, maxRetries: 5, retryDelay: 100 });
   }
