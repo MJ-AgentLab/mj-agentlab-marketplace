@@ -62,8 +62,8 @@ test("repository and byte-identical installation reject an oversized guide entry
 
 test("HTML Guide Kit has two explicit entries and exact Read/Write package capabilities without changing repository skill count",()=>{
  assert.deepEqual(RUNTIME_PLUGINS[PLUGIN],["guide","site"]);
- assert.deepEqual(PUBLIC_SKILLS,["diagram-kit:arch-diagram","learning-evidence-kit:pop-quiz","learning-evidence-kit:learning-record-check","explain-kit:glossary","explain-kit:concept","communication-kit:communicate",SKILL,SITE]);
- assert.deepEqual(EXPLICIT_ONLY_SKILLS,["learning-evidence-kit:pop-quiz","learning-evidence-kit:learning-record-check","communication-kit:communicate",SKILL,SITE]);
+ assert.deepEqual(PUBLIC_SKILLS,["diagram-kit:arch-diagram","learning-evidence-kit:pop-quiz","learning-evidence-kit:learning-record-check","explain-kit:glossary","explain-kit:concept","communication-kit:communicate",SKILL,SITE,"spe-framework:bootstrap-project"]);
+ assert.deepEqual(EXPLICIT_ONLY_SKILLS,["learning-evidence-kit:pop-quiz","learning-evidence-kit:learning-record-check","communication-kit:communicate",SKILL,SITE,"spe-framework:bootstrap-project"]);
  assert.deepEqual(PUBLIC_SKILLS.filter(name=>!EXPLICIT_ONLY_SKILLS.includes(name)),["diagram-kit:arch-diagram","explain-kit:glossary","explain-kit:concept"]);
  assert.equal(REPOSITORY_SKILLS.length,20);assert.ok(!REPOSITORY_SKILLS.includes("guide"));
  const m=manifest();assert.equal(m.name,PLUGIN);assert.equal(m.version,"0.1.40");assert.deepEqual(ui(m).capabilities,["Read","Write"]);validateManifest(m,PLUGIN);

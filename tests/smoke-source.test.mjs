@@ -137,21 +137,21 @@ test("INTENT originals, archived identity and controlled accepted bytes survive 
   fs.writeFileSync(path.join(restored, originalSnapshot), accepted); assertSmokeSource(snapshot, restored);
 });
 
-test("keepRoot retains thirteen independent real source contexts while always removing the template", async t => {
+test("keepRoot retains independent source contexts for every scenario while always removing the template", async t => {
   const seen = observe(t);
   const result = await runSmoke({ repoRoot: LIFECYCLE_SOURCE, keepRoot: true, scenarioRunner: seen.runner });
-  assert.equal(result.scenarios.length, 13);
+  assert.equal(result.scenarios.length, INSTALL_SCENARIOS.length);
   assert.deepEqual(result.scenarios.map(scenario => scenario.installed), INSTALL_SCENARIOS);
-  assert.equal(new Set(seen.roots).size, 13);
+  assert.equal(new Set(seen.roots).size, INSTALL_SCENARIOS.length);
   assert.equal(seen.sources.size, 1);
   for (const root of seen.roots) assert.equal(fs.existsSync(path.join(root, "src/.git/scenario.txt")), true);
   for (const source of seen.sources.values()) assert.equal(fs.existsSync(source.root), false);
 });
 
-test("normal success removes all thirteen scenario contexts and the shared template", async t => {
+test("normal success removes all scenario contexts and the shared template", async t => {
   const seen = observe(t);
   const result = await runSmoke({ repoRoot: LIFECYCLE_SOURCE, scenarioRunner: seen.runner });
-  assert.equal(result.scenarios.length, 13);
+  assert.equal(result.scenarios.length, INSTALL_SCENARIOS.length);
   for (const root of seen.roots) assert.equal(fs.existsSync(root), false);
   for (const source of seen.sources.values()) assert.equal(fs.existsSync(source.root), false);
 });
@@ -192,7 +192,7 @@ test("template cleanup failure fails an otherwise successful keepRoot run and re
       return result;
     } }), error => error instanceof AggregateError && error.cause === failure && /template cleanup failure/.test(error.message));
   } finally { fs.rmSync = originalRemove; }
-  assert.equal(seen.roots.length, 13);
+  assert.equal(seen.roots.length, INSTALL_SCENARIOS.length);
   for (const root of seen.roots) assert.equal(fs.existsSync(root), false);
 });
 

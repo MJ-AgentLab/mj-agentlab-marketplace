@@ -15,13 +15,13 @@ function fixture(){const root=fs.mkdtempSync(path.join(fs.realpathSync.native(os
  const explainEntries=["glossary","concept"].map(skill=>({name:"explain-kit:"+skill,file:skillFile("explain-kit",skill)}));
  const guideFile=skillFile("html-guide-kit","guide"),siteFile=skillFile("html-guide-kit","site");
  for(const [plugin,manifest] of Object.entries(manifests))for(const base of [path.join(repo,"plugins",plugin),path.join(cache,plugin,pluginVersions[plugin])]){fs.mkdirSync(base,{recursive:true});fs.writeFileSync(path.join(base,"plugin.json"),JSON.stringify(manifest));}
- const entries=[{name:"diagram-kit:arch-diagram",file},{name:"learning-evidence-kit:pop-quiz",file:quizFile},{name:"learning-evidence-kit:learning-record-check",file:skillFile("learning-evidence-kit","learning-record-check")},...explainEntries,{name:"communication-kit:communicate",file:skillFile("communication-kit","communicate")},{name:"html-guide-kit:guide",file:guideFile},{name:"html-guide-kit:site",file:siteFile}];
+ const entries=[{name:"diagram-kit:arch-diagram",file},{name:"learning-evidence-kit:pop-quiz",file:quizFile},{name:"learning-evidence-kit:learning-record-check",file:skillFile("learning-evidence-kit","learning-record-check")},...explainEntries,{name:"communication-kit:communicate",file:skillFile("communication-kit","communicate")},{name:"html-guide-kit:guide",file:guideFile},{name:"html-guide-kit:site",file:siteFile},{name:"spe-framework:bootstrap-project",file:skillFile("spe-framework","bootstrap-project")}];
  const dev=REPOSITORY_SKILLS.map(name=>{const file=path.join(repo,".agents/skills",name,"SKILL.md");fs.mkdirSync(path.dirname(file),{recursive:true});fs.writeFileSync(file,name);return {name,file};});
  return {root,cache,repo,file,quizFile,guideFile,siteFile,entries,dev,pluginVersions};}
 test("consumer and repository inventories are scoped to real installed files",()=>{
  const f=fixture();try{
- assert.deepEqual(assertDiscovery(f.entries,{cacheRoot:f.cache,repositoryRoot:f.repo,inRepository:false}),{publicSkills:8,repositorySkills:0});
- assert.deepEqual(assertDiscovery([...f.entries,...f.dev],{cacheRoot:f.cache,repositoryRoot:f.repo,inRepository:true}),{publicSkills:8,repositorySkills:20});
+ assert.deepEqual(assertDiscovery(f.entries,{cacheRoot:f.cache,repositoryRoot:f.repo,inRepository:false}),{publicSkills:9,repositorySkills:0});
+ assert.deepEqual(assertDiscovery([...f.entries,...f.dev],{cacheRoot:f.cache,repositoryRoot:f.repo,inRepository:true}),{publicSkills:9,repositorySkills:20});
  assert.throws(()=>assertDiscovery([...f.entries,...f.dev],{cacheRoot:f.cache,repositoryRoot:f.repo,inRepository:false}));
  }finally{cleanupIsolatedRoot(f.root);}});
 test("duplicate, missing and escaped public locators fail closed",()=>{
@@ -35,7 +35,7 @@ test("duplicate, missing and escaped public locators fail closed",()=>{
  }finally{cleanupIsolatedRoot(f.root);}});
 test("Windows equivalent file casing still passes containment",{skip:process.platform!=="win32"},()=>{
  const f=fixture();try{assertDiscovery(f.entries.map(e=>({...e,file:e.file.toLowerCase()})),{cacheRoot:f.cache,repositoryRoot:f.repo,inRepository:false});}finally{cleanupIsolatedRoot(f.root);}});
-test("ordinary prompt metadata contains three natural skills and excludes the two learning, guide, site and communication entries",()=>{
+test("ordinary prompt metadata contains three natural skills and excludes all six explicit entries",()=>{
  const f=fixture();try{const expectedSkills=["diagram-kit:arch-diagram","explain-kit:glossary","explain-kit:concept"],opts={cacheRoot:f.cache,repositoryRoot:f.repo,inRepository:false,expectedSkills};
  const natural=f.entries.filter(e=>expectedSkills.includes(e.name));
  assert.deepEqual(assertDiscovery(natural,opts),{publicSkills:3,repositorySkills:0});assert.throws(()=>assertDiscovery(f.entries,opts));
@@ -132,7 +132,7 @@ test("complete installed inventory rejects swapped skills and package identity/v
   const wrong=f.entries.map(e=>({...e}));wrong[2].file=wrong[3].file;assert.throws(()=>assertDiscovery(wrong,opts));
   const file=path.resolve(path.dirname(f.entries[2].file),"../../plugin.json"),original=fs.readFileSync(file),manifest=JSON.parse(original);
   for(const change of [{name:"diagram-kit"},{version:"9.9.9"}]){fs.writeFileSync(file,JSON.stringify({...manifest,...change}));assert.throws(()=>assertDiscovery(f.entries,opts),/identity\/version/);}
-  fs.writeFileSync(file,original);assert.equal(assertDiscovery(f.entries,opts).publicSkills,8);
+  fs.writeFileSync(file,original);assert.equal(assertDiscovery(f.entries,opts).publicSkills,9);
  }finally{cleanupIsolatedRoot(f.root);}
 });
 
@@ -159,9 +159,14 @@ test("complete installed manifest rejects metadata drift despite unchanged name 
  }finally{cleanupIsolatedRoot(f.root);}
 });
 
-test("thirteen install combinations preserve implicit and native inventories including explicit standalone zero",()=>{
+test("fifteen install combinations preserve implicit and native inventories including explicit standalone zero",()=>{
  const f=fixture();try{
-  assert.equal(INSTALL_SCENARIOS.length,13);assert.equal(new Set(INSTALL_SCENARIOS.map(plugins=>plugins.join(","))).size,13);
+  assert.equal(INSTALL_SCENARIOS.length,15);assert.equal(new Set(INSTALL_SCENARIOS.map(plugins=>plugins.join(","))).size,15);
+  assert.deepEqual(INSTALL_SCENARIOS.slice(-3),[
+   ["diagram-kit","learning-evidence-kit","explain-kit","communication-kit","html-guide-kit"],
+   ["spe-framework"],
+   ["diagram-kit","learning-evidence-kit","explain-kit","communication-kit","html-guide-kit","spe-framework"],
+  ]);
   for(const installed of INSTALL_SCENARIOS){
    const native=f.entries.filter(entry=>installed.includes(entry.name.split(":")[0])),ordinary=native.filter(entry=>!EXPLICIT_ONLY_SKILLS.includes(entry.name));
    const opts={cacheRoot:f.cache,repositoryRoot:f.repo,inRepository:false};
@@ -169,8 +174,10 @@ test("thirteen install combinations preserve implicit and native inventories inc
    assert.equal(assertDiscovery(ordinary,{...opts,expectedSkills:ordinary.map(entry=>entry.name)}).publicSkills,ordinary.length);
    if(installed.length===1&&installed[0]==="communication-kit"){assert.equal(native.length,1);assert.equal(ordinary.length,0);}
    if(installed.length===1&&installed[0]==="html-guide-kit"){assert.equal(native.length,2);assert.equal(ordinary.length,0);}
+   if(installed.length===1&&installed[0]==="spe-framework"){assert.deepEqual(native.map(entry=>entry.name),["spe-framework:bootstrap-project"]);assert.equal(ordinary.length,0);}
    if(installed.length===4){const hasHtml=installed.includes("html-guide-kit");assert.equal(native.length,hasHtml?7:6);assert.equal(ordinary.length,3);assert.equal(native.filter(entry=>EXPLICIT_ONLY_SKILLS.includes(entry.name)).length,hasHtml?4:3);}
    if(installed.length===5){assert.equal(native.length,8);assert.equal(ordinary.length,3);assert.equal(native.filter(entry=>EXPLICIT_ONLY_SKILLS.includes(entry.name)).length,5);}
+   if(installed.length===6){assert.equal(native.length,9);assert.equal(ordinary.length,3);assert.equal(native.filter(entry=>EXPLICIT_ONLY_SKILLS.includes(entry.name)).length,6);}
   }
  }finally{cleanupIsolatedRoot(f.root);}
 });
@@ -197,6 +204,6 @@ for(const skill of ["guide","site"])test(`${skill} discovery rejects borrowed sk
   for(const change of [{name:"explain-kit"},{version:differentVersion}]){
    fs.writeFileSync(file,JSON.stringify({...manifest,...change}));assert.throws(()=>assertDiscovery(f.entries,opts),/identity\/version/);
   }
-  fs.writeFileSync(file,original);assert.equal(assertDiscovery(f.entries,opts).publicSkills,8);
+  fs.writeFileSync(file,original);assert.equal(assertDiscovery(f.entries,opts).publicSkills,9);
  }finally{cleanupIsolatedRoot(f.root);}
 });

@@ -11,7 +11,8 @@ about: 版本发布 (已授权短期分支 → main) 的 Pull Request
 ### 审核要点
 - [ ] 已对照 main 与合并树运行 `node scripts/check-main-version.mjs <base-sha> <merge-sha>`，核对发行授权、远端标签与已有 Release。普通 PR 不预升
 - [ ] CHANGELOG.md 完整性（`[Unreleased]` 已转为正式版本节）
-- [ ] VERSION 与 README badge 一致；市场索引与磁盘、严格白名单、安装预期包含完整批准集合（本候选 diagram-kit / learning-evidence-kit / explain-kit / html-guide-kit / communication-kit），不携带版本
+- [ ] VERSION 与 README badge 一致。对照获准清单逐项核对市场索引、插件目录、严格白名单和安装预期。索引不携带版本。
+- [ ] 若包含 SPE，核对正式源提交、独立回执、原包与实际安装副本的全目录摘要，排除离线候选。
 - [ ] 各 plugins/*/plugin.json 根 version 与各自插件 CHANGELOG 一致
 - [ ] 两客户端实际入口证据绑定待发布提交；所有启用提问入口严格待答，原生持续显示单独验证；不合格/不可达入口按 Owner 已接受边界延期，不算通过
 - [ ] 最新 required checks、独立批准与正式发布授权均已满足（VERSION 合入 main 会触发发布）

@@ -6,7 +6,7 @@ import path from "node:path";
 import crypto from "node:crypto";
 import { spawnSync } from "node:child_process";
 import { populateRepositoryFixture, reportRepositoryFixture, FIXTURE_MANIFEST, SYNTHETIC_DOCUMENTS, SYNTHETIC_TASK_DOCUMENTS, PYTHON_CACHE_ROOTS } from "./helpers/repository-fixture.mjs";
-import { validateRepository } from "../scripts/validate-portable.mjs";
+import { assertInstalledPluginResources, validateRepository } from "../scripts/validate-portable.mjs";
 
 const REPO = path.resolve(import.meta.dirname, ".."), suite = "repository-fixture-boundary";
 function temporary(t) {
@@ -51,12 +51,32 @@ test("minimal repository fixture preserves real bytes and reports generated and 
   const result = validateRepository(summary.root);
   assert.equal(result.ok, true, result.errors.join("\n"));
   for (const relative of ["docs/runbook/evidence", ".github", ".codex", "tests", "package.json", "package-lock.json"]) assert.equal(fs.existsSync(path.join(summary.root, relative)), false, relative);
-  assert.deepEqual(fs.readdirSync(path.join(summary.root, "scripts")), []);
-  assert.equal(files(path.join(summary.root, "assets")).length, 44);
+  assert.deepEqual(fs.readdirSync(path.join(summary.root, "scripts")), ["verify-spe-artifact.mjs"]);
+  assert.deepEqual(inventory(path.join(summary.root, "plugins/spe-framework")), inventory(path.join(REPO, "plugins/spe-framework")));
+  assert.equal(files(path.join(summary.root, "assets")).length, 47);
   assert.deepEqual(files(path.join(summary.root, "docs")).map(relative => `docs/${relative}`), [...SYNTHETIC_DOCUMENTS, ...files(path.join(REPO, "docs/_templates")).map(relative => `docs/_templates/${relative}`), "docs/_meta/document-layer-compatibility.json"].sort());
   assert.equal(fs.existsSync(path.join(summary.root, "plan")), false);
   assert.equal(FIXTURE_MANIFEST.realTrees.includes("plan"), false);
   for (const relative of SYNTHETIC_TASK_DOCUMENTS) assert.ok(fs.existsSync(path.join(summary.root, relative)), relative);
+});
+
+test("SPE pins reject drift in the repository, source and installed trees even if both copies agree", t => {
+  const { root } = build(temporary(t), "fixture");
+  const source = path.join(REPO, "plugins/spe-framework"), copy = path.join(root, "plugins/spe-framework");
+  const compare = (a, b) => assertInstalledPluginResources(a, b, "spe-framework");
+  const { speArtifact, skills } = compare(source, copy);
+  assert.deepEqual(Object.keys(skills), ["bootstrap-project"]);
+  assert.ok(skills["bootstrap-project"]["references/bootstrap-workflow.md"]);
+  assert.deepEqual(speArtifact.source, speArtifact.installed);
+  for (const digest of ["manifestSha256", "artifactSha256"]) assert.match(speArtifact.source[digest], /^[0-9a-f]{64}$/);
+  for (const relative of ["resources/package.json", "spc-manifest.json"]) {
+    const file = path.join(copy, relative), original = fs.readFileSync(file);
+    fs.appendFileSync(file, "\n");
+    const result = validateRepository(root);
+    assert.ok(result.errors.some(error => error.startsWith("spe-framework artifact:")), result.errors.join("\n"));
+    for (const [a, b] of [[source, copy], [copy, source], [copy, copy]]) assert.throws(() => compare(a, b), /SPE .*digest mismatch/);
+    fs.writeFileSync(file, original);
+  }
 });
 
 test("fixture copies remain independent and ignore historical or unrelated source documents", t => {
@@ -156,6 +176,7 @@ test("missing real runtime, metadata, version and brand resources fail before wr
   const parent = temporary(t), source = build(parent, "source");
   const required = [
     "VERSION", ".gitattributes", ".agents/plugins/marketplace.json",
+    "scripts/verify-spe-artifact.mjs", "plugins/spe-framework/spc-manifest.json", "plugins/spe-framework/resources/package.json",
     "plugins/communication-kit/skills/communicate/references/aics-policy.md",
     "plugins/learning-evidence-kit/scripts/storage.py",
     "assets/brand/references/team-logo-original.png", "assets/brand/previews/html-guide-kit-32.png",
@@ -165,7 +186,7 @@ test("missing real runtime, metadata, version and brand resources fail before wr
     fs.mkdirSync(destination);
     fs.renameSync(file, held);
     try {
-      assert.throws(() => populateRepositoryFixture(destination, { sourceRoot: source.root, suite }), /ENOENT|resource|file/i, relative);
+      assert.throws(() => populateRepositoryFixture(destination, { sourceRoot: source.root, suite }), /ENOENT|resource|file|SPE .*digest mismatch/i, relative);
       assert.deepEqual(fs.readdirSync(destination), []);
     } finally { fs.renameSync(held, file); }
   }

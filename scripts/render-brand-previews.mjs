@@ -33,7 +33,12 @@ export function renderIconComparison({ root, title, icons, output }) {
 export function renderBrandPreviews(root = path.resolve(import.meta.dirname, "..")) {
   const config = JSON.parse(fs.readFileSync(path.join(root, "assets/brand/exports.json"), "utf8"));
   const sheet = (title, icons, output) => renderIconComparison({ root, title, icons, output });
-  const plugins = config.icons.filter(i => i.id.endsWith("-kit")).map(i => ({ ...i, label: i.id }));
+  const catalog = JSON.parse(fs.readFileSync(path.join(root, ".agents/plugins/marketplace.json"), "utf8"));
+  const plugins = catalog.plugins.map(({ name }) => {
+    const icon = config.icons.find(item => item.id === name);
+    if (!icon) throw new Error(`missing brand export for ${name}`);
+    return { ...icon, label: name };
+  });
   const candidates = config.icons.filter(i => /^marketplace-[abc]$/.test(i.id)).map((i, n) => ({ ...i, label: ["A / Diagonal bridge", "B / Module hub", "C / Stepped connector"][n] }));
   return [sheet("MJ AgentLab / D plugin family", plugins, "assets/brand/previews/plugin-family.png"), sheet("MJ AgentLab Marketplace / logo candidates", candidates, "assets/brand/previews/marketplace-candidates.png")];
 }
