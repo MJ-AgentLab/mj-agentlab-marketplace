@@ -13,13 +13,15 @@ test("SPE pins cover the manifest, nested resources and exact directory contents
   const root = path.join(fs.realpathSync.native(dir), "spe-framework");
   fs.cpSync(source, root, { recursive: true });
   assert.deepEqual(verifySpeArtifact(root), verifySpeArtifact(source));
-  for (const rel of ["spc-manifest.json", "resources/package.json", "assets/icon.png", "LICENSE"]) {
+  const workflow = "skills/bootstrap-project/references/bootstrap-workflow.md";
+  for (const rel of ["spc-manifest.json", "resources/package.json", workflow, "assets/icon.png", "LICENSE"]) {
     const file = path.join(root, rel);
     const bytes = fs.readFileSync(file);
     fs.appendFileSync(file, "\r\n");
     assert.throws(() => verifySpeArtifact(root), /digest mismatch/);
     fs.unlinkSync(file);
-    assert.throws(() => verifySpeArtifact(root), /digest mismatch/);
+    // Removing the only required reference leaves an empty directory.
+    assert.throws(() => verifySpeArtifact(root), rel === workflow ? /empty SPE directory/ : /digest mismatch/);
     fs.writeFileSync(file, bytes);
   }
   fs.mkdirSync(path.join(root, "extra"));

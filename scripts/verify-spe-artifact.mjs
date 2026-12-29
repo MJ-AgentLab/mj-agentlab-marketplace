@@ -2,10 +2,10 @@ import { createHash } from "node:crypto";
 import { lstatSync, readFileSync, readdirSync, realpathSync } from "node:fs";
 import path from "node:path";
 
-// SPE v0.3.0, source 9fc074264718edc87641a7f8b12e4061381dcfcc. Pins from the independently verified release.
+// SPE v0.3.1, source 29368cfc799f956d9dfd79a88daa8968e0e3057d. Pins from the independently verified release.
 // Never load verification code or derive expected hashes from the plugin being checked.
-const manifestSha256 = "5af6432c3ba23e68565b42d74158c3448bfae6853ae024ce8fa9ae075ac6ab19";
-const artifactSha256 = "ee0c6892777d5f0ed09743e70bac662c7d9525f36fdbc7f80dd8b85db22b1da5";
+const manifestSha256 = "5a0a6217852c2b0cbfc1565238a5967af56bcdbec33b14f23192b91ad169fbf8";
+const artifactSha256 = "2b8d5f0e2b109d598d640ee6a8b45b5f8259500d2d5f497647033436df7087a6";
 const sha256 = bytes => createHash("sha256").update(bytes).digest("hex");
 
 export function verifySpeArtifact(pluginRoot) {

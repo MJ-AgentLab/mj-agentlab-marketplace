@@ -48,7 +48,7 @@ export const SKILL_RESOURCES = Object.freeze({
   "communication-kit:communicate": Object.freeze(["SKILL.md", "agents/openai.yaml", ...COMMUNICATION_REFERENCES]),
   "html-guide-kit:guide": Object.freeze(["SKILL.md", "agents/openai.yaml", "references/guide-framework.md", "references/interaction-design.md"]),
   "html-guide-kit:site": SITE_RESOURCES,
-  "spe-framework:bootstrap-project": Object.freeze(["SKILL.md", "agents/openai.yaml"]),
+  "spe-framework:bootstrap-project": Object.freeze(["SKILL.md", "agents/openai.yaml", "references/bootstrap-workflow.md"]),
 });
 const PLUGIN_CAPABILITIES = Object.freeze({
   "diagram-kit": Object.freeze(["Read", "Write"]),

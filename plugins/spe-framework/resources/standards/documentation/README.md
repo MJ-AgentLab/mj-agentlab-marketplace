@@ -23,7 +23,7 @@
 
 ### 长期治理与版本选择
 
-个人与团队共用一份轻量的 CONSTITUTION 模板。新项目默认在 `docs/` 并列放置 `CONSTITUTION.md` 与 `PROJECT.md`，从 README 和 AGENTS 链接两份正本。已有项目沿用有效路径，缺少宪法时优先在 PROJECT 旁起草一次。再次接入只补缺失入口，保留手写内容和 AGENTS 的局部执行限制。SPE 的 [FRAMEWORK.md](https://github.com/MJ-AgentLab/spe-framework/blob/9fc074264718edc87641a7f8b12e4061381dcfcc/FRAMEWORK.md) 留在框架中。
+个人与团队共用一份轻量的 CONSTITUTION 模板。新项目默认在 `docs/` 并列放置 `CONSTITUTION.md` 与 `PROJECT.md`，从 README 和 AGENTS 链接两份正本。已有项目沿用有效路径，缺少宪法时优先在 PROJECT 旁起草一次。再次接入只补缺失入口，保留手写内容和 AGENTS 的局部执行限制。SPE 的 [FRAMEWORK.md](https://github.com/MJ-AgentLab/spe-framework/blob/29368cfc799f956d9dfd79a88daa8968e0e3057d/FRAMEWORK.md) 留在框架中。
 
 CONSTITUTION 规定最小必要、单一正本、人的决策与授权、Agent 的执行责任、独立验证、证据保全与安全边界。用九个责任域检查覆盖情况，只登记项目当前适用的规范入口。多个领域可共用一个入口，无需分建九份文件。
 

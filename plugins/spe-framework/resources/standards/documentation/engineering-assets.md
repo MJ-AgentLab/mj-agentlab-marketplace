@@ -128,4 +128,4 @@ const list = await queryAssets({ ...base, group })
 
 `previewRetention` 只返回预览或拒绝原因，不执行删除。回收工作树的权限不延伸到工程资产。真实处置须由项目另行确定授权、范围和复核方法。
 
-在框架根运行 `node --test tests/eac-lifecycle.test.mjs tests/eac-retention.test.mjs`，从[封存与读回](https://github.com/MJ-AgentLab/spe-framework/blob/9fc074264718edc87641a7f8b12e4061381dcfcc/tests/eac-lifecycle.test.mjs)和[预算与保留](https://github.com/MJ-AgentLab/spe-framework/blob/9fc074264718edc87641a7f8b12e4061381dcfcc/tests/eac-retention.test.mjs)复验完整合成示例。框架验证不证明真实远端、灾备或业务恢复就绪。
+在框架根运行 `node --test tests/eac-lifecycle.test.mjs tests/eac-retention.test.mjs`，从[封存与读回](https://github.com/MJ-AgentLab/spe-framework/blob/29368cfc799f956d9dfd79a88daa8968e0e3057d/tests/eac-lifecycle.test.mjs)和[预算与保留](https://github.com/MJ-AgentLab/spe-framework/blob/29368cfc799f956d9dfd79a88daa8968e0e3057d/tests/eac-retention.test.mjs)复验完整合成示例。框架验证不证明真实远端、灾备或业务恢复就绪。

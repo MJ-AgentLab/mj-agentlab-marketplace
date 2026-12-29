@@ -65,7 +65,7 @@ Issue 可承载一次任务的原意、范围、成功条件及执行进度，�
 对 `main`、`develop` 和每条适用的活动 release 分别核实。以下三项都要对应本次候选。
 
 - **是否触发。** 对照工作流版本、实际事件、目标分支与路径过滤、作业条件和运行记录。区分 PR、队列与合并后 push。只对目标为 `main` 的 PR 触发的工作流，不能覆盖指向 `develop` 或 release 的回灌。分别报告未触发、跳过、运行中、失败、通过或无法确认。
-- **检查了什么。** 核实提供方、名称、所检提交和测试范围。以 [SPE 工作流](https://github.com/MJ-AgentLab/spe-framework/blob/9fc074264718edc87641a7f8b12e4061381dcfcc/.github/workflows/checks.yml)为例，PR 事件中的[命名检查](https://github.com/MJ-AgentLab/spe-framework/blob/9fc074264718edc87641a7f8b12e4061381dcfcc/.github/scripts/check-pr-naming.mjs)只读取 `head.ref` 和 `title`，识别 `feature/`、`fix/`、`docs/`、`chore/` 四类普通来源，不读取 `base.ref`。它无法区分同一 feature 指向 develop 或 main 的情况，也未覆盖专用 release、hotfix 来源或回灌的合法性。
+- **检查了什么。** 核实提供方、名称、所检提交和测试范围。以 [SPE 工作流](https://github.com/MJ-AgentLab/spe-framework/blob/29368cfc799f956d9dfd79a88daa8968e0e3057d/.github/workflows/checks.yml)为例，PR 事件中的[命名检查](https://github.com/MJ-AgentLab/spe-framework/blob/29368cfc799f956d9dfd79a88daa8968e0e3057d/.github/scripts/check-pr-naming.mjs)只读取 `head.ref` 和 `title`，识别 `feature/`、`fix/`、`docs/`、`chore/` 四类普通来源，不读取 `base.ref`。它无法区分同一 feature 指向 develop 或 main 的情况，也未覆盖专用 release、hotfix 来源或回灌的合法性。
 - **是否强制。** 从平台读取本目标实际生效的规则集、经典保护、适用例外和必需检查来源，与项目要求及平台合并状态对照。仅有配置文件时记录为预期。查实无保护时记录缺口，读取失败时记为未知。有必需条件确定未满足时阻断，关键证据不足时先补证。检查通过不能证明保护已启用，核验本身不改变平台设置。
 
 [就绪检查器](../../supporting-library/automation/check-pr-readiness.mjs)根据提供的策略与快照判断单个 PR 的当前动作。任务负责人还须核实输入来源、全部目标、独立验收和余项。一个 PR 的 `eligible` 不能证明整个任务完成。

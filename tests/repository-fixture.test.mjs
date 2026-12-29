@@ -66,6 +66,7 @@ test("SPE pins reject drift in the repository, source and installed trees even i
   const compare = (a, b) => assertInstalledPluginResources(a, b, "spe-framework");
   const { speArtifact, skills } = compare(source, copy);
   assert.deepEqual(Object.keys(skills), ["bootstrap-project"]);
+  assert.ok(skills["bootstrap-project"]["references/bootstrap-workflow.md"]);
   assert.deepEqual(speArtifact.source, speArtifact.installed);
   for (const digest of ["manifestSha256", "artifactSha256"]) assert.match(speArtifact.source[digest], /^[0-9a-f]{64}$/);
   for (const relative of ["resources/package.json", "spc-manifest.json"]) {
