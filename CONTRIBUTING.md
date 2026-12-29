@@ -6,14 +6,16 @@
 
 - 先运行 `git fetch origin refs/heads/main:refs/remotes/origin/main` 并核对 SHA。失败就停止依赖该基准的操作。从该提交创建独立工作树，默认 `feature/<Issue>-<slug>`，修复、文档和维护也可用 `fix/`、`docs/`、`chore/`，均带 Issue 编号和小写短横线描述。
 - 用 `bash scripts/validate-commits.sh` 或 `pwsh ./scripts/validate-commits.ps1` 检查 `refs/remotes/origin/main..HEAD`。用 `node scripts/check-main-version.mjs <main完整SHA> <候选完整SHA>` 预检版本。普通任务不改 VERSION，不预升。
-- 首次公开推送由 Owner 确认精确提交、目标与公开内容。短期分支推送与目标为 main 的 PR 分别执行 CI。PR 使用事件 base/head 校验提交，在候选合并树做结构及版本检查。按[合并门禁](docs/rule/[STANDARD]_AI_Engineering_Execution_HITL_Prompt.md#epic-and-pull-requests)保持与最新 main 严格同步，四项必需检查通过并解决讨论。平台要求的人工批准数为 0，仍须独立审查和验证，获授权后仅用 Merge commit，禁止强推或绕过。
+- 首次公开推送由 Owner 确认精确提交、目标与公开内容。短期分支推送与目标为 main 的 PR 分别执行 CI。PR 使用事件 base/head 校验提交，在候选合并树做结构及版本检查。
+- 普通 PR 和明确获准发行的版本 PR 均按[合并门禁](docs/rule/[STANDARD]_AI_Engineering_Execution_HITL_Prompt.md#epic-and-pull-requests)办理。平台人工批准数为 0。同一 base/head/合并树须独立 Review 和 Validation 通过、Main 签回，并由 Owner 明确委托合并。严格同步最新 main、解决全部讨论、四项指定来源检查均成功后才可用 Merge commit 合入，禁止强推或绕过。关单另核委托。
+- 仓库启用自动合并须单独获批。[原生自动合并](docs/rule/[STANDARD]_AI_Engineering_Execution_HITL_Prompt.md#native-auto-merge)只对获准的 PR 登记，须先满足所有非 CI 条件、核清四项来源与覆盖，仍有真实必需检查等待且无失败。更新前先撤回并确认，无法保障候选或门禁时停止。
 - main 收到涉及 VERSION 的 push 可触发发布，显式调度也可发布。两条路径均须核对授权及[发布操作](docs/runbook/[RUNBOOK]_Release_Operations.md)。文档与普通代码 PR 不能代替发行决定。
 
 [文档框架](docs/rule/[STANDARD]_Documentation_Framework.md)区分简单 Issue、新 Work ID 目录与既有任务。用 `node scripts/document-harness.mjs` 核对两套文档结构。
 
 提交遵循 [提交规范](docs/rule/[STANDARD]_Commit_Message_Convention.md) 的 type(scope): summary，使用实际 Codex 协作者署名。发布历史提交保留，不改写旧版本记录。
 
-验证 npm run validate、npm test、npm run check:baseline-tools、npm run smoke:codex 和实际客户端调用；Python 图表校验必须实际执行。触发 A6 时同步根 AGENTS.md，例外签核按文档框架办理。VERSION 与各 plugins/*/plugin.json 的根 version 分别为市场及插件版本权威，README badge 为派生。新插件边界及代理执行原则见 [Explain Kit ADR](docs/adr/[ADR]_Explain_Kit_Addition.md)与 [Communication Kit ADR](docs/adr/[ADR]_Communication_Kit_Addition.md)。新包版本不连带修改其他插件；正式发布仍需完整客户端验收、当前 head 非作者批准和发布授权，旧阶段调整见 [迁移 ADR](docs/adr/[ADR]_ChatGPT_Codex_Portable_Migration_And_LearnKit_Retirement.md)。
+验证 npm run validate、npm test、npm run check:baseline-tools、npm run smoke:codex 和实际客户端调用；Python 图表校验必须实际执行。触发 A6 时同步根 AGENTS.md，例外签核按文档框架办理。VERSION 与各 plugins/*/plugin.json 的根 version 分别为市场及插件版本权威，README badge 为派生。新插件边界及代理执行原则见 [Explain Kit ADR](docs/adr/[ADR]_Explain_Kit_Addition.md)与 [Communication Kit ADR](docs/adr/[ADR]_Communication_Kit_Addition.md)。新包版本不连带修改其他插件；正式发布仍需当前适用的完整客户端验收及明确发布授权，旧阶段调整见 [迁移 ADR](docs/adr/[ADR]_ChatGPT_Codex_Portable_Migration_And_LearnKit_Retirement.md)。
 
 以下两段保留 Communication 筹备时的版本与验收边界，现行清单见 [README](README.md)。
 

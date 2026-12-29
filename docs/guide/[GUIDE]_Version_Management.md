@@ -4,9 +4,9 @@ scope: marketplace
 summary: "Marketplace and per-plugin authorities with transactional version preparation"
 owner: marketplace-maintainers
 created: 2026-10-09
-updated: 2026-12-28
+updated: 2026-12-29
 state: active
-version: v2.17
+version: v2.18
 layer: canonical
 ---
 
@@ -14,13 +14,15 @@ layer: canonical
 
 ## 单主线版本管理
 
-市场版本以根 VERSION 为准，README badge 跟随。各插件的根 plugin.json 独立管理。普通 PR 保持 VERSION 的原始字节和文件模式，发布后不预升。正式版本为 8.3.5，8.3.6 仅为只读 develop 上的历史预升，未发布。
+市场版本以根 VERSION 为准，README badge 跟随。各插件的根 plugin.json 独立管理。普通 PR 保持 VERSION 的原始字节和文件模式，badge 不变，发布后不预升。[v8.4.0](https://github.com/MJ-AgentLab/mj-agentlab-marketplace/releases/tag/v8.4.0) 已公开，8.3.6 仅为只读 develop 上的历史预升，未发布。
 
-明确授权发行后才从 main 新开短期分支，用版本工具先 DryRun，再核准范围内 Apply。向 main 提 PR 前运行 `node scripts/check-main-version.mjs <main完整SHA> <候选完整SHA>`。检查版本递增、badge 一致、新版本为首个带日期且非空的 CHANGELOG 发行节、没有同名本地标签。PR CI 检查实际合并树。合入前按[主线门禁](../rule/[STANDARD]_AI_Engineering_Execution_HITL_Prompt.md#epic-and-pull-requests)检查，另核远端 tag、Release、适用验收、当前 head 非作者批准及发行授权。涉及 VERSION 的 main push 和显式调度均可触发[发布操作](../runbook/[RUNBOOK]_Release_Operations.md)。
+明确授权发行后才从 main 新开短期分支，用版本工具先 DryRun，再核准范围内 Apply。向 main 提 PR 前运行 `node scripts/check-main-version.mjs <main完整SHA> <候选完整SHA>`。检查版本递增、badge 一致、新版本为首个带日期且非空的 CHANGELOG 发行节、没有同名本地标签。PR CI 检查实际合并树。
+
+普通 PR 与获明确发行授权的版本 PR 共用[主线门禁](../rule/[STANDARD]_AI_Engineering_Execution_HITL_Prompt.md#epic-and-pull-requests)。平台人工批准数为 0。合并须有 Owner 明确委托，同一 base/head/合并树经独立 Review、Validation 通过和 Main 签回，讨论解决，四项指定来源检查实际成功。发行还须在登记自动合并或合入前核实远端 tag、Release、当前适用验收、恢复条件及发行授权。涉及 VERSION 的 main push 和显式调度均可触发[发布操作](../runbook/[RUNBOOK]_Release_Operations.md)。
 
 ## 既有版本与工具记录
 
-以下分支、预升和发行安排按各自历史阶段理解。
+以下分支、预升、批准条件和发行安排仅适用于各自历史阶段。
 
 版本按职责独立管理：市场 VERSION 与各 plugins/*/plugin.json 的根 version 分别权威。历史Marketplace v8.1.1 已随 #205 合入 main 发布，diagram-kit 为 0.3.1，explain-kit 为 0.1.1，understanding-kit 为 0.1.2。#206 已将发布 main 同步回 develop；#208 预升阶段先 dry-run 再实际应用 8.1.2 pre-bump，当时只修改 VERSION / README badge 两锚点。市场索引不携带版本，插件不连带预升，8.1.2 不创建标签或 Release。发布身份、安装复查及未完成项见 [8.1.1 发布记录](../runbook/[RUNBOOK]_Marketplace_8_1_1_Release_Readiness.md)。
 

@@ -5,6 +5,11 @@
 
 ## [Unreleased]
 
+### Changed
+
+- 个人项目的普通 PR 和已获明确发行授权的版本 PR 采用同一套[主线合并条件](docs/rule/[STANDARD]_AI_Engineering_Execution_HITL_Prompt.md#epic-and-pull-requests)。常规路径无需另一位真人批准。独立审查和验收须覆盖同一基线、提交与合并树，Main 签回后仍需 Owner 明确委托合并。A6 例外保留专门签核。
+- 补充 GitHub 原生自动合并的登记、撤回与结果核对步骤。仓库设置和单个 PR 分别核准。只有仍有必需检查在等待且其余条件满足时才能登记，四项检查全部成功后才能合入。此次治理调整不改变插件、市场版本或发行工作流。
+
 ## [8.4.0] - 2026-12-29
 
 ### Added

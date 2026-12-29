@@ -4,9 +4,9 @@ scope: marketplace
 summary: "产品边界、工程环境与本期治理交付"
 owner: marketplace-maintainers
 created: 2026-12-28
-updated: 2026-12-28
+updated: 2026-12-29
 state: active
-version: v1.5
+version: v1.6
 layer: canonical
 ---
 
@@ -20,9 +20,11 @@ layer: canonical
 
 ChatGPT 桌面端和 Codex 本地用户通过[已注册的市场](../.agents/plugins/marketplace.json)发现并安装插件，用于架构图、概念解释、学习记录、HTML 学习材料和沟通改写。入口、用法与兼容限制见 [README](../README.md)。安装包自含运行资源，仓库工程技能只供维护者使用。市场不要求另建 MCP 服务。
 
-公开基线为 [v8.3.5](https://github.com/MJ-AgentLab/mj-agentlab-marketplace/releases/tag/v8.3.5)，五包八技能。市场版本取 [VERSION](../VERSION)，各包独立取根 `plugin.json`。公开事实以标签、Release 与[发行记录](runbook/[RUNBOOK]_Marketplace_8_3_5_Release_Readiness.md)核对。develop 中的 8.3.6 仅为历史预升，未发布。
+MRG 核定的公开基线为 [v8.4.0](https://github.com/MJ-AgentLab/mj-agentlab-marketplace/releases/tag/v8.4.0)，六包九技能。市场版本取 [VERSION](../VERSION)，各包独立取根 `plugin.json`。此前 [v8.3.5](https://github.com/MJ-AgentLab/mj-agentlab-marketplace/releases/tag/v8.3.5) 的五包八技能见[发行记录](runbook/[RUNBOOK]_Marketplace_8_3_5_Release_Readiness.md)。develop 中的 8.3.6 仅为历史预升，未发布。
 
 ## 本期范围与接续
+
+[MRG 需求](../plans/MRG-merge-governance/INTENT.md)覆盖个人项目的合并与发布治理。[执行规范](rule/[STANDARD]_AI_Engineering_Execution_HITL_Prompt.md#epic-and-pull-requests)规定同一候选的独立审验、实际保护与 Owner 委托。普通 PR 和另获明确发布授权的版本 PR 均无默认真人非作者批准要求，A6 专项例外保留。仓库设置变更和单个 PR 的原生自动合并分别核准，实施与验收范围见[方案](../plans/MRG-merge-governance/DESIGN.md)和[计划](../plans/MRG-merge-governance/PLAN.md)。
 
 纳入 [MGA 原意](../plans/MGA-marketplace-governance-alignment/INTENT.md)及[审定方案](../plans/MGA-marketplace-governance-alignment/DESIGN.md)。沿用现有仓库、安装入口和证据，按放行范围处理项目文档、Work ID、历史工作、单主线及本地资产。MGA 不改产品，不发版，不安装或复测插件功能。后继 SPE 插件接入归 SPD。
 
@@ -63,7 +65,7 @@ ChatGPT 桌面端和 Codex 本地用户通过[已注册的市场](../.agents/plu
 
 ## 验收与未决事项
 
-Main 统筹并核收，Implementation 实施，Review 与 Validation 分别独立审查、验证。Owner 决定范围、重大风险和最终接受。按[实施计划](../plans/MGA-marketplace-governance-alignment/PLAN.md)分阶段取证，逐项核对方案第 5 节 AC01–06。工程候选、远端生效和最终接受分别记录。实时进度归主 Issue。
+Main 统筹并核收，Implementation 实施，Review 与 Validation 分别独立审查、验证。Owner 决定范围、重大风险和最终接受。MRG 按[阶段计划](../plans/MRG-merge-governance/PLAN.md)核对 AC01–08，MGA 按[原实施计划](../plans/MGA-marketplace-governance-alignment/PLAN.md)核对其方案第 5 节 AC01–06。工程候选、远端生效和最终接受分别记录。实时进度归各自主跟踪项。
 
 - 2.04 已完成无值登记与 Git 排除。3.02 已按单次授权准备并复核实根。批次引用、封存与读回结果以[原任务 #307](https://github.com/MJ-AgentLab/mj-agentlab-marketplace/issues/307)的本地 Main 签件 `MGA/307/3.02` 为准，AC05 按实际回执核验。
 - main push 涉及 VERSION 或手动调度可能触发真实发行。首次公开推送前由 Owner 确认精确候选、目标和公开内容。Ruleset 修改、删除及收尾须另核具名授权。
