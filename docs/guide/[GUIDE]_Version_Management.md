@@ -4,9 +4,9 @@ scope: marketplace
 summary: "Marketplace and per-plugin authorities with transactional version preparation"
 owner: marketplace-maintainers
 created: 2026-10-09
-updated: 2026-12-29
+updated: 2026-12-30
 state: active
-version: v2.18
+version: v2.19
 layer: canonical
 ---
 
@@ -18,7 +18,7 @@ layer: canonical
 
 明确授权发行后才从 main 新开短期分支，用版本工具先 DryRun，再核准范围内 Apply。向 main 提 PR 前运行 `node scripts/check-main-version.mjs <main完整SHA> <候选完整SHA>`。检查版本递增、badge 一致、新版本为首个带日期且非空的 CHANGELOG 发行节、没有同名本地标签。PR CI 检查实际合并树。
 
-普通 PR 与获明确发行授权的版本 PR 共用[主线门禁](../rule/[STANDARD]_AI_Engineering_Execution_HITL_Prompt.md#epic-and-pull-requests)。平台人工批准数为 0。合并须有 Owner 明确委托，同一 base/head/合并树经独立 Review、Validation 通过和 Main 签回，讨论解决，四项指定来源检查实际成功。发行还须在登记自动合并或合入前核实远端 tag、Release、当前适用验收、恢复条件及发行授权。涉及 VERSION 的 main push 和显式调度均可触发[发布操作](../runbook/[RUNBOOK]_Release_Operations.md)。
+普通 PR 与获明确发行授权的版本 PR 共用[主线门禁](../rule/[STANDARD]_AI_Engineering_Execution_HITL_Prompt.md#epic-and-pull-requests)。平台人工批准数为 0。合并须有 Owner 明确委托，同一 base/head/合并树经独立 Review、Validation 通过和 Main 签回，讨论解决，四项指定来源检查实际成功。发行还须在合入前核实远端 tag、Release、当前适用验收、恢复条件及发行授权。涉及 VERSION 的 main push 和显式调度均可触发[发布操作](../runbook/[RUNBOOK]_Release_Operations.md)。
 
 ## 既有版本与工具记录
 

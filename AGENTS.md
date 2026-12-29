@@ -40,11 +40,11 @@ INTENT验收与限制见[REPORT](plans/263-intent-mechanism/[REPORT]_Intent_Mech
 
 ## 开发流程
 
-从核实的 origin/main 建独立工作树，[短期分支](CONTRIBUTING.md)默认 `feature/<Issue>-<slug>`。首推前 Owner 确认精确 SHA、目标和公开内容。遵循文档框架和[提交规范](docs/rule/[STANDARD]_Commit_Message_Convention.md)。
+从核实的 origin/main 建独立工作树，[短期分支](CONTRIBUTING.md)默认 `feature/<Issue>-<slug>`。首推先去标识独审，再由 Owner 单独确认精确 SHA、目标与公开范围。候选或范围变更须重审并重新确认。遵循文档框架和[提交规范](docs/rule/[STANDARD]_Commit_Message_Convention.md)。
 
-普通与获准发行的 PR 共用门禁，平台人工批准数为 0。同一 base/head/合并树须独立 Review、Validation 通过，Main 签回，Owner 明确委托合并。严格同步最新 main、解决讨论、四项指定来源检查全部成功后仅用 Merge commit。禁强推和绕过。关单另核授权。
+普通与获准发行的 PR 共用门禁，平台人工批准数为 0。同一 base/head/合并树须独立 Review、Validation 通过，Main 签回，Owner 明确委托合并。严格同步最新 main、无冲突、讨论解决且本次 PR 四项指定来源检查全成功才可合入。禁强推和绕过。未获关单委托仅用 `Refs`。
 
-按执行规范逐 PR 核准原生自动合并，仓库启用须单独获批。非 CI 条件齐备、已核四项覆盖、仍有必需检查在排队或运行且无失败才登记。变更前撤回并读回，无法保证候选或门禁即停。
+仅普通、低风险、同范围工作可复用委托。Codex 复核门禁，绑定精确 head 执行普通 Merge commit。漂移即停，响应不明先回读。核双亲、树、main 历史与适用 CI。
 
 `A6 / Check` 必需，仅用事件 base 检查器。触发须实质同步根 AGENTS.md，例外须当前 head 非作者专项签核。常规执行 npm test、npm run validate、npm run smoke:codex 和真实 Python 检查。MGA 本地按授权核文档与文件一致性，不另跑插件测试或安装。
 

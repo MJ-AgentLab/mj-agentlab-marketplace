@@ -6,9 +6,9 @@
 
 - 先运行 `git fetch origin refs/heads/main:refs/remotes/origin/main` 并核对 SHA。失败就停止依赖该基准的操作。从该提交创建独立工作树，默认 `feature/<Issue>-<slug>`，修复、文档和维护也可用 `fix/`、`docs/`、`chore/`，均带 Issue 编号和小写短横线描述。
 - 用 `bash scripts/validate-commits.sh` 或 `pwsh ./scripts/validate-commits.ps1` 检查 `refs/remotes/origin/main..HEAD`。用 `node scripts/check-main-version.mjs <main完整SHA> <候选完整SHA>` 预检版本。普通任务不改 VERSION，不预升。
-- 首次公开推送由 Owner 确认精确提交、目标与公开内容。短期分支推送与目标为 main 的 PR 分别执行 CI。PR 使用事件 base/head 校验提交，在候选合并树做结构及版本检查。
-- 普通 PR 和明确获准发行的版本 PR 均按[合并门禁](docs/rule/[STANDARD]_AI_Engineering_Execution_HITL_Prompt.md#epic-and-pull-requests)办理。平台人工批准数为 0。同一 base/head/合并树须独立 Review 和 Validation 通过、Main 签回，并由 Owner 明确委托合并。严格同步最新 main、解决全部讨论、四项指定来源检查均成功后才可用 Merge commit 合入，禁止强推或绕过。关单另核委托。
-- 仓库启用自动合并须单独获批。[原生自动合并](docs/rule/[STANDARD]_AI_Engineering_Execution_HITL_Prompt.md#native-auto-merge)只对获准的 PR 登记，须先满足所有非 CI 条件、核清四项来源与覆盖，仍有真实必需检查等待且无失败。更新前先撤回并确认，无法保障候选或门禁时停止。
+- 首次公开推送前，未参与实施者先对拟公开的提交、文件与说明做去标识独审，再由 Owner 单独确认精确 SHA、目标和披露范围。候选或披露范围变化时重新独审、重新确认。短期分支推送与目标为 main 的 PR 分别执行 CI。PR 使用事件 base/head 校验提交，在候选合并树做结构及版本检查。
+- 普通 PR 和明确获准发行的版本 PR 均按[合并门禁](docs/rule/[STANDARD]_AI_Engineering_Execution_HITL_Prompt.md#epic-and-pull-requests)办理。平台人工批准数为 0。同一 base/head/合并树须独立 Review 和 Validation 通过、Main 签回，并由 Owner 明确委托合并。严格同步最新 main、无冲突、讨论全部解决、无阻断意见、本次 PR 四项指定来源检查均成功后才可用 Merge commit 合入，禁止强推或绕过。未获关单委托仅用 `Refs`，排除自动关单关联。
+- 仅普通、低风险、同范围工作可复用明确委托。按[受委托合并流程](docs/rule/[STANDARD]_AI_Engineering_Execution_HITL_Prompt.md#codex-受委托合并)，Codex 重读候选与门禁，绑定完整 head SHA 执行普通合并。漂移即停，响应不明先回读。合入后核对实际 SHA、双亲、树、main 历史及适用 CI。
 - main 收到涉及 VERSION 的 push 可触发发布，显式调度也可发布。两条路径均须核对授权及[发布操作](docs/runbook/[RUNBOOK]_Release_Operations.md)。文档与普通代码 PR 不能代替发行决定。
 
 [文档框架](docs/rule/[STANDARD]_Documentation_Framework.md)区分简单 Issue、新 Work ID 目录与既有任务。用 `node scripts/document-harness.mjs` 核对两套文档结构。

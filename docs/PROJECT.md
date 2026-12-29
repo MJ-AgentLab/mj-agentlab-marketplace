@@ -4,9 +4,9 @@ scope: marketplace
 summary: "产品边界、工程环境与本期治理交付"
 owner: marketplace-maintainers
 created: 2026-12-28
-updated: 2026-12-29
+updated: 2026-12-30
 state: active
-version: v1.6
+version: v1.7
 layer: canonical
 ---
 
@@ -24,7 +24,7 @@ MRG 核定的公开基线为 [v8.4.0](https://github.com/MJ-AgentLab/mj-agentlab
 
 ## 本期范围与接续
 
-[MRG 需求](../plans/MRG-merge-governance/INTENT.md)覆盖个人项目的合并与发布治理。[执行规范](rule/[STANDARD]_AI_Engineering_Execution_HITL_Prompt.md#epic-and-pull-requests)规定同一候选的独立审验、实际保护与 Owner 委托。普通 PR 和另获明确发布授权的版本 PR 均无默认真人非作者批准要求，A6 专项例外保留。仓库设置变更和单个 PR 的原生自动合并分别核准，实施与验收范围见[方案](../plans/MRG-merge-governance/DESIGN.md)和[计划](../plans/MRG-merge-governance/PLAN.md)。
+[MRG 需求](../plans/MRG-merge-governance/INTENT.md)覆盖个人项目的合并与发布治理。[执行规范](rule/[STANDARD]_AI_Engineering_Execution_HITL_Prompt.md#epic-and-pull-requests)规定同一候选的独立审验、实际保护与 Owner 委托。普通 PR 和另获明确发布授权的版本 PR 均无默认真人非作者批准要求，A6 专项例外保留。仅普通、低风险、同范围工作可复用 Owner 明确的合并委托。Codex 核齐门禁并绑定准确 head 执行普通 Merge commit。实施与验收范围见[方案](../plans/MRG-merge-governance/DESIGN.md)和[计划](../plans/MRG-merge-governance/PLAN.md)。
 
 纳入 [MGA 原意](../plans/MGA-marketplace-governance-alignment/INTENT.md)及[审定方案](../plans/MGA-marketplace-governance-alignment/DESIGN.md)。沿用现有仓库、安装入口和证据，按放行范围处理项目文档、Work ID、历史工作、单主线及本地资产。MGA 不改产品，不发版，不安装或复测插件功能。后继 SPE 插件接入归 SPD。
 
@@ -34,7 +34,7 @@ MRG 核定的公开基线为 [v8.4.0](https://github.com/MJ-AgentLab/mj-agentlab
 
 | 对象 | 可依赖的条件与限制 |
 |---|---|
-| 托管与协作 | [GitHub 公共仓库](https://github.com/MJ-AgentLab/mj-agentlab-marketplace)，Windows 本地共用裸仓和独立工作树。从默认分支 main 派生[短期任务分支](../CONTRIBUTING.md)。两条分支的保护范围、平台批准数和四项必需检查见[执行规范](rule/[STANDARD]_AI_Engineering_Execution_HITL_Prompt.md#epic-and-pull-requests)。 |
+| 托管与协作 | [GitHub 公共仓库](https://github.com/MJ-AgentLab/mj-agentlab-marketplace)，Windows 本地共用裸仓和独立工作树。采用 [SPE 单主线策略](https://github.com/MJ-AgentLab/spe-framework/blob/94285c3151506db0b81b4d7cf16eb0b5e9f41f11/standards/version-control/workspace-policy.md#模型-a-的交付)，从默认分支 main 派生[短期任务分支](../CONTRIBUTING.md)。两条分支的保护范围、平台批准数和四项必需检查见[执行规范](rule/[STANDARD]_AI_Engineering_Execution_HITL_Prompt.md#epic-and-pull-requests)。 |
 | 工具 | Codex 工程技能见 [AGENTS](../AGENTS.md)。Node.js / npm 命令和依赖见 [package.json](../package.json) 与[锁文件](../package-lock.json)。Codex CLI 验收基线 0.147.0。保留 Windows、Linux 检查与原有 Python 验证。 |
 | 门禁与发行 | [CI](../.github/workflows/ci.yml) 与[发行工作流](../.github/workflows/release.yml)仍按实有配置运行。维持原安装、品牌、清单与版本契约。治理候选仅对比插件文件和 Git 对象，常规 CI 的自然检查保留。 |
 | 资源 | 复用本机与现有 GitHub 服务。权限以实际账号和授权为准。不新建远程 EAC、Runner、Harbor 或 Gitee。本期 Local 资产按下述单次授权办理。 |
@@ -68,5 +68,5 @@ MRG 核定的公开基线为 [v8.4.0](https://github.com/MJ-AgentLab/mj-agentlab
 Main 统筹并核收，Implementation 实施，Review 与 Validation 分别独立审查、验证。Owner 决定范围、重大风险和最终接受。MRG 按[阶段计划](../plans/MRG-merge-governance/PLAN.md)核对 AC01–08，MGA 按[原实施计划](../plans/MGA-marketplace-governance-alignment/PLAN.md)核对其方案第 5 节 AC01–06。工程候选、远端生效和最终接受分别记录。实时进度归各自主跟踪项。
 
 - 2.04 已完成无值登记与 Git 排除。3.02 已按单次授权准备并复核实根。批次引用、封存与读回结果以[原任务 #307](https://github.com/MJ-AgentLab/mj-agentlab-marketplace/issues/307)的本地 Main 签件 `MGA/307/3.02` 为准，AC05 按实际回执核验。
-- main push 涉及 VERSION 或手动调度可能触发真实发行。首次公开推送前由 Owner 确认精确候选、目标和公开内容。Ruleset 修改、删除及收尾须另核具名授权。
+- main push 涉及 VERSION 或手动调度可能触发真实发行。首次公开推送前由未参与实施者独立核对提交、文件和说明的去标识结果，再由 Owner 单独确认精确候选、目标和公开内容。候选或披露范围变化须重新审查并确认。权限与保护变更、关单、清理及删除分别核权。
 - 每次调整范围、资源或验收条件，原位更新本页，链接决定和可恢复版本。既有失败、延期和未获批准的环节继续按原记录解释。
