@@ -4,7 +4,7 @@
 
 SPD｜[#310](https://github.com/MJ-AgentLab/mj-agentlab-marketplace/issues/310) 为 8.4.0 候选。SPE 0.3.1 按正式源回执逐字节核验，禁止在市场修补包内文件。发行与正式安装另核授权。
 
-先读[项目定义](docs/PROJECT.md)、[工程宪法](docs/CONSTITUTION.md)和[文档索引](docs/INDEX.md)。main 是唯一集成主线。develop 原位只读，不集成、不合回、不再预升。[v8.4.0](https://github.com/MJ-AgentLab/mj-agentlab-marketplace/releases/tag/v8.4.0) 已公开，历史 8.3.5 见[发行记录](docs/runbook/[RUNBOOK]_Marketplace_8_3_5_Release_Readiness.md)，8.3.6 仅为历史预升。
+先读[项目](docs/PROJECT.md)、[宪法](docs/CONSTITUTION.md)、[索引](docs/INDEX.md)。仅 main 集成。develop 原位只读，不合回、不预升。v8.4.0 已公开。保留 [8.3.5 发行记录](docs/runbook/[RUNBOOK]_Marketplace_8_3_5_Release_Readiness.md)，8.3.6 仅历史预升。
 
 manifest 的公开示例按[插件契约](docs/spec/[SPEC]_Plugin_Json_Schema.md)保留完整路由，最多三条，各原值不超过 128 个 Unicode scalar values；严格校验防止客户端忽略超长示例而丢失公开入口，不依赖空白归一化。
 
@@ -40,13 +40,15 @@ INTENT验收与限制见[REPORT](plans/263-intent-mechanism/[REPORT]_Intent_Mech
 
 ## 开发流程
 
-从核实的 origin/main 派生[短期任务分支](CONTRIBUTING.md)（默认 `feature/<Issue>-<slug>`），使用独立 worktree。首次公开推送由 Owner 确认精确候选、目标和公开内容。变更前按需读取[文档框架](docs/rule/[STANDARD]_Documentation_Framework.md)，提交用[提交规范](docs/rule/[STANDARD]_Commit_Message_Convention.md)，发布用[发布操作](docs/runbook/[RUNBOOK]_Release_Operations.md)。
+从核实的 origin/main 建独立工作树，[短期分支](CONTRIBUTING.md)默认 `feature/<Issue>-<slug>`。首推前 Owner 确认精确 SHA、目标和公开内容。遵循文档框架和[提交规范](docs/rule/[STANDARD]_Commit_Message_Convention.md)。
 
-普通 PR 与获明确发行授权的版本 PR 同走[主线门禁](docs/rule/[STANDARD]_AI_Engineering_Execution_HITL_Prompt.md#epic-and-pull-requests)。平台人工批准数为 0。须有同一 base/head/合并树的独立 Review、Validation 通过及 Main 签回，Owner 明确委托合并。与最新 main 严格同步、讨论解决、四项指定来源检查全部成功才可用 Merge commit 合入。禁止强推或绕过。发行和关单另核授权。
+普通与获准发行的 PR 共用门禁，平台人工批准数为 0。同一 base/head/合并树须独立 Review、Validation 通过，Main 签回，Owner 明确委托合并。严格同步最新 main、解决讨论、四项指定来源检查全部成功后仅用 Merge commit。禁强推和绕过。关单另核授权。
 
-仓库启用自动合并须单独获批。按[原生自动合并流程](docs/rule/[STANDARD]_AI_Engineering_Execution_HITL_Prompt.md#native-auto-merge)逐 PR 核准，只有非 CI 条件齐备、四项覆盖确认且仍有真实必需检查等待、无失败时才可登记。变更前先撤回并读回，不能保证候选和门禁时停。
+按执行规范逐 PR 核准原生自动合并，仓库启用须单独获批。非 CI 条件齐备、已核四项覆盖、仍有必需检查在排队或运行且无失败才登记。变更前撤回并读回，无法保证候选或门禁即停。
 
-`A6 / Check` 为必需检查，触发时实质同步根 AGENTS.md，例外仍按文档框架核当前 head 的非作者专项签核。常规工程门禁保留 npm test、npm run validate、npm run smoke:codex 和真实 Python 检查。MGA 本地按已放行范围核文档与文件一致性，不另跑插件功能和安装。A6 只用事件 base 检查器。普通变更保持 VERSION 和 badge，合入 main 的 VERSION 路径变化及手动调度均可能触发发行，须按发布操作另核适用验收和发布授权。
+`A6 / Check` 必需，仅用事件 base 检查器。触发须实质同步根 AGENTS.md，例外须当前 head 非作者专项签核。常规执行 npm test、npm run validate、npm run smoke:codex 和真实 Python 检查。MGA 本地按授权核文档与文件一致性，不另跑插件测试或安装。
+
+普通 PR 保持 VERSION 和 badge。main 的 VERSION 改动或手动调度可触发发行，按[发布操作](docs/runbook/[RUNBOOK]_Release_Operations.md)另核适用验收和发布授权。
 
 Codex latest canary 的技能路径须按同一提示文本的 Skill roots 表展开别名，再核对实际缓存与仓库作用域；缺失映射或路径越界须失败。兼容 canary 不改变 0.147.0 验收基线，实际复验见 [迁移验收记录](docs/runbook/[RUNBOOK]_ChatGPT_Codex_Migration_Acceptance.md)。
 
