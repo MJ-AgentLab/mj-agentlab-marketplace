@@ -4,7 +4,7 @@
 
 SPD｜[#310](https://github.com/MJ-AgentLab/mj-agentlab-marketplace/issues/310) 为 8.4.0 候选。SPE 0.3.1 按正式源回执逐字节核验，禁止在市场修补包内文件。发行与正式安装另核授权。
 
-先读[项目](docs/PROJECT.md)、[宪法](docs/CONSTITUTION.md)、[索引](docs/INDEX.md)。仅 main 集成。develop 原位只读，不合回、不预升。v8.4.0 已公开。保留 [8.3.5 发行记录](docs/runbook/[RUNBOOK]_Marketplace_8_3_5_Release_Readiness.md)，8.3.6 仅历史预升。
+先读[项目](docs/PROJECT.md)、[宪法](docs/CONSTITUTION.md)、[索引](docs/INDEX.md)。仅 main 集成。远端 develop 已移除，不合回、不预升。v8.4.0 已公开。保留 [8.3.5 发行记录](docs/runbook/[RUNBOOK]_Marketplace_8_3_5_Release_Readiness.md)，8.3.6 仅历史预升。
 
 manifest 的公开示例按[插件契约](docs/spec/[SPEC]_Plugin_Json_Schema.md)保留完整路由，最多三条，各原值不超过 128 个 Unicode scalar values；严格校验防止客户端忽略超长示例而丢失公开入口，不依赖空白归一化。
 

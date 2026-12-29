@@ -14,7 +14,7 @@ layer: canonical
 
 ## 现行发行流程
 
-普通 PR 保持 VERSION 和 badge，合入后确认未新增 tag 或 Release。正式发行从 main 建短期分支，按[版本指南](../guide/[GUIDE]_Version_Management.md)核对版本差异、badge、CHANGELOG 和合并树。develop 只读，发布后不回同步或预升。
+普通 PR 保持 VERSION 和 badge，合入后确认未新增 tag 或 Release。正式发行从 main 建短期分支，按[版本指南](../guide/[GUIDE]_Version_Management.md)核对版本差异、badge、CHANGELOG 和合并树。发布后不回同步或预升。
 
 1. **核准发行。** 涉及 VERSION 的 main push 可自动触发发行。合入前，核对 Owner 针对版本和范围的独立发行授权、适用的客户端验收、已有 tag/Release、停止及恢复条件。显式 `workflow_dispatch` 可指定 `release_sha`，须另核调度授权及相同的发行条件。
 2. **核准合入。** 版本 PR 与普通 PR 遵循相同的[主线门禁](../rule/[STANDARD]_AI_Engineering_Execution_HITL_Prompt.md#epic-and-pull-requests)。平台人工批准数为 0。Owner 明确委托合并，独立 Review、Validation 对同一 base/head/合并树通过，Main 签回。严格同步最新 main、无冲突、讨论解决、四项指定来源检查全部成功后，按[受委托合并流程](../rule/[STANDARD]_AI_Engineering_Execution_HITL_Prompt.md#codex-受委托合并)复核并绑定完整 head 合入。

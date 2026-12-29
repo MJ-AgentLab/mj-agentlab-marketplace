@@ -42,11 +42,11 @@ Intake → Repo Scan → Plan → ADR → Author → Compliance → Dogfood → 
 
 ## Epic and pull requests
 
-[#308](https://github.com/MJ-AgentLab/mj-agentlab-marketplace/pull/308) 已合入。MGA 5.03 后，main 是唯一集成主线。两条 Ruleset 均为 `active`，均无豁免。
+[#308](https://github.com/MJ-AgentLab/mj-agentlab-marketplace/pull/308) 已合入。MGA 5.03 后，main 是唯一集成主线。当前仅 main 的规则集为 `active`，无豁免。
 
 - **main · #14008213**　必须通过 PR，与最新 main 严格同步，解决全部审查讨论。平台要求的人工批准数为 0。只允许 Merge commit，禁止强推和删除。
 - **必需检查**　逐项核实 `Validate Structure`、`Baseline compat (ubuntu-latest)`、`Baseline compat (windows-latest)`、`A6 / Check` 均通过，来源均为 `github-actions`（App ID `15368`）。
-- **develop · #14008221**　原位只读，停留在 `74c8e4e0524f1191af3fb4c05c253f99dec875b4`。禁止更新、删除和非快进。保留历史及链接，不再用于集成，不合回、不预升。
+- **历史分支 develop**　远端 develop 及其专属规则集 #14008221 已移除。移除前的只读分支指向 `74c8e4e0524f1191af3fb4c05c253f99dec875b4`，当时禁止更新、删除和非快进。保留历史及链接，不再用于集成，不合回、不预升。
 
 需要拆分的任务由 Epic 维护接受范围、进度、批次、责任/下一操作、延期和关闭条件。每批从核实的 origin/main 派生独立短期分支，默认 feature/<Issue>-<slug>，按[贡献指南](../../CONTRIBUTING.md)直接向 main 提 PR。同一 Epic 同时最多一个活动主 PR。小任务沿 Issue 即可。旧 HTML 等阶段合同及当时拓扑原样保留。
 

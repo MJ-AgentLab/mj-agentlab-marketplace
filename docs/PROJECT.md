@@ -14,7 +14,7 @@ layer: canonical
 
 个人公开项目，由仓库 Owner 负责。这里维护项目范围和本期选择。[工程宪法](CONSTITUTION.md)说明决策责任，[文档索引](INDEX.md)按用途指向各领域正本。
 
-**采用状态**　[#308](https://github.com/MJ-AgentLab/mj-agentlab-marketplace/pull/308) 已合入 main。MGA 5.03 后，main 是唯一集成主线，develop 原位只读。Owner 已审定 [MGA V0.2 的范围和验收条件](../plans/MGA-marketplace-governance-alignment/INTENT.md)，[#307](https://github.com/MJ-AgentLab/mj-agentlab-marketplace/issues/307) 的最终接受待 Owner 决定。
+**采用状态**　[#308](https://github.com/MJ-AgentLab/mj-agentlab-marketplace/pull/308) 已合入 main。MGA 5.03 后，main 是唯一集成主线。远端 develop 及其专属保护规则已移除，main 现为唯一长期分支。Owner 已审定 [MGA V0.2 的范围和验收条件](../plans/MGA-marketplace-governance-alignment/INTENT.md)，[#307](https://github.com/MJ-AgentLab/mj-agentlab-marketplace/issues/307) 的最终接受待 Owner 决定。
 
 ## 为谁交付什么
 
@@ -34,7 +34,7 @@ MRG 核定的公开基线为 [v8.4.0](https://github.com/MJ-AgentLab/mj-agentlab
 
 | 对象 | 可依赖的条件与限制 |
 |---|---|
-| 托管与协作 | [GitHub 公共仓库](https://github.com/MJ-AgentLab/mj-agentlab-marketplace)，Windows 本地共用裸仓和独立工作树。采用 [SPE 单主线策略](https://github.com/MJ-AgentLab/spe-framework/blob/94285c3151506db0b81b4d7cf16eb0b5e9f41f11/standards/version-control/workspace-policy.md#模型-a-的交付)，从默认分支 main 派生[短期任务分支](../CONTRIBUTING.md)。两条分支的保护范围、平台批准数和四项必需检查见[执行规范](rule/[STANDARD]_AI_Engineering_Execution_HITL_Prompt.md#epic-and-pull-requests)。 |
+| 托管与协作 | [GitHub 公共仓库](https://github.com/MJ-AgentLab/mj-agentlab-marketplace)，Windows 本地共用裸仓和独立工作树。采用 [SPE 单主线策略](https://github.com/MJ-AgentLab/spe-framework/blob/94285c3151506db0b81b4d7cf16eb0b5e9f41f11/standards/version-control/workspace-policy.md#模型-a-的交付)，从默认分支 main 派生[短期任务分支](../CONTRIBUTING.md)。main 的保护范围、平台批准数和四项必需检查见[执行规范](rule/[STANDARD]_AI_Engineering_Execution_HITL_Prompt.md#epic-and-pull-requests)。 |
 | 工具 | Codex 工程技能见 [AGENTS](../AGENTS.md)。Node.js / npm 命令和依赖见 [package.json](../package.json) 与[锁文件](../package-lock.json)。Codex CLI 验收基线 0.147.0。保留 Windows、Linux 检查与原有 Python 验证。 |
 | 门禁与发行 | [CI](../.github/workflows/ci.yml) 与[发行工作流](../.github/workflows/release.yml)仍按实有配置运行。维持原安装、品牌、清单与版本契约。治理候选仅对比插件文件和 Git 对象，常规 CI 的自然检查保留。 |
 | 资源 | 复用本机与现有 GitHub 服务。权限以实际账号和授权为准。不新建远程 EAC、Runner、Harbor 或 Gitee。本期 Local 资产按下述单次授权办理。 |

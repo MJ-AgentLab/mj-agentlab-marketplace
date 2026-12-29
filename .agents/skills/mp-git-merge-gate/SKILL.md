@@ -5,7 +5,7 @@ description: "Use for marketplace PR merge readiness / 合并门禁: verify the 
 
 # mp-git-merge-gate
 
-按[主线门禁](../../../docs/rule/[STANDARD]_AI_Engineering_Execution_HITL_Prompt.md#epic-and-pull-requests)核对实际权限、Rulesets、目标 main、严格同步、无冲突、非草稿、无阻断意见及讨论全部解决。develop 只读。
+按[主线门禁](../../../docs/rule/[STANDARD]_AI_Engineering_Execution_HITL_Prompt.md#epic-and-pull-requests)核对实际权限、Rulesets、目标 main、严格同步、无冲突、非草稿、无阻断意见及讨论全部解决。
 
 1. 固定 base SHA、head SHA 和候选合并树 SHA。核对 Harness、A6、独立 Review 和 Validation 通过、Main 对同一候选签回，以及 Owner 明确覆盖本次操作的合并委托。普通和获准发行的版本 PR 均按平台人工批准数 0 办理。[A6 例外](../../../docs/rule/[STANDARD]_Documentation_Framework.md)仍须当前 head 的合格非作者专门签核。VERSION 变化须先按[验证与发布](../../../docs/rule/[STANDARD]_AI_Engineering_Execution_HITL_Prompt.md#verification-and-release)及其引用的发布操作另核发行授权、适用验收及恢复条件。
 2. 逐项核实四项必需检查的名称、来源、PR 事件和候选覆盖。只有四项实际成功才可合入，只用 Merge commit，不绕过。缺失、等待、跳过、neutral、失败、取消或不明均停止。

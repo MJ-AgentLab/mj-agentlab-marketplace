@@ -1,6 +1,6 @@
 # Contributing
 
-先核[项目范围](docs/PROJECT.md)、[决策责任](docs/CONSTITUTION.md)及[工程执行规范](docs/rule/[STANDARD]_AI_Engineering_Execution_HITL_Prompt.md)。main 是唯一集成主线。develop 原位只读，保留历史和链接，不再接收 PR、回同步或预升。编辑、提交和对外操作各按实际授权执行。
+先核[项目范围](docs/PROJECT.md)、[决策责任](docs/CONSTITUTION.md)及[工程执行规范](docs/rule/[STANDARD]_AI_Engineering_Execution_HITL_Prompt.md)。main 是唯一集成主线。远端 develop 已移除，保留历史和链接，不再接收 PR、回同步或预升。编辑、提交和对外操作各按实际授权执行。
 
 ## 向 main 交付
 

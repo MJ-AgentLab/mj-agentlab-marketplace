@@ -30,7 +30,7 @@ layer: canonical
 
 2026-10-21（Asia/Taipei）：[#303](https://github.com/MJ-AgentLab/mj-agentlab-marketplace/pull/303)已合入main，Marketplace8.3.5/HTML0.1.40/Communication0.1.1已真实公开；实际身份、资源复用与批准NOT_MET见[835账本当前结果](runbook/[RUNBOOK]_Marketplace_8_3_5_Release_Readiness.md#actual-pr303-publication-and-continuation)及[274唯一任务](../plans/274-html-learning-artifact/INDEX.md#actual-pr303-publication-and-continuation)。独立actualmain/tag闭包已取得PASS_LIMITED_IDENTITY_AND_REUSED_ACCEPTANCE（资源身份与既有验收复用），原.37限定接受、延期、NOT_MEASURED和完整计划OPEN保持。
 
-#304 导航、#305 同步和 #306 的 8.3.6 历史预升记录保留，预升未发布。[#308](https://github.com/MJ-AgentLab/mj-agentlab-marketplace/pull/308) 已合入 main。现以 main 为唯一集成主线，develop 原位只读，治理与验收边界见 [PROJECT](PROJECT.md)。
+#304 导航、#305 同步和 #306 的 8.3.6 历史预升记录保留，预升未发布。[#308](https://github.com/MJ-AgentLab/mj-agentlab-marketplace/pull/308) 已合入 main。现以 main 为唯一集成主线，远端 develop 已移除，治理与验收边界见 [PROJECT](PROJECT.md)。
 
 以下为#303合入前的准备及历史导航快照；其中“当前”“公开仍834”“尚未发布”和旧排除299只对应各自原时点，现行公开状态以上节及835账本为准。
 

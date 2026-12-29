@@ -14,7 +14,7 @@ layer: canonical
 
 ## 单主线版本管理
 
-市场版本以根 VERSION 为准，README badge 跟随。各插件的根 plugin.json 独立管理。普通 PR 保持 VERSION 的原始字节和文件模式，badge 不变，发布后不预升。[v8.4.0](https://github.com/MJ-AgentLab/mj-agentlab-marketplace/releases/tag/v8.4.0) 已公开，8.3.6 仅为只读 develop 上的历史预升，未发布。
+市场版本以根 VERSION 为准，README badge 跟随。各插件的根 plugin.json 独立管理。普通 PR 保持 VERSION 的原始字节和文件模式，badge 不变，发布后不预升。[v8.4.0](https://github.com/MJ-AgentLab/mj-agentlab-marketplace/releases/tag/v8.4.0) 已公开，8.3.6 仅为旧分支 develop 上的历史预升，未发布。
 
 明确授权发行后才从 main 新开短期分支，用版本工具先 DryRun，再核准范围内 Apply。向 main 提 PR 前运行 `node scripts/check-main-version.mjs <main完整SHA> <候选完整SHA>`。检查版本递增、badge 一致、新版本为首个带日期且非空的 CHANGELOG 发行节、没有同名本地标签。PR CI 检查实际合并树。
 
