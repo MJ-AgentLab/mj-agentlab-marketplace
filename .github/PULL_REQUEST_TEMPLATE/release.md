@@ -15,7 +15,8 @@ about: 版本发布 (已授权短期分支 → main) 的 Pull Request
 - [ ] 若包含 SPE，核对正式源提交、独立回执、原包与实际安装副本的全目录摘要，排除离线候选。
 - [ ] 各 plugins/*/plugin.json 根 version 与各自插件 CHANGELOG 一致
 - [ ] 两客户端实际入口证据绑定待发布提交；所有启用提问入口严格待答，原生持续显示单独验证；不合格/不可达入口按 Owner 已接受边界延期，不算通过
-- [ ] 最新 required checks、独立批准与正式发布授权均已满足（VERSION 合入 main 会触发发布）
+- [ ] 已核实正式发行授权和单独的合并委托。同一 base/head/合并树经独立 Review、Validation 通过及 Main 签回（VERSION 合入 main 可触发发布）
+- [ ] 按[主线门禁](../../docs/rule/[STANDARD]_AI_Engineering_Execution_HITL_Prompt.md#epic-and-pull-requests)核对最新 main、无冲突、讨论解决、四项指定来源检查在本次 PR 实际成功及适用的专项签核。复核后绑定精确 head 执行普通 Merge commit
 - [ ] 记录实际 From/To、main 基础、候选 SHA/tree 和包内容；Communication 发布时核对 Learning 先8.2.0、后续独立 minor 的依赖，明确处理基线及范围变化
 - [ ] Communication 发布使用 Refs #222；R01–R05 与上线后 canonical 安装复查分别记录；Release published、发布身份正确及复查完成后才关闭 Epic
 - [ ] Communication 发布的基础功能与必要双客户端证据完整；本轮现实场景效果测试延期，未以基础通过宣称收益

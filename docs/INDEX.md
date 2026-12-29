@@ -6,7 +6,7 @@ owner: marketplace-maintainers
 created: 2026-10-09
 updated: 2026-12-29
 state: active
-version: v2.123
+version: v2.124
 layer: canonical
 ---
 
@@ -21,13 +21,16 @@ layer: canonical
 | 本期需求、工程原则 | Owner 决定，维护者原位更新 [PROJECT](PROJECT.md) 和 [CONSTITUTION](CONSTITUTION.md)。主线和分支保护见[执行规范](rule/[STANDARD]_AI_Engineering_Execution_HITL_Prompt.md#epic-and-pull-requests) |
 | 工作区与领域规则 | 工程维护者维护 [AGENTS](../AGENTS.md)、[贡献入口](../CONTRIBUTING.md)和[文档框架](rule/[STANDARD]_Documentation_Framework.md)。各领域以对应规范和实际配置为准 |
 | 新工作 | 执行人按[三份工作文档模板](_templates/TEMPLATE_WORK.md)登记复杂任务。小任务用 Issue。进度和决定据真实任务记录 |
-| 本期治理 | [MGA 原意](../plans/MGA-marketplace-governance-alignment/INTENT.md) · [审定方案](../plans/MGA-marketplace-governance-alignment/DESIGN.md) · [计划与实查](../plans/MGA-marketplace-governance-alignment/PLAN.md) · [#307](https://github.com/MJ-AgentLab/mj-agentlab-marketplace/issues/307) |
+| 个人项目合并与发布 | [MRG 需求](../plans/MRG-merge-governance/INTENT.md) · [方案](../plans/MRG-merge-governance/DESIGN.md) · [计划](../plans/MRG-merge-governance/PLAN.md) · [主线门禁](rule/[STANDARD]_AI_Engineering_Execution_HITL_Prompt.md#epic-and-pull-requests) · [发布操作](runbook/[RUNBOOK]_Release_Operations.md) |
+| 单主线治理 | [MGA 原意](../plans/MGA-marketplace-governance-alignment/INTENT.md) · [审定方案](../plans/MGA-marketplace-governance-alignment/DESIGN.md) · [计划与实查](../plans/MGA-marketplace-governance-alignment/PLAN.md) · [#307](https://github.com/MJ-AgentLab/mj-agentlab-marketplace/issues/307) |
 
 ## Current8.3.5 publication and continuation
 
+本节及下方各批次保留当时的版本与审批口径。MRG 核定的 [v8.4.0 公开基线](PROJECT.md)和现行合并、发布规则见上表。
+
 2026-10-21（Asia/Taipei）：[#303](https://github.com/MJ-AgentLab/mj-agentlab-marketplace/pull/303)已合入main，Marketplace8.3.5/HTML0.1.40/Communication0.1.1已真实公开；实际身份、资源复用与批准NOT_MET见[835账本当前结果](runbook/[RUNBOOK]_Marketplace_8_3_5_Release_Readiness.md#actual-pr303-publication-and-continuation)及[274唯一任务](../plans/274-html-learning-artifact/INDEX.md#actual-pr303-publication-and-continuation)。独立actualmain/tag闭包已取得PASS_LIMITED_IDENTITY_AND_REUSED_ACCEPTANCE（资源身份与既有验收复用），原.37限定接受、延期、NOT_MEASURED和完整计划OPEN保持。
 
-#304 导航、#305 同步和 #306 的 8.3.6 历史预升记录保留，预升未发布。[#308](https://github.com/MJ-AgentLab/mj-agentlab-marketplace/pull/308) 已合入 main。现以 main 为唯一集成主线，develop 原位只读，治理与验收边界见 [PROJECT](PROJECT.md)。
+#304 导航、#305 同步和 #306 的 8.3.6 历史预升记录保留，预升未发布。[#308](https://github.com/MJ-AgentLab/mj-agentlab-marketplace/pull/308) 已合入 main。现以 main 为唯一集成主线，远端 develop 已移除，治理与验收边界见 [PROJECT](PROJECT.md)。
 
 以下为#303合入前的准备及历史导航快照；其中“当前”“公开仍834”“尚未发布”和旧排除299只对应各自原时点，现行公开状态以上节及835账本为准。
 

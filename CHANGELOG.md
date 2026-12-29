@@ -5,6 +5,11 @@
 
 ## [Unreleased]
 
+### Changed
+
+- 个人项目的普通 PR 和已获明确发行授权的版本 PR 采用同一套[主线合并条件](docs/rule/[STANDARD]_AI_Engineering_Execution_HITL_Prompt.md#epic-and-pull-requests)。常规路径无需另一位真人批准。独立审查和验收须覆盖同一基线、提交与合并树，Main 签回后仍需 Owner 明确委托合并。A6 例外保留专门签核。
+- 仅普通、低风险、同范围工作可复用 Owner 明确的合并委托。Codex 核实本次 PR 四项指定来源检查全部成功及其余门禁后，绑定精确 head 执行普通 Merge commit，复核主线和适用 CI。首次公开推送前须通过去标识独审，由 Owner 单独确认候选和披露范围。两者任一变化均须重新审查和确认。此次治理调整不改变插件、市场版本或发行工作流。
+
 ## [8.4.0] - 2026-12-29
 
 ### Added

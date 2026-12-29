@@ -4,14 +4,21 @@ scope: marketplace
 summary: "Agent-operated development and acceptance checklist"
 owner: marketplace-maintainers
 created: 2026-10-09
-updated: 2026-10-13
+updated: 2026-12-29
 state: active
-version: v2.6
+version: v2.7
+layer: canonical
 ---
 
 # [GUIDE] Agent execution checklist
 
 按 [AI 工程规范](../rule/[STANDARD]_AI_Engineering_Execution_HITL_Prompt.md) 执行已授权阶段。检查目标 worktree 和用户改动、具体 scope、当前 manifest/技能、A6 指令同步、历史链接、实际测试、隔离安装、调用证据、版本 dry-run、PR 的依赖与独立审查。
+
+合并前按[现行主线门禁](../rule/[STANDARD]_AI_Engineering_Execution_HITL_Prompt.md#epic-and-pull-requests)核实同一 base/head/合并树的独立 Review、Validation 通过、Main 签回和 Owner 合并委托。普通及获明确发行授权的版本 PR 均按平台人工批准数 0 办理，保留适用的专项签核。四项指定来源检查实际成功、严格同步最新 main、全部讨论解决后才可合入。关单另核委托。
+
+## 历史批次
+
+以下 Communication 和 Learning Evidence 的版本、验收与批准条件按各自历史批次读取。
 
 代理记录结果并修复可独立处理的问题；owner 只决定真正未决事项或必要外部身份，不承担例行手工执行。Diagram、Understanding、Explain 既有结果见各自验收记录；Communication 原子集成候选的[验收契约](../runbook/[RUNBOOK]_Communication_Kit_Acceptance.md)规定原九组合安装；并发 HTML 基线同步后扩展为十三组合安装与 S01–S12、C01–C18、必要双客户端基本可用性、R01–R05。版本准备按已有授权执行；旧阶段决定见 [迁移 ADR](../adr/[ADR]_ChatGPT_Codex_Portable_Migration_And_LearnKit_Retirement.md)。未完成客户端验收继续限制对应 PR 与正式发布，不把未执行项目打勾。
 

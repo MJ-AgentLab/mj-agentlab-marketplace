@@ -4,15 +4,23 @@ scope: marketplace
 summary: "Draft-first Git/tag release with install verification and immutable history"
 owner: marketplace-maintainers
 created: 2026-10-09
-updated: 2026-12-28
+updated: 2026-12-30
 state: active
-version: v2.12
+version: v2.14
 layer: canonical
 ---
 
 # [RUNBOOK] Release operations
 
-**现行发行流程**　普通 PR 保持 VERSION。发行用独立短期分支向 main 提 PR，按[版本指南](../guide/[GUIDE]_Version_Management.md)核验合并树，满足[主线门禁](../rule/[STANDARD]_AI_Engineering_Execution_HITL_Prompt.md#epic-and-pull-requests)。正式发行仍须当前 head 非作者批准、适用的客户端验收和明确发布授权。main push 涉及 VERSION 可自动触发发行，显式 `workflow_dispatch` 可指定 `release_sha`。两条路径均保留 draft-first、原有身份和安装检查、停止及恢复条件。develop 只读，发布后不再回同步或预升。下列各次发布的执行次序、批准、缺口与证据保留原时点。
+## 现行发行流程
+
+普通 PR 保持 VERSION 和 badge，合入后确认未新增 tag 或 Release。正式发行从 main 建短期分支，按[版本指南](../guide/[GUIDE]_Version_Management.md)核对版本差异、badge、CHANGELOG 和合并树。发布后不回同步或预升。
+
+1. **核准发行。** 涉及 VERSION 的 main push 可自动触发发行。合入前，核对 Owner 针对版本和范围的独立发行授权、适用的客户端验收、已有 tag/Release、停止及恢复条件。显式 `workflow_dispatch` 可指定 `release_sha`，须另核调度授权及相同的发行条件。
+2. **核准合入。** 版本 PR 与普通 PR 遵循相同的[主线门禁](../rule/[STANDARD]_AI_Engineering_Execution_HITL_Prompt.md#epic-and-pull-requests)。平台人工批准数为 0。Owner 明确委托合并，独立 Review、Validation 对同一 base/head/合并树通过，Main 签回。严格同步最新 main、无冲突、讨论解决、四项指定来源检查全部成功后，按[受委托合并流程](../rule/[STANDARD]_AI_Engineering_Execution_HITL_Prompt.md#codex-受委托合并)复核并绑定完整 head 合入。
+3. **核收发行。** 核对实际 merge SHA、父提交和 tree，查既有运行，避免重复调度。两条发行路径均遵守 [draft-first 流程](#draft-first-state-machine)及安装检查。确认 tag 与 Release 目标指向获准的实际发布 SHA，正文与对应 CHANGELOG 一致。复核正式产物、发布状态与不可变性。缺证或不一致时停止推广并按恢复方案处理，保留原发布及证据。
+
+下列历次发布的执行次序、批准要求、缺口和证据保留原时点，旧记录中的“当前”不作为新 PR 的门禁。
 
 ## Actual PR303 publication and continuation
 
