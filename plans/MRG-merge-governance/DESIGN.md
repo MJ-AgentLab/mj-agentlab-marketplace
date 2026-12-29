@@ -1,6 +1,6 @@
 # MRG · 个人项目合并与发布治理方案
 
-主任务公开链接待关联 · [原意](INTENT.md) · [计划](PLAN.md)
+[主任务 #312](https://github.com/MJ-AgentLab/mj-agentlab-marketplace/issues/312) · [原意](INTENT.md) · [计划](PLAN.md)
 
 ## 范围与取舍
 
