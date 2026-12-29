@@ -1,0 +1,343 @@
+{
+  "formatVersion": 1,
+  "name": "spe-framework",
+  "pluginVersion": "0.3.0",
+  "sourceRepository": "https://github.com/MJ-AgentLab/spe-framework",
+  "sourceCommit": "9fc074264718edc87641a7f8b12e4061381dcfcc",
+  "exposedSkills": [
+    "bootstrap-project"
+  ],
+  "runtimeDependencies": {
+    "node": "22",
+    "git": "目标 Git 检查",
+    "powershell": "仅使用独立工作区脚本时需要"
+  },
+  "acceptanceReference": "https://github.com/MJ-AgentLab/spe-framework/blob/9fc074264718edc87641a7f8b12e4061381dcfcc/plans/SPD-plugin-contract/ACCEPTANCE.md",
+  "files": [
+    {
+      "path": "CHANGELOG.md",
+      "size": 603,
+      "sha256": "fed12487e9ee5faea77578d5a411f7389fe58e3212317d33ce14a3eecb829f62"
+    },
+    {
+      "path": "LICENSE",
+      "size": 1068,
+      "sha256": "cfd483b2cc03452033bbc34d6ceabcc46d9917539070f6721d671705926a2a8d"
+    },
+    {
+      "path": "README.md",
+      "size": 2566,
+      "sha256": "5b113e871fa04371788190261d32aaf590e283d6620a43e39746003acc04ca9e"
+    },
+    {
+      "path": "assets/icon.png",
+      "size": 96098,
+      "sha256": "8b3781da694bca9b4bb6263de79a1ff3e5d7bb1fbd663ef7402a0aa78b6e187c"
+    },
+    {
+      "path": "assets/icon.svg",
+      "size": 1157,
+      "sha256": "26523d38d77969915546e14e60e73886e7fb3f4d168010e2c2f9c3760ebb016c"
+    },
+    {
+      "path": "plugin.json",
+      "size": 1426,
+      "sha256": "6fad69c4e98e46adf4504c156ed4b1d1b727ee4694bb980d701291c06a6cf6a2"
+    },
+    {
+      "path": "resources/EXECUTION_HANDBOOK.md",
+      "size": 16265,
+      "sha256": "cc2e36730c5b7e34ba3b54e7ff076f1e5952fc3b40c26c877a071742c36110e6"
+    },
+    {
+      "path": "resources/package.json",
+      "size": 42,
+      "sha256": "609158e6c5fbc237939fa3ddf7faab80ab690bdc0c8d584414a885130103c4e8"
+    },
+    {
+      "path": "resources/spe-framework-clone-bare.ps1",
+      "size": 34301,
+      "sha256": "4f6f4c4ba25b8416575435ea9e5c8737427910e3a7cc0bc88f4236f742c022a0"
+    },
+    {
+      "path": "resources/standards/collaboration/README.md",
+      "size": 21894,
+      "sha256": "41b21e1a0eda5feccd70bf488a939e7a6c958a1cac61ab759851f8d5695ee979"
+    },
+    {
+      "path": "resources/standards/documentation/README.md",
+      "size": 17270,
+      "sha256": "663f2716f493d348ed0a58f741c95b26a5f858811e6d973c2ed4be91c028373c"
+    },
+    {
+      "path": "resources/standards/documentation/engineering-assets.md",
+      "size": 18563,
+      "sha256": "c9bd07388d153e49337de465427a8061d581dcafd386d846105d82c163b0bbfa"
+    },
+    {
+      "path": "resources/standards/documentation/local-assets.md",
+      "size": 6593,
+      "sha256": "a54c3ae574d6f2572a88718cc4319418198d6b4a18ffcc651c97238cb575cdc3"
+    },
+    {
+      "path": "resources/standards/documentation/site-naming.md",
+      "size": 4537,
+      "sha256": "8456c432c1fcfe1002c2d3b807e1f67f82068efec35a8cf811d3f1c14a7d87ff"
+    },
+    {
+      "path": "resources/standards/execution/README.md",
+      "size": 5381,
+      "sha256": "664509cd3ef67a28039121fac4c4dfdb290414b125fed7d8dd191897acfbcf4b"
+    },
+    {
+      "path": "resources/standards/execution/secrets-management.md",
+      "size": 5318,
+      "sha256": "03872d62b678b667ed7c0d5c25503975746ba6dc9c52a3947cc847c3f903b6a8"
+    },
+    {
+      "path": "resources/standards/execution/session-maintenance.md",
+      "size": 1391,
+      "sha256": "2f3f287057724498e9e2c6721f54d2ccc7a618411dc1a2ee5a0cea441ff1d06c"
+    },
+    {
+      "path": "resources/standards/quality/README.md",
+      "size": 4759,
+      "sha256": "d4f2f1db69bfabecd6c22479e532546efde754636cc69483c2a4840526ac93e9"
+    },
+    {
+      "path": "resources/standards/requirements/README.md",
+      "size": 4320,
+      "sha256": "404c10c924be55d413c65fa12f053b93db452a13ff08def3e8290683c1520348"
+    },
+    {
+      "path": "resources/standards/version-control/README.md",
+      "size": 15402,
+      "sha256": "4ac403849d4f98f458e9fa747544b7a237326dc843bdfd9de6c726bc68f473bb"
+    },
+    {
+      "path": "resources/standards/version-control/workspace-policy.md",
+      "size": 11421,
+      "sha256": "f4815828ccf5b2103b4edcb5f0f1d041c349411cb4614e4f6530a41567a066e8"
+    },
+    {
+      "path": "resources/supporting-library/automation/check-commits.mjs",
+      "size": 13209,
+      "sha256": "22b374b75f8480d22a8802796701ea794f0583dc82402c603a2c2cc9b8884c41"
+    },
+    {
+      "path": "resources/supporting-library/automation/check-docs.mjs",
+      "size": 5011,
+      "sha256": "ef878c9f94d9be5c6b7a04f53c97a2f710f3f15e615e47e474e269db22f68cb9"
+    },
+    {
+      "path": "resources/supporting-library/automation/check-pr-readiness.mjs",
+      "size": 11021,
+      "sha256": "9434abd23c473c98c25ab1874d4722207ab821fd2e58791b3b9a328e4db99554"
+    },
+    {
+      "path": "resources/supporting-library/automation/eac-paths.mjs",
+      "size": 4709,
+      "sha256": "215a961880c55046f8f3056e175bcb000a04085d0855789517b3816578557016"
+    },
+    {
+      "path": "resources/supporting-library/automation/eac.mjs",
+      "size": 24063,
+      "sha256": "eb68ca7c9f605be148e28a87e04199a7f4dcafd6390d1968cf1e8abbb13f33d3"
+    },
+    {
+      "path": "resources/supporting-library/automation/inspect-git.mjs",
+      "size": 5734,
+      "sha256": "b9fea42bb0214cc248fac0e583239c8f7a6c778ef36e95b276af94e8b2bb90b8"
+    },
+    {
+      "path": "resources/supporting-library/automation/verify-spe-plugin.mjs",
+      "size": 8895,
+      "sha256": "80ace824b6867fc6432a310749e19b2c71e0277f291c712d512b30d0e292c477"
+    },
+    {
+      "path": "resources/supporting-library/examples/git-workspace/README.md",
+      "size": 21703,
+      "sha256": "102589807abcdad59a9167a753161f12cc271068f798a1dfc64a7feffae5c8eb"
+    },
+    {
+      "path": "resources/supporting-library/examples/git-workspace/git-flow.json",
+      "size": 878,
+      "sha256": "26981f56a40838d7343aea0b9fa3a2a3d8ef4151f1a7a6b6e376383b0cd516d9"
+    },
+    {
+      "path": "resources/supporting-library/examples/git-workspace/rulesets.md",
+      "size": 15838,
+      "sha256": "7bfe4e8339f771f4545d1fe5b5eeb563ceff54368bca3a3303710bea43b7575e"
+    },
+    {
+      "path": "resources/supporting-library/examples/git-workspace/two-branches.json",
+      "size": 685,
+      "sha256": "cfd9270750cbd520e72fea66b95cdf1bfc869a72f3cd2580e5b1b2a30d5e034e"
+    },
+    {
+      "path": "resources/supporting-library/examples/github-review/README.md",
+      "size": 5325,
+      "sha256": "e4a0a14d486a2883653ae97edc9492875834031d5f4789ceb33e76f90f92447c"
+    },
+    {
+      "path": "resources/supporting-library/examples/github-review/policy.json",
+      "size": 645,
+      "sha256": "8418d08d0386d523c0e09d2be37933abb259c339d009e19027ec306b2b573996"
+    },
+    {
+      "path": "resources/supporting-library/examples/github-review/snapshot.json",
+      "size": 1435,
+      "sha256": "e4ff10703460553eb2567611ad1cf4819bbc07c27a56c22294e5bf4f85d73bae"
+    },
+    {
+      "path": "resources/supporting-library/examples/secrets-management/README.md",
+      "size": 3944,
+      "sha256": "4f23eb00b56f331c7876751b2d6fb34cd9990674c8b5e2acda28c97629326095"
+    },
+    {
+      "path": "resources/supporting-library/examples/site-naming/map-legend.html",
+      "size": 1537,
+      "sha256": "e3bd897147d350880b3987a1e66c009a8867684fbff5c321a76ed4aee32ed89d"
+    },
+    {
+      "path": "resources/supporting-library/skills/bootstrap-project/REFERENCE.md",
+      "size": 33989,
+      "sha256": "b47503655077e4215b7cb0f249a09e1a3d59509aaa28229b08fd4544bd376cc3"
+    },
+    {
+      "path": "resources/supporting-library/skills/bootstrap-project/scripts/check-target.mjs",
+      "size": 9863,
+      "sha256": "24b064c4e7dd302c3c5b06a6dcaa0c6f73197b730c7b328c8f514429bc338a1e"
+    },
+    {
+      "path": "resources/supporting-library/skills/bootstrap-project/scripts/choices.js",
+      "size": 20780,
+      "sha256": "4ada9868be9468b2d5dcf383345e3a713b0f7a1f4c4687b910ae9111a1d7c6f7"
+    },
+    {
+      "path": "resources/supporting-library/skills/bootstrap-project/scripts/draft.mjs",
+      "size": 12829,
+      "sha256": "fec7f570e5579060de9e1dc33432a1df95a8fb57e5af801a4641fa5c76d34aab"
+    },
+    {
+      "path": "resources/supporting-library/skills/bootstrap-project/scripts/project.js",
+      "size": 15000,
+      "sha256": "f3adbcaed35fce666db8bf4f851d2fbdb2357b0009befc0f7d6889e03fb30034"
+    },
+    {
+      "path": "resources/supporting-library/skills/bootstrap-project/scripts/rulesets.mjs",
+      "size": 33162,
+      "sha256": "66b6e7ad5f970dd408abedc2a00c49da08bca64d4bed3dad0fe00e6d36d69911"
+    },
+    {
+      "path": "resources/supporting-library/skills/create-or-reuse-pr/REFERENCE.md",
+      "size": 7139,
+      "sha256": "466687f4fe2b2d15caedcf24870b87d70fa04e336207b7049c53ba48ed9425f0"
+    },
+    {
+      "path": "resources/supporting-library/skills/create-or-reuse-pr/scripts/check-delivery.mjs",
+      "size": 33722,
+      "sha256": "1da9930c77a80f48387120d1a16222327210b8b348df55bd83b1afccd4b97365"
+    },
+    {
+      "path": "resources/supporting-library/skills/create-or-reuse-pr/scripts/check-pr.mjs",
+      "size": 4495,
+      "sha256": "30a70d4f7db2d18ffb7912e1faf3ab81c3f19ccae3f3534d99cd14564f51f025"
+    },
+    {
+      "path": "resources/supporting-library/skills/execute-task/REFERENCE.md",
+      "size": 5003,
+      "sha256": "e3d2efa1bac1ee572b64f7e81d1a48c2a9571e5ee562fd2aa9ac2b8533a0b50a"
+    },
+    {
+      "path": "resources/supporting-library/skills/intake-requirement/REFERENCE.md",
+      "size": 3668,
+      "sha256": "f61a10c92728d6dfe568fb723ce7f9e817277f0b2c976d5af9385a5fbd0a6121"
+    },
+    {
+      "path": "resources/supporting-library/skills/maintain-docs/REFERENCE.md",
+      "size": 7046,
+      "sha256": "19d0f67ce4caceae63ee02078d7eaae72575345e92d1280f9b53697e4df95b43"
+    },
+    {
+      "path": "resources/supporting-library/skills/manage-git-workspace/REFERENCE.md",
+      "size": 7950,
+      "sha256": "33dc1fe54e169acb0ae28a37fafdae673f4910fb2c4bd90e87e3eb8959fda455"
+    },
+    {
+      "path": "resources/supporting-library/skills/review-github-change/REFERENCE.md",
+      "size": 4685,
+      "sha256": "164f2d13e337b7dc74c4b874d3d9d1564df771075250ca71e97458d1624a3993"
+    },
+    {
+      "path": "resources/supporting-library/skills/verify-delivery/REFERENCE.md",
+      "size": 4002,
+      "sha256": "eeb099d3317d22d6d143b1143e30c8323c769333a161b92817b0239e7be8b6ce"
+    },
+    {
+      "path": "resources/supporting-library/templates/CONSTITUTION.md",
+      "size": 1329,
+      "sha256": "e4f7ae00f2a62347fcd257a3dc875bec2b44408cdd1582e453e681f242da7d3d"
+    },
+    {
+      "path": "resources/supporting-library/templates/DELIVERY_EVIDENCE.md",
+      "size": 1282,
+      "sha256": "98e829c06b76ec9f9cd11c80eae38193fe06d6814044ff49932cd513d1da8c63"
+    },
+    {
+      "path": "resources/supporting-library/templates/DESIGN.md",
+      "size": 772,
+      "sha256": "a3153353cf6cdb8647359e36b7f005bc4277d73f84f2a29e408514b95b6e915a"
+    },
+    {
+      "path": "resources/supporting-library/templates/INTAKE.md",
+      "size": 1612,
+      "sha256": "57789c569f9bd641c22d72ca231a0e1dba218e86376da79bc82b012f3a13fbb1"
+    },
+    {
+      "path": "resources/supporting-library/templates/INTENT.md",
+      "size": 1071,
+      "sha256": "11ee6f6f25684d86baebe40436f9f83c320cb0c792e4c8f65a00e3c1885bae6b"
+    },
+    {
+      "path": "resources/supporting-library/templates/PLAN.md",
+      "size": 932,
+      "sha256": "8c71a50c6c15a5d67af1714af01ae533a3a0df1b3a77703c6eaacac7ad5879a0"
+    },
+    {
+      "path": "resources/supporting-library/templates/PROJECT.md",
+      "size": 12044,
+      "sha256": "813eee5452cd15cae12de5d87e300c0d1966c76c7da3dbddb05a0545b0842a6d"
+    },
+    {
+      "path": "resources/supporting-library/templates/TASK_HANDOFF.md",
+      "size": 1229,
+      "sha256": "cf7796bf2f98bf559be8a193d3c54ccf13a13673f8638b0ce26878cc15e2b58b"
+    },
+    {
+      "path": "resources/supporting-library/templates/git/branch-policy.json",
+      "size": 438,
+      "sha256": "6dd66f16746d9f6dcbcbe31e5ba3b1fc321c70cb81ef7da61dfd61d783eba441"
+    },
+    {
+      "path": "resources/supporting-library/templates/github/ISSUE_TEMPLATE/task.md",
+      "size": 872,
+      "sha256": "8e46e5507a7a197dccae5d95d66989758088e2dfe062aee889fc6c97e6f703a0"
+    },
+    {
+      "path": "resources/supporting-library/templates/github/PULL_REQUEST_TEMPLATE.md",
+      "size": 679,
+      "sha256": "001b3c44ba9adb6c1a313cd1a3099daabf8b0fe506123ea5d242b0475eaed43e"
+    },
+    {
+      "path": "skills/bootstrap-project/SKILL.md",
+      "size": 11897,
+      "sha256": "97e8a9f3de98ae49d56d23f18a097404615513d9cbbcd83acecd81dcdc59866d"
+    },
+    {
+      "path": "skills/bootstrap-project/agents/openai.yaml",
+      "size": 359,
+      "sha256": "5fa24fd7c34b8d2a4b96661e7f364a3da72d7962f5681c5c322921addc768109"
+    }
+  ]
+}

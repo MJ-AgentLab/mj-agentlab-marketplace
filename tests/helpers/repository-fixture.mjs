@@ -4,6 +4,7 @@ import crypto from "node:crypto";
 import { measureSync } from "../../scripts/perf-metrics.mjs";
 import { validateRepository, RUNTIME_PLUGINS, REPOSITORY_SKILLS, SKILL_RESOURCES } from "../../scripts/validate-portable.mjs";
 import { COMPATIBILITY_PATH } from "../../scripts/document-harness.mjs";
+import { verifySpeArtifact } from "../../scripts/verify-spe-artifact.mjs";
 
 export const SYNTHETIC_DOCUMENTS = Object.freeze([
   "docs/adr/[ADR]_Communication_Kit_Addition.md",
@@ -43,10 +44,10 @@ export const PYTHON_CACHE_ROOTS = Object.freeze([
 export const FIXTURE_MANIFEST = Object.freeze({
   schemaVersion: 1,
   realTrees: Object.freeze(["plugins", ".agents", "docs/_templates"]),
-  realFiles: Object.freeze(["VERSION", ".gitattributes", COMPATIBILITY_PATH]),
+  realFiles: Object.freeze(["VERSION", ".gitattributes", COMPATIBILITY_PATH, "scripts/verify-spe-artifact.mjs"]),
   syntheticRootDocuments: Object.freeze(["AGENTS.md", "README.md", "CONTRIBUTING.md", "GLOSSARY.md"]),
   syntheticDocuments: SYNTHETIC_DOCUMENTS,
-  emptyDirectories: Object.freeze(["scripts"]),
+  emptyDirectories: Object.freeze([]),
 });
 const SHARED_LEARNING_RESOURCES = Object.freeze(["scripts/lek.py", "scripts/common.py", "scripts/storage.py", "scripts/github_flow.py", "references/record-contract.md", "references/record-template.json", "references/client-entries.json"]);
 const REQUIRED_REAL_FILES = Object.freeze([
@@ -162,6 +163,8 @@ export function populateRepositoryFixture(destination, { sourceRoot = path.resol
   if (fs.readdirSync(root).length) throw new Error("fixture destination must be empty");
 
   for (const relative of REQUIRED_REAL_FILES) if (!owned(source, relative).stat.isFile()) throw new Error(`required real fixture resource must be a file: ${relative}`);
+  // Preflight the entire SPE tree against the trusted verifier before copying any files.
+  verifySpeArtifact(path.join(source, "plugins/spe-framework"));
   const realPaths = [...FIXTURE_MANIFEST.realTrees, ...FIXTURE_MANIFEST.realFiles, ...brandFiles(source)];
   // Preflight every real dependency before copying; missing files are never synthesized.
   const copies = realPaths.map(relative => ({ relative, ...owned(source, relative), entries: sourceEntries(source, relative) }));

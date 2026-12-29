@@ -1,0 +1,37 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "spe-framework",
+  "version": "0.3.0",
+  "description": "在已关联的目标项目中起草或接续 PROJECT，经审定后按所选工程配置初始化。",
+  "author": {
+    "name": "MJ-AgentLab"
+  },
+  "homepage": "https://github.com/MJ-AgentLab/spe-framework",
+  "repository": "https://github.com/MJ-AgentLab/spe-framework",
+  "license": "MIT",
+  "keywords": [
+    "spe",
+    "project",
+    "bootstrap"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "SPE Framework",
+        "shortDescription": "根据已有规划起草或接续项目定义，经你审定后再初始化工程。",
+        "longDescription": "在已关联的项目中读取已有规划和项目定义，只追问缺项与冲突。先预览目标、交付范围和验收条件，经你审定并授权后，再按选定的 Git 布局和协作方式初始化或接续工程。",
+        "logo": "./assets/icon.png",
+        "composerIcon": "./assets/icon.png",
+        "developerName": "MJ-AgentLab",
+        "category": "Developer Tools",
+        "capabilities": [
+          "Read",
+          "Write"
+        ],
+        "defaultPrompt": [
+          "$spe-framework:bootstrap-project 请核对当前项目和已有规划，只追问缺项及冲突，先给我审定项目定义和验收条件。"
+        ]
+      }
+    }
+  }
+}

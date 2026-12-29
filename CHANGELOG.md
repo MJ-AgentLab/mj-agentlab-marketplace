@@ -5,6 +5,14 @@
 
 ## [Unreleased]
 
+## [8.4.0] - 2026-12-29
+
+### Added
+
+- Marketplace 8.4.0 新增 [SPE Framework 0.3.0](https://github.com/MJ-AgentLab/spe-framework/releases/tag/v0.3.0)。在已关联的目标项目中显式调用 `$spe-framework:bootstrap-project`，可先核对已有规划、补齐缺项并预览项目定义。初始化前需要负责人审定和授权。
+- 安装副本按上游独立制品摘要核对清单、运行资源和技能文件。使用前请阅读[核验说明](https://github.com/MJ-AgentLab/spe-framework/blob/9fc074264718edc87641a7f8b12e4061381dcfcc/docs/plugin-bootstrap.md)，准备 Node.js 22。源码归档不能替代插件包。
+- 品牌预览按市场登记生成，包含「启动项目」图标。原五包八技能及版本保持不变，合计六包九技能。交付及验收见 [#310](https://github.com/MJ-AgentLab/mj-agentlab-marketplace/issues/310)。
+
 ## [8.3.5] - 2026-10-21
 
 Marketplace8.3.5 delivers HTML Guide Kit0.1.40 Windows owned-browser lifecycle repair and Communication Kit0.1.1 public display metadata under #274/#298. Diagram0.3.1, Learning Evidence0.1.0 and Explain0.1.1 remain unchanged, with five packages/eight public skills/five explicit entries. VERSION8.3.5 was already prepared; this promotion does not bump it again.

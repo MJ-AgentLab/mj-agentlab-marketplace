@@ -170,7 +170,9 @@ test("four-icon comparison renders every large icon and both native-size rows wi
   const { root } = fixture(t), previews = path.join(root, "assets/brand/previews");
   fs.mkdirSync(previews, { recursive: true });
   const colors = [[210,30,40,255], [20,180,70,255], [40,90,210,255], [150,40,190,255]];
-  const icons = colors.map((color, i) => ({ id: `fixture-${i}-kit`, output: `assets/icon-${i}.png` }));
+  const icons = colors.map((color, i) => ({ id: i === 3 ? "spe-framework" : `fixture-${i}-kit`, output: `assets/icon-${i}.png` }));
+  fs.mkdirSync(path.join(root, ".agents/plugins"), { recursive: true });
+  fs.writeFileSync(path.join(root, ".agents/plugins/marketplace.json"), JSON.stringify({plugins: icons.map(({id}) => ({ name: id }))}));
   const logos = ["a", "b", "c"].map(id => ({ id: `marketplace-${id}`, output: "assets/icon-0.png" }));
   fs.writeFileSync(path.join(root,"assets/brand/exports.json"),JSON.stringify({icons:[...icons,...logos]}));
   for (const [i, icon] of icons.entries()) {

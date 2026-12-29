@@ -2,7 +2,9 @@
 
 <img src="assets/brand/marketplace/logo.svg" width="128" height="128" alt="MJ AgentLab Marketplace — MJ letters with connected modules">
 
-![Version](https://img.shields.io/badge/version-8.3.5-blue)
+![Version](https://img.shields.io/badge/version-8.4.0-blue)
+
+**Marketplace 8.4.0 候选** · [SPE Framework 0.3.0](plugins/spe-framework/README.md) 来自 [SPE v0.3.0](https://github.com/MJ-AgentLab/spe-framework/releases/tag/v0.3.0) 对应的独立插件制品。首次使用前，按包内说明用独立回执和同版验证器核对安装副本。需要 Node.js 22。市场发行进度见 [#310](https://github.com/MJ-AgentLab/mj-agentlab-marketplace/issues/310)。
 
 面向 ChatGPT 桌面端与 Codex 本地环境（CLI验收基线0.147.0）的插件市场，无需MCP服务。[Marketplace v8.3.5](https://github.com/MJ-AgentLab/mj-agentlab-marketplace/releases/tag/v8.3.5)已于2026-10-21经#303合入main并自动公开，发行时main/tag/Release同为8e90f560839eefd733ff47a9c7bb807c55b9387d。HTML Guide Kit0.1.40修复Windows自有浏览器进程回收；Communication Kit0.1.1正式发布新显示名和英文简介，标识与显式入口保持。五包八技能/五显式保持，实际main与真实tag资源树同已验候选，按Owner授权复用未变验收；发布身份核验与既有安装/Python运行分开记录。实际bypass/批准NOT_MET、历史FAIL、延期与Owner接受分别保留，见[8.3.5发布记录](docs/runbook/[RUNBOOK]_Marketplace_8_3_5_Release_Readiness.md)。
 
@@ -17,10 +19,13 @@
 | **learning-evidence-kit / pop-quiz、learning-record-check** | 显式诊断并移交完整记录，保留本机原件；分开核验指定记录有效性与任务应用，按授权共享 | 0.1.0，已随市场 v8.2.0 发布 |
 | **html-guide-kit / guide、site** | guide新建聊天指南；site按设计共识制作学习网页，按约定本地交付或Sites发布 | 0.1.40，已随市场v8.3.5发布；guide运行字节和已知限制保留 |
 | **communication-kit / communicate** | 显式调用，沟通、编写与保义改写；关键缺口先问并等待，交付成稿和关键提示 | 0.1.1，已随市场v8.3.5发布；显示名为Communication Kit |
+| **spe-framework / bootstrap-project** | 显式调用 `$spe-framework:bootstrap-project`，在已关联的项目中起草或接续项目定义，经审定和授权后再初始化 | 0.3.0，随市场 8.4.0 候选验证 |
 
 历史 [Marketplace v8.1.1](https://github.com/MJ-AgentLab/mj-agentlab-marketplace/releases/tag/v8.1.1) 于 2026-10-10 随 #205 合入 main 自动发布，该历史版本包含 Understanding Kit 0.1.2 / pop-quiz，采用 A 仓库主标和 D 插件图标。该次发布后的四种隔离安装、图标内容比较与实际 Python 校验通过；Owner 截图、两端完整客户端记录缺项及未提供的 GitHub 独立批准见 [8.1.1 发布记录](docs/runbook/[RUNBOOK]_Marketplace_8_1_1_Release_Readiness.md)。这些历史结果不证明新候选的客户端或窗口通过。
 
 ### Codex
+
+下列命令固定在已发布的 8.3.5，仅安装原有五包。8.4.0 正式上线后，从已注册的市场刷新并选择 SPE Framework。核验来源后可输入 `$spe-framework:bootstrap-project 请先梳理项目目标和验收条件，给我预览，暂不初始化。`
 
 ~~~text
 codex plugin marketplace add MJ-AgentLab/mj-agentlab-marketplace --ref v8.3.5

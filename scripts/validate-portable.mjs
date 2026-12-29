@@ -7,6 +7,7 @@ import { parseDocument } from "yaml";
 import { ICON_FIELDS, validateIconReference, validatePluginIcons } from "./plugin-icons.mjs";
 import { validateBrandAssets } from "./brand-assets.mjs";
 import { validateDocumentation } from "./document-harness.mjs";
+import { verifySpeArtifact } from "./verify-spe-artifact.mjs";
 
 export const REPOSITORY_SKILLS = [
   "mp-design-icon",
@@ -23,9 +24,10 @@ export const RUNTIME_PLUGINS = Object.freeze({
   "explain-kit": Object.freeze(["glossary", "concept"]),
   "communication-kit": Object.freeze(["communicate"]),
   "html-guide-kit": Object.freeze(["guide", "site"]),
+  "spe-framework": Object.freeze(["bootstrap-project"]),
 });
 export const PUBLIC_SKILLS = Object.freeze(Object.entries(RUNTIME_PLUGINS).flatMap(([plugin, skills]) => skills.map(skill => `${plugin}:${skill}`)));
-export const EXPLICIT_ONLY_SKILLS = Object.freeze(["learning-evidence-kit:pop-quiz", "learning-evidence-kit:learning-record-check", "communication-kit:communicate", "html-guide-kit:guide", "html-guide-kit:site"]);
+export const EXPLICIT_ONLY_SKILLS = Object.freeze(["learning-evidence-kit:pop-quiz", "learning-evidence-kit:learning-record-check", "communication-kit:communicate", "html-guide-kit:guide", "html-guide-kit:site", "spe-framework:bootstrap-project"]);
 export const SITE_RESOURCES = Object.freeze([
   "SKILL.md", "agents/openai.yaml",
   ...["execution-guide.md", "aics-principles.md", "terminology.md", "interaction-patterns.md", "evidence-and-evaluation.md", "sites-handoff.md", "input-contract.md", "checks.md", "resource-provenance.json"].map(name => `references/${name}`),
@@ -46,6 +48,7 @@ export const SKILL_RESOURCES = Object.freeze({
   "communication-kit:communicate": Object.freeze(["SKILL.md", "agents/openai.yaml", ...COMMUNICATION_REFERENCES]),
   "html-guide-kit:guide": Object.freeze(["SKILL.md", "agents/openai.yaml", "references/guide-framework.md", "references/interaction-design.md"]),
   "html-guide-kit:site": SITE_RESOURCES,
+  "spe-framework:bootstrap-project": Object.freeze(["SKILL.md", "agents/openai.yaml"]),
 });
 const PLUGIN_CAPABILITIES = Object.freeze({
   "diagram-kit": Object.freeze(["Read", "Write"]),
@@ -53,6 +56,7 @@ const PLUGIN_CAPABILITIES = Object.freeze({
   "explain-kit": Object.freeze(["Read"]),
   "communication-kit": Object.freeze(["Read", "Write"]),
   "html-guide-kit": Object.freeze(["Read", "Write"]),
+  "spe-framework": Object.freeze(["Read", "Write"]),
 });
 const SEMVER = /^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$/;
 const NAME = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
@@ -332,6 +336,11 @@ export function assertInstalledPluginResources(sourcePluginRoot, installedPlugin
   const installed = JSON.parse(fs.readFileSync(ownedResource(installedPluginRoot, "plugin.json"), "utf8"));
   validateManifest(source, expectedName); validateManifest(installed, expectedName);
   if (source.name !== installed.name || source.version !== installed.version) throw new Error("installed plugin identity/version differs");
+  // SPE ships resources outside the skill directory. Bind both trees to the independent pins.
+  const speArtifact = source.name === "spe-framework" ? {
+    source: verifySpeArtifact(sourcePluginRoot),
+    installed: verifySpeArtifact(installedPluginRoot),
+  } : undefined;
   const rootFiles = Object.fromEntries(["plugin.json", "assets/icon.svg", "assets/icon.png", ...(expectedName === "html-guide-kit" ? ["LICENSE", "THIRD_PARTY_NOTICES.md", "licenses/Apache-2.0.txt"] : [])].map(rel => {
     const a = ownedResource(sourcePluginRoot, rel), b = ownedResource(installedPluginRoot, rel), bytes = fs.readFileSync(a);
     if (!bytes.equals(fs.readFileSync(b))) throw new Error(`installed plugin resource differs: ${expectedName}/${rel}`);
@@ -344,7 +353,7 @@ export function assertInstalledPluginResources(sourcePluginRoot, installedPlugin
     if (JSON.stringify(fs.readdirSync(skillsRoot).sort()) !== JSON.stringify([...RUNTIME_PLUGINS[source.name]].sort())) throw new Error("installed public skill set differs");
   }
   const skills = Object.fromEntries(RUNTIME_PLUGINS[source.name].map(skill => [skill, assertInstalledSkillResources(path.join(sourcePluginRoot, "skills", skill), path.join(installedPluginRoot, "skills", skill), `${source.name}:${skill}`)]));
-  return { name: source.name, version: source.version, rootFiles, skills };
+  return { name: source.name, version: source.version, rootFiles, skills, ...(speArtifact ? { speArtifact } : {}) };
 }
 
 /** Check local file destinations, ignoring fenced examples and remote/anchor links. */
@@ -383,6 +392,7 @@ export function validateRepository(repoRoot) {
   });
   for (const name of Object.keys(RUNTIME_PLUGINS)) check(`${name} manifest`, () => validateManifest(JSON.parse(read(root, `plugins/${name}/plugin.json`)), name));
   for (const name of Object.keys(RUNTIME_PLUGINS)) check(`${name} icons`, () => validatePluginIcons(JSON.parse(read(root, `plugins/${name}/plugin.json`)), path.join(root, "plugins", name)));
+  check("spe-framework artifact", () => verifySpeArtifact(path.join(root, "plugins", "spe-framework")));
   check("brand resources", () => {
     validateBrandAssets(root);
     const config = JSON.parse(read(root, "assets/brand/exports.json"));

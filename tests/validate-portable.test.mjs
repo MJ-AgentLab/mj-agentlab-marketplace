@@ -25,7 +25,7 @@ test("communication listing and native prompts stay within the actual client bud
  }
 });
 const manifest=()=>JSON.parse(read("plugins/diagram-kit/plugin.json"));
-test("five approved portable plugins, eight public skills and all 20 repository skills satisfy contracts",()=>{
+test("six approved portable plugins, nine public skills and all 20 repository skills satisfy contracts",()=>{
  const r=validateRepository(root);assert.equal(r.ok,true,r.errors.join("\n"));assert.equal(r.repositorySkills,20);assert.deepEqual(r.publicSkills,[...PUBLIC_SKILLS]);
 });
 test("strict repository validation rejects every retired instruction surface",t=>{
@@ -59,7 +59,7 @@ test("manifest identity and default prompts cannot route into another plugin",()
  m.name=["diagram-kit"];assert.throws(()=>validateManifest(m));
 });
 test("each plugin advertises its exact approved capabilities without duplicates",()=>{
- for(const [plugin,approved] of [["diagram-kit",["Read","Write"]],["learning-evidence-kit",["Read","Write"]],["explain-kit",["Read"]],["html-guide-kit",["Read","Write"]],["communication-kit",["Read","Write"]]]){
+ for(const [plugin,approved] of [["diagram-kit",["Read","Write"]],["learning-evidence-kit",["Read","Write"]],["explain-kit",["Read"]],["html-guide-kit",["Read","Write"]],["communication-kit",["Read","Write"]],["spe-framework",["Read","Write"]]]){
   const m=JSON.parse(read(`plugins/${plugin}/plugin.json`));const ui=m.extensions["com.openai"].interface;
   ui.capabilities=[...approved];assert.doesNotThrow(()=>validateManifest(m,plugin));
   ui.capabilities=[...approved].reverse();assert.doesNotThrow(()=>validateManifest(m,plugin));
@@ -71,6 +71,21 @@ test("native pop-quiz metadata requires a boolean explicit-only policy",()=>{
  assert.equal(validateOpenAIConfig(quizConfig('policy:\n  allow_implicit_invocation: false\n'),"learning-evidence-kit","pop-quiz").policy.allow_implicit_invocation,false);
  for(const policy of ["",'policy:\n  allow_implicit_invocation: true\n','policy:\n  allow_implicit_invocation: "false"\n','policy:\n  allow_implicit_invocation: false\n  allow_implicit_invocation: true\n']) assert.throws(()=>validateOpenAIConfig(quizConfig(policy),"learning-evidence-kit","pop-quiz"));
  assert.throws(()=>validateOpenAIConfig(quizConfig('policy:\n  allow_implicit_invocation: false\n').replace('$learning-evidence-kit:pop-quiz','$diagram-kit:arch-diagram'),"learning-evidence-kit","pop-quiz"));
+});
+test("SPE exposes only the explicit bootstrap-project route with Read and Write",()=>{
+ const plugin="spe-framework",route="spe-framework:bootstrap-project";
+ const m=JSON.parse(read("plugins/spe-framework/plugin.json"));
+ const native=read("plugins/spe-framework/skills/bootstrap-project/agents/openai.yaml");
+ assert.deepEqual(PUBLIC_SKILLS.filter(name=>name.startsWith(plugin+":")),[route]);
+ validateManifest(m,plugin);
+ assert.deepEqual(m.extensions["com.openai"].interface.capabilities,["Read","Write"]);
+ assert.equal(validateSkillInterface(native,route).policy.allow_implicit_invocation,false);
+ assert.throws(()=>validateSkillInterface(native.replace("allow_implicit_invocation: false","allow_implicit_invocation: true"),route),/explicit invocation/);
+ for(const other of ["$spe-framework:bootstrap-project-extra","$spe-framework:execute-task","$explain-kit:concept"]){
+  m.extensions["com.openai"].interface.defaultPrompt=[other];
+  assert.throws(()=>validateManifest(m,plugin),/routing/);
+  assert.throws(()=>validateSkillInterface(native.replace("$"+route,other),route),/own skill/);
+ }
 });
 function repositoryFixture(t){
  const dir=fs.mkdtempSync(path.join(fs.realpathSync(os.tmpdir()),"portable-inventory-"));t.after(()=>perf("cleanup",()=>fs.rmSync(dir,{recursive:true,force:true})));
@@ -115,7 +130,7 @@ test("archive origins are reproducible Git blobs and preserve source versions",(
 
 test("each plugin rejects extra skills, missing files and swapped manifest identities",t=>{
  const dir=repositoryFixture(t);
- for(const [name,entry] of [["diagram-kit","arch-diagram"],["learning-evidence-kit","pop-quiz"],["learning-evidence-kit","learning-record-check"],["explain-kit","concept"],["communication-kit","communicate"],["html-guide-kit","guide"],["html-guide-kit","site"]]){
+ for(const [name,entry] of PUBLIC_SKILLS.map(route=>route.split(":"))){
   const plugin=path.join(dir,"plugins",name),extra=path.join(plugin,"skills/extra");
   fs.mkdirSync(extra);assert.equal(validateRepository(dir).ok,false);fs.rmdirSync(extra);
   const skill=path.join(plugin,"skills",entry,"SKILL.md"),text=fs.readFileSync(skill);fs.unlinkSync(skill);assert.equal(validateRepository(dir).ok,false);fs.writeFileSync(skill,text);
