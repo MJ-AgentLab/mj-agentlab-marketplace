@@ -29,7 +29,7 @@ test("six approved portable plugins, nine public skills and all 20 repository sk
  const r=validateRepository(root);assert.equal(r.ok,true,r.errors.join("\n"));assert.equal(r.repositorySkills,20);assert.deepEqual(r.publicSkills,[...PUBLIC_SKILLS]);
 });
 test("strict repository validation rejects every retired instruction surface",t=>{
- const dir=fs.mkdtempSync(path.join(os.tmpdir(),"retired-instructions-"));
+ const dir=fs.mkdtempSync(path.join(fs.realpathSync.native(os.tmpdir()),"retired-instructions-"));
  t.after(()=>perf("cleanup",()=>fs.rmSync(dir,{recursive:true,force:true})));
  populateRepositoryFixture(dir,{sourceRoot:root,suite:"validate-portable"});
  assert.equal(validateRepository(dir).ok,true);
@@ -88,7 +88,7 @@ test("SPE exposes only the explicit bootstrap-project route with Read and Write"
  }
 });
 function repositoryFixture(t){
- const dir=fs.mkdtempSync(path.join(fs.realpathSync(os.tmpdir()),"portable-inventory-"));t.after(()=>perf("cleanup",()=>fs.rmSync(dir,{recursive:true,force:true})));
+ const dir=fs.mkdtempSync(path.join(fs.realpathSync.native(os.tmpdir()),"portable-inventory-"));t.after(()=>perf("cleanup",()=>fs.rmSync(dir,{recursive:true,force:true})));
  populateRepositoryFixture(dir,{sourceRoot:root,suite:"validate-portable"});
  return dir;
 }

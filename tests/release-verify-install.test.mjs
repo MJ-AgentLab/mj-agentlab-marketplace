@@ -13,7 +13,7 @@ const copyFile=(...args)=>perf("copy",()=>fs.copyFileSync(...args),{path:args[0]
 const validateRepository=repo=>perf("validate",()=>validateRepositorySource(repo));
 const REPO=path.resolve(import.meta.dirname,".."), dirs=[];
 test.after(()=>dirs.forEach(d=>perf("cleanup",()=>{
- const relative=path.relative(fs.realpathSync(os.tmpdir()),fs.realpathSync(d));
+ const relative=path.relative(fs.realpathSync.native(os.tmpdir()),fs.realpathSync.native(d));
  assert.ok(relative && !relative.startsWith("..") && !path.isAbsolute(relative),"fixture cleanup must stay inside the temporary directory");
  // A transient ENOTEMPTY must not fail the suite after installation assertions pass.
  // Retries are bounded; a persistent cleanup failure still throws.
@@ -21,7 +21,7 @@ test.after(()=>dirs.forEach(d=>perf("cleanup",()=>{
  assert.ok(!fs.existsSync(d),"fixture cleanup must finish");
 })));
 function git(d,...args){const operation=()=>{const r=spawnSync("git",args,{cwd:d,encoding:"utf8"});assert.equal(r.status,0,r.stderr);return r.stdout.trim();};return ["init","add","commit"].includes(args[0])?perf(`git.${args[0]}`,operation):operation();}
-function fixture({syntheticCommunication=false}={}){const d=fs.mkdtempSync(path.join(fs.realpathSync(os.tmpdir()),"canonical-fixture-"));dirs.push(d);
+function fixture({syntheticCommunication=false}={}){const d=fs.mkdtempSync(path.join(fs.realpathSync.native(os.tmpdir()),"canonical-fixture-"));dirs.push(d);
  const fixtureInventory=populateRepositoryFixture(d,{sourceRoot:REPO,suite:"release-verify-install"});
  // The mutation suite uses a complete synthetic registration/icon only inside its temporary Git repo.
  // Actual repository/candidate installation is validated separately without this preparation.

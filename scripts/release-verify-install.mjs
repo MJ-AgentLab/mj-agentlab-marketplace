@@ -9,7 +9,8 @@ import { measureSync, measureAsync } from "./perf-metrics.mjs";
 /** Validate and install the exact canonical Git tree with an isolated Codex home. */
 export async function verifyReleaseInstall({ canonicalSha, repoRoot = path.resolve(import.meta.dirname, ".."), install = runSmoke }) {
   if (!/^[0-9a-f]{40}$/.test(canonicalSha)) throw new Error("canonicalSha must be a 40-character SHA");
-  const root = fs.mkdtempSync(path.join(fs.realpathSync(os.tmpdir()), "release-install-"));
+  // Expand Windows 8.3 temp aliases before validation and use the same spelling for cleanup.
+  const root = fs.mkdtempSync(path.join(fs.realpathSync.native(os.tmpdir()), "release-install-"));
   const worktree = path.join(root, "canonical");
   let attached = false;
   const git = async args => {
@@ -35,7 +36,7 @@ export async function verifyReleaseInstall({ canonicalSha, repoRoot = path.resol
   } finally {
     if (attached) await measureAsync("worktree.remove", () => git(["worktree", "remove", worktree]), { scope: "canonical" });
     await measureAsync("cleanup", async () => {
-      const relative = path.relative(fs.realpathSync(os.tmpdir()), fs.realpathSync(root));
+      const relative = path.relative(fs.realpathSync.native(os.tmpdir()), fs.realpathSync.native(root));
       if (!relative || relative.startsWith("..") || path.isAbsolute(relative)) throw new Error("unsafe release verification cleanup path");
       // Windows can briefly retain a directory handle after Git removes the worktree.
       // Retry transient filesystem errors within a bound; persistent failures still throw.
