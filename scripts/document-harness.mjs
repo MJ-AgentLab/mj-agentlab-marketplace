@@ -303,7 +303,10 @@ function workDocument(root, relative, id, body) {
   if (name === "INTENT.md" && WORK_INTENT_SECTIONS.some((title, i) => sections[i] !== title || sections.lastIndexOf(title) !== i))
     throw new Error("expected ordered unique INTENT sections including 来源与接受基线");
   const links = navigationLinks(intro);
-  const tracking = links.filter(trackingUrl);
+  // A public Work ID can point at its own plan when the session URL is private.
+  // checkedTarget below verifies both the file and the actual heading.
+  const planStatus = `PLAN.md#${id.toLowerCase()}-进度`;
+  const tracking = links.filter(link => trackingUrl(link) || link === planStatus);
   if (tracking.length !== 1) throw new Error("expected one stable tracking URL in work introduction");
   const destinations = new Map(proseLinks(text).map(link => [link.trim(), checkedTarget(root, relative, link)]));
   const nav = links.map(link => destinations.get(link));

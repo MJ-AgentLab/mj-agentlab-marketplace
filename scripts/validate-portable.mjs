@@ -24,10 +24,10 @@ export const RUNTIME_PLUGINS = Object.freeze({
   "explain-kit": Object.freeze(["glossary", "concept"]),
   "communication-kit": Object.freeze(["communicate"]),
   "html-guide-kit": Object.freeze(["guide", "site"]),
-  "spe-framework": Object.freeze(["bootstrap-project"]),
+  "spe-framework": Object.freeze(["bootstrap-project", "project-adoption"]),
 });
 export const PUBLIC_SKILLS = Object.freeze(Object.entries(RUNTIME_PLUGINS).flatMap(([plugin, skills]) => skills.map(skill => `${plugin}:${skill}`)));
-export const EXPLICIT_ONLY_SKILLS = Object.freeze(["learning-evidence-kit:pop-quiz", "learning-evidence-kit:learning-record-check", "communication-kit:communicate", "html-guide-kit:guide", "html-guide-kit:site", "spe-framework:bootstrap-project"]);
+export const EXPLICIT_ONLY_SKILLS = Object.freeze(["learning-evidence-kit:pop-quiz", "learning-evidence-kit:learning-record-check", "communication-kit:communicate", "html-guide-kit:guide", "html-guide-kit:site", "spe-framework:bootstrap-project", "spe-framework:project-adoption"]);
 export const SITE_RESOURCES = Object.freeze([
   "SKILL.md", "agents/openai.yaml",
   ...["execution-guide.md", "aics-principles.md", "terminology.md", "interaction-patterns.md", "evidence-and-evaluation.md", "sites-handoff.md", "input-contract.md", "checks.md", "resource-provenance.json"].map(name => `references/${name}`),
@@ -48,6 +48,7 @@ export const SKILL_RESOURCES = Object.freeze({
   "communication-kit:communicate": Object.freeze(["SKILL.md", "agents/openai.yaml", ...COMMUNICATION_REFERENCES]),
   "html-guide-kit:guide": Object.freeze(["SKILL.md", "agents/openai.yaml", "references/guide-framework.md", "references/interaction-design.md"]),
   "html-guide-kit:site": SITE_RESOURCES,
+  "spe-framework:project-adoption": Object.freeze(["SKILL.md", "agents/openai.yaml"]),
   "spe-framework:bootstrap-project": Object.freeze(["SKILL.md", "agents/openai.yaml", "references/bootstrap-workflow.md"]),
 });
 const PLUGIN_CAPABILITIES = Object.freeze({

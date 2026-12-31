@@ -4,9 +4,9 @@ scope: marketplace
 summary: "当前 ChatGPT/Codex 文档、历史决策与退役资料导航"
 owner: marketplace-maintainers
 created: 2026-10-09
-updated: 2026-12-29
+updated: 2026-12-31
 state: active
-version: v2.124
+version: v2.125
 layer: canonical
 ---
 
@@ -17,7 +17,8 @@ layer: canonical
 | 要查的内容 | 入口与维护责任 |
 |---|---|
 | 安装、公开能力及版本 | 产品维护者更新 [README](../README.md) 与 [CHANGELOG](../CHANGELOG.md)，术语见 [GLOSSARY](../GLOSSARY.md) |
-| SPD｜Marketplace 8.4.0 候选 | [跟踪 #310](https://github.com/MJ-AgentLab/mj-agentlab-marketplace/issues/310) · [SPE 0.3.1 使用与核验](../plugins/spe-framework/README.md) · [上游版本与正式制品摘要](https://github.com/MJ-AgentLab/spe-framework/releases/tag/v0.3.1) |
+| MPU｜市场 8.5.0 候选 | [原意](../plans/MPU-spe-update/INTENT.md) · [方案](../plans/MPU-spe-update/DESIGN.md) · [计划](../plans/MPU-spe-update/PLAN.md) · [SPE 0.4.0 使用与核验](../plugins/spe-framework/README.md) |
+| SPD｜市场 8.4.0 | [跟踪 #310](https://github.com/MJ-AgentLab/mj-agentlab-marketplace/issues/310) · [SPE 0.3.1 使用与核验](https://github.com/MJ-AgentLab/mj-agentlab-marketplace/blob/v8.4.0/plugins/spe-framework/README.md) · [上游版本与正式制品摘要](https://github.com/MJ-AgentLab/spe-framework/releases/tag/v0.3.1) |
 | 本期需求、工程原则 | Owner 决定，维护者原位更新 [PROJECT](PROJECT.md) 和 [CONSTITUTION](CONSTITUTION.md)。主线和分支保护见[执行规范](rule/[STANDARD]_AI_Engineering_Execution_HITL_Prompt.md#epic-and-pull-requests) |
 | 工作区与领域规则 | 工程维护者维护 [AGENTS](../AGENTS.md)、[贡献入口](../CONTRIBUTING.md)和[文档框架](rule/[STANDARD]_Documentation_Framework.md)。各领域以对应规范和实际配置为准 |
 | 新工作 | 执行人按[三份工作文档模板](_templates/TEMPLATE_WORK.md)登记复杂任务。小任务用 Issue。进度和决定据真实任务记录 |

@@ -123,7 +123,7 @@ if ($LASTEXITCODE) { throw '保留现场，查明缺证步骤' }
 
 ## 准备逐目标观察
 
-[任务检查器](../../skills/create-or-reuse-pr/scripts/check-delivery.mjs)离线比较四份输入。它处理同仓库、具名 Issue 的 PR，不能访问平台或验证证据出处。按[协作标准](../../../standards/collaboration/README.md)独立采集 `recordFile`。可对照[受控用例](https://github.com/MJ-AgentLab/spe-framework/blob/29368cfc799f956d9dfd79a88daa8968e0e3057d/tests/pr-readiness.test.mjs)中的 `deliveryFixture` 查看完整结构。示例使用模拟数据，正式记录须指向真实对象。
+[任务检查器](../../skills/create-or-reuse-pr/scripts/check-delivery.mjs)离线比较四份输入。它处理同仓库、具名 Issue 的 PR，不能访问平台或验证证据出处。按[协作标准](../../../standards/collaboration/README.md)独立采集 `recordFile`。可对照[受控用例](https://github.com/MJ-AgentLab/spe-framework/blob/6ceba3ec9ffdd81cbd6f0dee8901ee53d2bf59ae/tests/pr-readiness.test.mjs)中的 `deliveryFixture` 查看完整结构。示例使用模拟数据，正式记录须指向真实对象。
 
 | 观察字段 | 来源和约束 |
 |---|---|

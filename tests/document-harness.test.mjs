@@ -88,6 +88,25 @@ for (const file of ["INTENT.md", "DESIGN.md", "PLAN.md"]) {
   });
 }
 
+test("public work records can track only their own existing plan status", t => {
+  const { root } = workFixture(t);
+  const url = "https://github.com/MJ-AgentLab/mj-agentlab-marketplace/issues/321";
+  const status = "PLAN.md#r17-进度";
+  for (const name of ["INTENT.md", "DESIGN.md", "PLAN.md"]) {
+    replace(root, WORK + "/" + name, url, status);
+  }
+  bad(root, /missing heading/);
+  replace(root, WORK + "/PLAN.md", "## 阶段与分工", "## R17 进度");
+  assert.deepEqual(validateDocumentation(root).errors, []);
+  const design = WORK + "/DESIGN.md";
+  replace(root, design, status, "PLAN.md#r18-进度");
+  bad(root, /stable tracking URL in work introduction/);
+  replace(root, design, "PLAN.md#r18-进度", url);
+  bad(root, /share the same stable tracking/);
+  replace(root, design, url, url + ") [Status](" + status);
+  bad(root, /stable tracking URL in work introduction/);
+});
+
 test("independent Work IDs may coexist but a second slug cannot reserve the same identity", t => {
   const { root } = workFixture(t);
   for (const file of ["INTENT.md", "DESIGN.md", "PLAN.md"]) {

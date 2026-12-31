@@ -4,9 +4,9 @@ scope: marketplace
 summary: "产品边界、工程环境与本期治理交付"
 owner: marketplace-maintainers
 created: 2026-12-28
-updated: 2026-12-30
+updated: 2026-12-31
 state: active
-version: v1.7
+version: v1.8
 layer: canonical
 ---
 
@@ -23,6 +23,8 @@ ChatGPT 桌面端和 Codex 本地用户通过[已注册的市场](../.agents/plu
 MRG 核定的公开基线为 [v8.4.0](https://github.com/MJ-AgentLab/mj-agentlab-marketplace/releases/tag/v8.4.0)，六包九技能。市场版本取 [VERSION](../VERSION)，各包独立取根 `plugin.json`。此前 [v8.3.5](https://github.com/MJ-AgentLab/mj-agentlab-marketplace/releases/tag/v8.3.5) 的五包八技能见[发行记录](runbook/[RUNBOOK]_Marketplace_8_3_5_Release_Readiness.md)。develop 中的 8.3.6 仅为历史预升，未发布。
 
 ## 本期范围与接续
+
+[MPU](../plans/MPU-spe-update/INTENT.md) 准备市场 8.5.0 候选。SPE 0.4.0 提供项目定义与存量项目采用预览，六包十技能。公开基线与候选分别核验。
 
 [MRG 需求](../plans/MRG-merge-governance/INTENT.md)覆盖个人项目的合并与发布治理。[执行规范](rule/[STANDARD]_AI_Engineering_Execution_HITL_Prompt.md#epic-and-pull-requests)规定同一候选的独立审验、实际保护与 Owner 委托。普通 PR 和另获明确发布授权的版本 PR 均无默认真人非作者批准要求，A6 专项例外保留。仅普通、低风险、同范围工作可复用 Owner 明确的合并委托。Codex 核齐门禁并绑定准确 head 执行普通 Merge commit。实施与验收范围见[方案](../plans/MRG-merge-governance/DESIGN.md)和[计划](../plans/MRG-merge-governance/PLAN.md)。
 

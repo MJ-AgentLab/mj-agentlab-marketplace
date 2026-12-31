@@ -6,7 +6,10 @@ import {
 
 export const continuation = [
   '请根据这份 PROJECT.md 接续项目定义。先简要复述已选工程配置与关键未决事项。',
-  '保留已有选择。项目名称、目标、用户、范围、阶段交付和成功条件尚待补写时，先问一个最影响定义的问题，再根据我的回答逐步补写。',
+  '保留已有选择，按原意补写项目名称、目标、用户、范围、阶段交付和成功条件。只问最影响下一步的缺项。',
+  '从已有回答和证据提炼责任域与能力域。说明责任止于何处、谁在什么条件下能依赖哪些结果，区分已验证与计划。已有同义内容沿原段补缺。',
+  '建设历史可省略。有接受或终止记录时，简述结论并链接原任务。任务已关闭但缺少接受依据时，保留已知状态并指出缺口。责任、能力或验证状态有实质变化时，按已接受的范围更新长期定义。',
+  '先在对话中预览全文和验收条件，未经审定或缺少写入授权时不写文件。',
   '如果新信息与已有选择冲突，指出具体冲突和影响，等我决定取舍。',
   '沿用 M/P/C 及事项状态。只有取得依据后，才记录项目事实、平台生效状态、操作授权或接受决定。',
 ].join('\n');
@@ -14,10 +17,16 @@ export const continuation = [
 export const roles = '默认采用 AI-native 协作。人负责决策、授权和最终接受，AI 负责规划与实施，由未参与实施的 AI 上下文独立验证。可用其他 Agent 或人工完成具体步骤。工具和分工不授予操作权限。';
 
 // Only explicit answers can become an adoption policy. Presets are suggestions.
-function governanceLines(answers, active) {
+function governanceLines(answers, active, revision) {
   const { hosting, governance, pullRequests, issues } = active;
   const model = selectedModel(answers) === undefined ? undefined : active.model;
   const lines = ['**默认协作**　' + roles, '',
+    '**能力采用计划（待验证）**　' + [
+      '文档管理按本稿范围核对项目定义',
+      ...(answers.workspace === 'bare' ? ['Git 工程管理核对裸仓与关联工作树'] :
+        answers.workspace === 'clone' ? ['Git 工程管理核对普通工作树'] : []),
+      ...(answers.hosting === 'github' ? ['GitHub 协作核对已选流程与实际权限'] : []),
+    ].join('，') + '。逐项确认目标来源与裁剪。建议项不生效，同版验证和接受后再从项目入口引用唯一清单。', '',
     '**Workflow**　默认执行实施、审查、独立验证、接受和交接。' +
       (issues === 'yes' ? '从 Issue 接续。' : hosting === 'local' || issues === 'no' ? '保留本地任务编号与记录。' : '任务载体待确认。') +
       (pullRequests === 'yes' ? '逐目标记录 PR 审查、检查和合并结果。' :
@@ -25,8 +34,13 @@ function governanceLines(answers, active) {
   if (model === 'github-flow') {
     lines.push('GitHub Flow 采用 main 单主线，常规任务往返 main，紧急修复用 fix。');
     if (active.mergeRole === 'checkedAgent' && active.requiredChecks === 'yes') {
-      lines.push('个人单主线建议在普通低风险工作立项时明确委托合并和关单。实际执行须核准范围、有效保护、同版必需检查、独立审查、独立验收及讨论解决情况。团队和已有更强保护沿用原策略。',
-        '首次公开推送须先独立审查去标识结果，再单独确认准确候选和公开范围。私有仓库按明确委托执行。以上选择不授予操作权限。');
+      const standard = 'standards/version-control/README.md#3-同步与共享写入';
+      const link = /^[0-9a-f]{40}$/.test(revision)
+        ? '[首次公开推送](https://github.com/MJ-AgentLab/spe-framework/blob/' + revision + '/' + standard + ')'
+        : '首次公开推送（待固定 SPE 版本）';
+      lines.push('个人单主线建议在普通低风险工作立项时明确委托范围，分别说明是否委托合并、是否委托关单。实际执行须核准范围、有效保护、同版必需检查、独立审查、独立验收及讨论解决情况。团队、组织和已有更强保护沿用原策略。',
+        '个人单主线已公开仓库的' + link + '按已有明确委托核对公开范围、去标识独审和准确候选，写入前复核身份、保护和权限。' +
+        '离线查阅同版 SPE 的 `standards/version-control/README.md` 第 3 节。私有仓库按明确委托执行。以上选择不授予操作权限。');
     }
   } else if (model === 'git-flow') {
     lines.push('Git Flow 采用 main、develop。常规任务往返 develop。独立 release 从 develop 切出，hotfix 从准确发布基线开始。两者先进入 main 再回灌 develop，热修还须同步受影响的活动 release。');
@@ -60,6 +74,13 @@ function accessLines(answers) {
   ];
 }
 
+export function artifactLine(types, placement) {
+  if (!types?.length || ['no', 'pending'].includes(types[0])) return '';
+  const root = placement.confirmed && placement.rootAlias ? '沿用本节位置参数与批准根别名' : '位置或根别名待核定';
+  return '**工程制品**　`' + JSON.stringify({ artifactTypes: [...types].sort() }) + '`。' +
+    root + '。项目负责人按本节配置来源引用核定制品绑定、来源、保留条件与独立取件依据。未核准不写入。';
+}
+
 function assetLines(active) {
   const placement = assetPlacement(active);
   const remote = placement.assetStorage === 'remote';
@@ -68,6 +89,8 @@ function assetLines(active) {
     '**存储位置**　' + (placement.confirmed ? '已选择 ' + (remote ? 'Remote（远程）' : 'Local（本地）') : '建议 Local（本地），待确认') + '。',
     '**EAC 位置参数**　`' + JSON.stringify(placement) + '`', '',
   ];
+  const artifacts = artifactLine(active.artifactTypes, placement);
+  if (artifacts) lines.push(artifacts, '');
   if (remote) {
     const server = active.remoteRegistry === 'yes' && active.remoteTypes.includes('server');
     lines.push(
@@ -98,6 +121,30 @@ function assetLines(active) {
     '**配置来源引用**　待补。由项目负责人确认批准根别名、权限、容量预算和余量，未确认前不写入。位置选择本身不授权。',
     '切换位置或新增环境、资产时复核绑定、预算、恢复责任与权限。新根只用于新批次，旧引用沿原根和原路径读取。' +
       '初始化不建目录，不安排备份作业。', '',
+  );
+  return lines;
+}
+
+function buildLines(types, revision) {
+  if (!types?.length || types.includes('pending')) return [];
+  if (types.includes('no')) return ['- **构建与交付**　本期不构建。', ''];
+  const standard = 'standards/execution/README.md#构建与制品交接';
+  const link = /^[0-9a-f]{40}$/.test(revision)
+    ? '[构建与制品交接](https://github.com/MJ-AgentLab/spe-framework/blob/' + revision + '/' + standard + ')'
+    : '构建与制品交接（待固定 SPE 版本）';
+  const lines = [
+    '### 构建与交付', '',
+    '个人单主线项目按同版 SPE 的' + link + '逐项补齐计划。离线查阅 `standards/execution/README.md`。初始化不执行构建。', '',
+  ];
+  if (types.includes('agent-plugin')) {
+    lines.push('- **Skills-only Agent Plugin**　待填实际构建命令、目标平台、插件版本映射、入包清单与独立验证入口。');
+  }
+  if (types.includes('docker-image')) {
+    lines.push('- **Docker Image**　待填 Dockerfile 或等效入口、实际构建命令、基础镜像、目标平台、版本标签、启动约定与验证入口。');
+  }
+  lines.push(
+    '- **版本与输入**　引用产品版本正本（文件和字段）、输入配置、依赖与工具。正式构建前从已接受的完整提交核定版本值与制品标识，缺失或冲突时停止。',
+    '- **验证与交接**　待填清单与摘要的独立核验方法、工作批次证据和制品交接去向。留存与发布分别确认。', '',
   );
   return lines;
 }
@@ -143,7 +190,7 @@ function registryLines({ remoteRegistry, remoteTypes }) {
 
 export function generateProject(choices, revision, answers = choices) {
   // Render these choices only in their dedicated sections, from explicit answers.
-  const grouped = ['assetStorage', 'remoteRegistry', 'remoteTypes', 'githubRelease', 'versionSource'];
+  const grouped = ['assetStorage', 'buildTypes', 'artifactTypes', 'remoteRegistry', 'remoteTypes', 'githubRelease', 'versionSource'];
   const items = describeChoices(choices, answers).filter(({ id }) => !grouped.includes(id));
   const linesFor = (phase) => items.filter((item) => item.phase === phase)
     .map(({ label, status, labels }) => '- **' + label + '**　' + status + '。' + labels.join('、'));
@@ -173,12 +220,13 @@ export function generateProject(choices, revision, answers = choices) {
     '## 项目目的与范围（M）',
     '',
     '- **建设目标与用户**　待补写。为谁解决什么问题？主要使用场景是什么？',
-    '- **对外能力与边界**　待补写。项目提供哪些能力，责任到哪里为止？',
+    '- **责任域（治理者视角）**　待补写。项目长期治理什么、承担哪些责任？哪些明确不做或由其他方负责？',
+    '- **能力域（消费者视角）**　待补写。谁在什么场景和条件下能依赖什么结果？写明限制、已验证范围和依据。计划能力注明依赖和待验证条件。',
     '',
     '## 本阶段纳入的需求（M）',
     '',
     '- **当前阶段与阶段目标**　待补写。现在处于哪个阶段？',
-    '- **必交结果与需求依据**　待补写。该阶段必须做到什么？已确认的需求记录在哪里？',
+    '- **必交结果与需求依据**　待补写。当前建设有哪些工作？区分规划与执行，写明预期结果、关联领域及需求依据。有工作编号时在此注明。',
     '',
     '## 工程条件与责任（M）',
     '',
@@ -190,7 +238,7 @@ export function generateProject(choices, revision, answers = choices) {
     '- **交付成果与成功条件**　待补写。交给谁？在什么场景观察到什么才算完成？谁作出接受决定？',
     '- **影响启动的未决事项**　待补写。记录事项、受影响的工作、核实责任与最迟环节，以及恢复条件。',
     '',
-    ...governanceLines(answers, active),
+    ...governanceLines(answers, active, revision),
     ...accessLines(answers),
     '## 渐进补充（P）',
     '',
@@ -203,6 +251,7 @@ export function generateProject(choices, revision, answers = choices) {
     '',
     ...platformStatus,
     ...registryLines(active),
+    ...buildLines(active.buildTypes, revision),
     ...releaseLines(active, revision),
     '### 授权依据',
     '',

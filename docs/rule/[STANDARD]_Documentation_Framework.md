@@ -4,9 +4,9 @@ scope: marketplace
 summary: "Canonical and working layers, reusable task documents, history and A6"
 owner: marketplace-maintainers
 created: 2026-10-09
-updated: 2026-12-28
+updated: 2026-12-31
 state: active
-version: v3.5
+version: v3.6
 layer: canonical
 supersedes:
   - ../archive/[DEPRECATED]_[STANDARD]_Documentation_Framework_v2.0.md
@@ -41,7 +41,7 @@ docs 普通文档及原制任务文档必需 `type/scope/summary/owner/created/u
 
 采用 [Work ID 模板](../_templates/TEMPLATE_WORK.md)，以 `plans/<Work-ID>-<slug>/` 为唯一目录。Work ID 从大写英文字母起始，后接大写字母或数字。短名为小写字母或数字组成的单词，以单个短横线分隔。全库核对 Work ID，换题或改名不释放身份。
 
-- 本仓新复杂工作在目录根维护 `INTENT.md`、`DESIGN.md`、`PLAN.md`。三者属于 Working，使用 Markdown 正文，不另加原制 YAML 或 INDEX。每份有唯一一级标题，以 Work ID 起首，至少两个有内容的二级章节。首个二级标题前链接同一主跟踪项及同目录另外两份。沿用下文稳定 tracking URL 的范围。
+- 本仓新复杂工作在目录根维护 `INTENT.md`、`DESIGN.md`、`PLAN.md`。三者属于 Working，使用 Markdown 正文，不另加原制 YAML 或 INDEX。每份有唯一一级标题，以 Work ID 起首，至少两个有内容的二级章节。首个二级标题前链接同一主跟踪项及同目录另外两份。沿用下文稳定 tracking URL 的范围。公开文档需隐去内部会话时，Work ID 文档也可统一链接同目录 PLAN.md 的“工作编号 进度”标题。例如 MPU 的标题为 `## MPU 进度`，链接为 `PLAN.md#mpu-进度`。编号须与目录一致，锚点须可解析。
 - INTENT 作为任务入口，链接 PROJECT，可经根 README 到达。按[原意规范](./[STANDARD]_AI_Engineering_Intent.md)保留来源与接受版本。DESIGN 说明取舍、边界、风险及验收策略。PLAN 分阶段记录依赖、分工、验证、停止与收尾条件，注明适用版本及决定。已接受的输入原字节保留。
 - 需要单独总结时才增加 `REPORT.md`，从 PLAN 链入并回链 PLAN，标明同一 Work ID 和跟踪项。采用 source-bindings.json 时由 PLAN 导航，来源校验与原制相同。证据与受限材料分别保管。
 - `node scripts/document-harness.mjs` 检查两种任务格式、项目正本、本地相对链接及全量原制 INTENT。新格式支持单行 Markdown 内联链接与常规标题锚点。网络目标、需求忠实性、覆盖是否充分及真实接受由独立核验负责。`--file` 仍检查全集合。

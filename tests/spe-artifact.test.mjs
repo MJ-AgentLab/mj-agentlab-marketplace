@@ -14,7 +14,7 @@ test("SPE pins cover the manifest, nested resources and exact directory contents
   fs.cpSync(source, root, { recursive: true });
   assert.deepEqual(verifySpeArtifact(root), verifySpeArtifact(source));
   const workflow = "skills/bootstrap-project/references/bootstrap-workflow.md";
-  for (const rel of ["spc-manifest.json", "resources/package.json", workflow, "assets/icon.png", "LICENSE"]) {
+  for (const rel of ["spc-manifest.json", "resources/package.json", workflow, "skills/project-adoption/SKILL.md", "resources/supporting-library/skills/project-adoption/REFERENCE.md", "assets/icon.png", "LICENSE"]) {
     const file = path.join(root, rel);
     const bytes = fs.readFileSync(file);
     fs.appendFileSync(file, "\r\n");

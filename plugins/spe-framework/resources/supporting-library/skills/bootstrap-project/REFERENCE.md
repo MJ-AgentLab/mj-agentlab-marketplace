@@ -3,9 +3,11 @@
 
 # 用对话启动项目
 
+新项目按下文起草或继续同一轮初始化。已有个人项目要首次采用或升级能力时，转入 [project-adoption](../project-adoption/REFERENCE.md)，先查证据，不重建项目。`draft.mjs adopt` 只预览制品登记。
+
 工程师、Dot 或其他 Agent 可直接读本页，无需安装。先对照[新项目启动步骤](../../../EXECUTION_HANDBOOK.md#1-新项目启动project-bootstrap)找出首个未完成动作。已有 PROJECT 或交接记录时，先打开原文，复述已定选择、关键未知和下一步。工作空间已就绪时先[复核现场](#核实关联并交接)，不要重跑初始化。
 
-**固定引用 SPE，实例留在目标项目。** PROJECT 正本、配置、工程文档、初始化记录、代码和交接文件都归目标。准备期间可在框架外用独立临时草稿。不要把脚本输出、日志或临时目录放到 SPE 内，包括 Git 忽略的位置。框架侧仅留获准且去除实例信息的通用验收证据。通用缺陷另立框架任务。
+**固定引用 SPE，实例留在目标项目。** PROJECT 正本、配置、工程文档、初始化记录、代码和交接文件都归目标。项目定义及验收条件未经负责人审定或缺少写入授权时，只在对话中预览，不写文件、不建仓、不配置服务。不要把脚本输出、日志或临时目录放到 SPE 内，包括 Git 忽略的位置。框架侧仅留获准且去除实例信息的通用验收证据。通用缺陷另立框架任务。
 
 开始前和交接后，在固定 SPE 检出根各运行一次下列只读检查，逐项比对提交、暂存区、工作树、未跟踪和忽略项。已有改动还要核对实际内容或摘要，另查空目录、嵌套仓库和工具产生的文件。状态相同不能排除同名文件被改写。发现差异先查归属，保留恢复依据，禁止批量清扫。
 
@@ -36,7 +38,7 @@ git --no-optional-locks status --porcelain=v1 --ignored --untracked-files=all
 
 **个人单主线。** 从项目归属和既有策略确认适用性。采用 GitHub Flow、PR 与必需 CI 的个人项目，可建议平台必需批准数为零，仍要求有效保护、解决讨论、同版独立审查与独立验收。选择 Codex 时可建议 `mergeRole=checkedAgent`，保留已明确的人工选择。不要从完善治理、单主线或工具选择推定个人模式。团队、多长期分支和更强保护沿用原策略。
 
-立项时可一次明确委托普通低风险工作在条件满足后合并及关单。分别记录授权范围、接受标准和失效条件，草稿选项不授予权限。首次公开推送先独立审查去标识结果，再由有权人单独确认准确候选和公开范围。私有仓库按明确工作授权执行。涉及保护写入、发布或不可逆处置时另核授权。
+立项时可一次明确委托普通低风险工作在条件满足后合并及关单。分别记录授权范围、接受标准和失效条件，草稿选项不授予权限。已公开仓库按[首次公开推送规则](../../../standards/version-control/README.md#3-同步与共享写入)核对已有委托、去标识独审和同版候选。私有仓库按明确工作授权执行。涉及保护写入、发布或不可逆处置时另核授权。
 
 ### 工程资产中心
 
@@ -51,7 +53,32 @@ node supporting-library/skills/bootstrap-project/scripts/draft.mjs questions hos
 node supporting-library/skills/bootstrap-project/scripts/draft.mjs draft hosting=github workspace=bare governance=full assetStorage=remote remoteRegistry=yes remoteTypes=server
 ```
 
-在目标 PROJECT 保留一处位置参数、无值配置来源引用、责任人及状态。实际路径与访问配置留在本机受控位置。旧稿按原文补缺，已有手写配置沿用[维护步骤](../maintain-docs/REFERENCE.md#工程资产中心)。Remote 缺登记或授权时标待配置，复用下表及原授权依据。未确认根、预算与权限前不写入。无材料不创建空目录或作业。
+在目标 PROJECT 保留一处位置参数、无值配置来源引用、责任人及状态。核对项目实际执行环境、容量预算、工作批次上限与正式资产预留依据。实际路径与访问配置留在本机受控位置。旧稿按原文补缺，已有手写配置沿用[维护步骤](../maintain-docs/REFERENCE.md#工程资产中心)。Remote 缺登记或授权时标待配置，复用下表及原授权依据。未确认根、预算与权限前不写入。无材料不创建空目录或作业。
+
+### 构建（可选）
+
+先从项目归属、分支策略和交付需求确认适用范围。个人单主线项目在“资源与环境”按需选 `buildTypes`。仅交源码可选 `no`。插件选 `agent-plugin`，镜像选 `docker-image`，也可合选。未答或 `pending` 保持未定。容器、制品留存和 GitHub Release 分别决定。
+
+```powershell
+node supporting-library/skills/bootstrap-project/scripts/draft.mjs draft hosting=local workspace=clone governance=basic model=github-flow buildTypes=agent-plugin,docker-image
+```
+
+按[构建与制品交接](../../../standards/execution/README.md#构建与制品交接)逐类补齐 PROJECT 的“构建与交付”。引用实际构建入口、产品版本正本、输入配置、依赖与工具、目标平台、独立验证及证据与制品交接方式。已有发布规则时复用版本来源和映射。正式构建前须从已接受的完整提交核准版本与目标制品的对应关系。初始化只登记计划。
+
+同版完整草稿用 `draft --resume PROJECT.md buildTypes=docker-image` 预览。旧版、手写稿或存量项目先查原有构建约定和指针，经确认后沿原文人工补缺，在 AGENTS 引用所选入口。重访无差异就不写入，有冲突先核对。不要重建项目或用制品留存的 `adopt` 命令登记构建。
+
+### 工程制品（可选）
+
+确认个人单主线项目确有留存需要后，在“资源与环境”单独核对制品类型和 EAC 位置。插件选 `artifactTypes=agent-plugin`，镜像选 `artifactTypes=docker-image`，也可合选。未答、`pending` 或 `no` 不登记制品配置。GitHub Release、容器和市场选择不代替制品决定。不要从托管或治理预设推断项目归属。
+
+```sh
+node supporting-library/skills/bootstrap-project/scripts/draft.mjs draft hosting=local workspace=clone governance=basic model=github-flow assetStorage=local rootAlias=ASSETS-A artifactTypes=agent-plugin,docker-image
+node supporting-library/skills/bootstrap-project/scripts/draft.mjs adopt PROJECT.md artifactTypes=docker-image
+```
+
+新稿复用同一处 EAC 位置参数。核对批准根别名、无值来源引用、责任人、保留决定和独立取件依据。未核实前只作预览。沿用[制品规范](../../../standards/documentation/engineering-assets.md#工程制品)，不复制额外工具、不创建目录、不触发构建。项目确认后仅给已选能力补目标导航。
+
+既有项目先从目标 README、AGENTS 和 PROJECT 找到固定版本及原决定。将示例中的 PROJECT.md 换为实际正本路径。`adopt` 只向标准输出预览一处增补，要求已有唯一的 EAC 节、已确认位置、批准根别名和配置来源引用。比对原文，获准后只补缺项与采用版本，保留其他段落，重复采用无变化不写。存在手写决定、格式不同或缺项时按原处人工核对，保留历史版本与回执。仅同提交且工程段完整的对话草稿用 `draft --resume`。
 
 ### 远程资源登记
 
@@ -95,8 +122,8 @@ node supporting-library/skills/bootstrap-project/scripts/draft.mjs draft hosting
 
 - `questions` 只返回首个未决工程问题。缺失、`pending` 和 `ai` 都算未决，不能生成新草稿。三项齐备后 `questions` 数组为空，`nextStep` 提醒接续，`fields` 列出可用配置、填写时机、当前值与状态。勿把列表逐项重问。`options` 依次给出值、显示名、影响，`exclusiveChoices` 中的值只能单选。
 - 三项后按顺序带上已有修改，再追加 `字段=值`。多选传完整列表。先用 `questions` 查看 `cleared` 中的失效项和 `answers` 中保留的输入。比如关闭 CI 会清除 Runner 和必需检查，保留仍适用的 PR 决定。每个已确认的具体字段都要显式传入，包括明确接受的推荐值。旧草稿的布局建议不能代替实际回答。
-- `questions` 和 `draft` 均核对当前 SPE 提交中的脚本、选择定义与生成模块。来源缺失或内容不一致时停止，先核对原检出和固定版本。`draft` 输出 Markdown 到终端。把已有业务回答填回原段，在获准位置维护同一份 PROJECT.md。无写入授权时在回复中给出正文。本地未发布的提交从原检出取回。
-- 接续本版对话草稿时，在命令模式后加 `--resume "原草稿路径"`，例如 `node supporting-library/skills/bootstrap-project/scripts/draft.mjs questions --resume "PROJECT.md" hosting=github`。把示例路径换成实际文件。核对差异后改用 `draft` 预览。脚本依据草稿中的续写参数重算工程段，保留业务内容和授权、验证记录。不要将输出重定向到输入文件。已有手工修订、旧版或网页草稿时直接沿原文逐段核对，保留已答内容和决定依据。非零退出时先检查输入、适用性和版本。
+- `questions` 和 `draft` 均核对当前 SPE 提交中的脚本、选择定义与生成模块。来源缺失或内容不一致时停止，先核对原检出和固定版本。`draft` 输出 Markdown 到终端。预览时把已有业务回答填回原段。业务事实由对话补齐，不作为工程参数传入。本地未发布的提交从原检出取回。
+- 接续本版对话草稿时，在命令模式后加 `--resume "原草稿路径"`，例如 `node supporting-library/skills/bootstrap-project/scripts/draft.mjs questions --resume "PROJECT.md" hosting=github`。把示例路径换成实际文件。核对差异后改用 `draft` 预览。脚本只重算同一 SPE 提交草稿中未改写的工程段（从 `## 工程选择（对话）` 到 `### 授权依据` 之前），原样保留段外的责任域、能力域、手写限制和授权、验证记录。不要将输出重定向到输入文件。工程段已手工修订或使用旧版、网页草稿时直接沿原文逐段核对，保留已答内容和决定依据。非零退出时先检查输入、适用性和版本。
 
 无脚本环境可直接读[共享选择定义](scripts/choices.js)中的 `fields`，依次按 `isApplicable`、`optionsFor` 和 `resolveChoices` 判断适用性、可选值和联动结果。网页旧预设仅供内部对照。[生成模块](scripts/project.js)的 `generateProject` 直接拼接 Markdown，`continuation` 提供续写提示。[PROJECT 模板](../../templates/PROJECT.md)规定内容，不由脚本解析。项目另有做法时可直接按模板填写。
 
@@ -124,10 +151,11 @@ assessAccess({ hosting: 'github' }, operation, sample); // { status: '待核验'
 
 ## 从草稿到确认基线
 
-- **每轮只问最影响下一步的问题。** 先读已有材料，沿草稿中的开放题追问。比如“谁在什么场景遇到什么问题？”回答后把目标写回原段，再问“本期必须交给他什么，哪些明确不做？”用可观察的输入和结果追问“怎样才算完成，由谁接受？”同步补齐项目名、简介、负责人、阶段、已纳入需求及其依据、可用资源和限制。能在授权内查明的事实由执行者核实。
+- **每轮只问最影响下一步的问题。** 先从已有材料和回答核对用户、场景、目标、本期交付、成功条件与接受人。补齐项目名、简介、负责人、阶段、已纳入需求及其依据、可用资源和限制。授权内能查明的事实自行核实。只追问尚无依据且影响定位、交付或验收的缺项。
+- **在预览中填实两个 M 项。** 按原意在“项目目的与范围”写明责任域（治理者视角）的对象、义务、非目标与交界，以及能力域（消费者视角）的使用者、场景、可依赖结果、条件和限制。已验证范围附依据，计划能力列依赖和待验证条件。已有同义段落就合并补缺，不因缺标题重问或重建。例如已知只统计本地文本行数，若空行口径会影响验收且尚未约定，只问“空行是否计入？”
 - **按[填写规则](../../../standards/documentation/README.md#5-project-的填写与维护)审读。** 问法与填写时机分开。M 首次覆盖足以规划的事实，包括已知环境、技术、治理、安全边界及重大风险。P 随决定补齐。C 只在适用时展开，已影响可行性的约束首次就写。未知写清影响、可先做的工作、核实人、最迟环节与恢复条件。核心目标或验收仍无法判断就保留草稿，暂停依赖部分。已核实没有才写“无”。
 - **处理冲突。** 例如已选仅本地 Git，又要求 GitHub 必需检查阻止合并。指出冲突及影响，给出本地等效检查或改用托管并配置 PR 和 CI 的成本、建议和理由，等有权人决定。保留原选择，未决期间只做无依赖的事。决定后重算选项并同步正文。选择、操作授权、已生效事实、验证和最终接受分别记录。
-- **固定同一份文件。** 将已答问题替换成项目事实，清理续写参数、临时提示、占位和无用项，将未确认建议转为真实未决项或移除。呈交准确全文、拟生效范围和剩余限制，取得负责人明确确认。按[基线规则](../../../standards/documentation/README.md#3-命名修订与归档)记录接受方、时间、决定依据和准确版本。用提交加路径或可取回的只读快照保留当时内容，另从确认版本计算 SHA-256 供交接比对。可在决定记录中标明生效，若改写文件状态则让确认覆盖最终文件。后续原位修订，保留前版和决定链。
+- **固定同一份文件。** 将已答问题替换成项目事实，清理续写参数、临时提示、占位和无用项，将未确认建议转为真实未决项或移除。呈交准确全文、验收条件、拟生效范围和剩余限制，取得负责人明确确认。写前核对目标路径和拟写内容。确认不授予写入权限。按[基线规则](../../../standards/documentation/README.md#3-命名修订与归档)记录接受方、时间、决定依据和准确版本。用提交加路径或可取回的只读快照保留当时内容，另从确认版本计算 SHA-256 供交接比对。可在决定记录中标明生效，若改写文件状态则让确认覆盖最终文件。后续原位修订，保留前版和决定链。
 
 使用[项目策略与 Rulesets 入口](../../examples/git-workspace/rulesets.md)时，核对草稿的治理参数与正文，按真实仓库补齐仓库策略。基础信息确认后可先开展无依赖步骤。真实检查名和提供方尚未核实时保留未决，取得运行证据后另核更新版本。只对准确版本执行已授权操作，不能从草稿直接配置平台。
 
@@ -190,19 +218,24 @@ if ($LASTEXITCODE -ne 0) { throw '停止写入，核对目标' }
 
 ### 在目标项目接入文档和本地工程资产
 
+按[能力采用清单](../../../standards/documentation/README.md#能力采用清单)逐项预览已选能力、目标来源、裁剪和验收方法。保留已有手写约定与工程选择。仅在真实适配、同版独立审验与接受后，将通过项写入首份有效清单或已有等效正本。失败项保留待办。从 AGENTS 第五类入口和 PROJECT 打开同一正本，读回版本与证据。
+
 核实关联后，由目标项目的执行者在 `instantiate` 执行以下步骤。个人和团队、仅本地 Git 和 GitHub 托管、GitHub Flow 和 Git Flow 均默认接入，无需另选。起草命令只预览。按原委托逐项核对目标路径和写入权限，若仅获准读取，只交回现状、缺口和拟改位置。
 
 1. **定位固定版本。** 从交接取得 SPE 仓库身份、完整提交和获准的检出根 `$speRoot`，按本页开头的检查核实来源。在项目认可的本地交接记录中保留根目录的定位方式，私有路径不进共享文件。从该根逐项打开下例中的规则、Skill、检查器和模板。缺失、版本不符或不可读时记录缺口，暂停依赖步骤，不改用浮动分支或其他候选。
 2. **找正本再补缺。** 从目标 README、AGENTS 和现有索引核实实际路径及手写限制。保留已确认的 PROJECT，已有正本沿原路径引用。新项目推荐 `docs/PROJECT.md`。没有长期治理正本时，在获准位置按同版模板起草一份 `CONSTITUTION.md`，优先与 PROJECT 并列，写明长期原则、决策和修订责任、适用规范入口。按[文档管理标准](../../../standards/documentation/README.md)记录接受范围和版本，未接受的草案标明状态。版本目标和工程选择留在 PROJECT。不复制 FRAMEWORK，不按九个责任域批量建文件。
-3. **补齐导航。** 在执行根从 README.md 链接两份正本，在 AGENTS.md 接入下例中的任务入口，入口文件缺失时按授权创建。按实际路径和完整提交替换示例，有等效入口就复用。重复接续逐项对照，只补缺项，不整段追加或覆盖。发现正本冲突先保留现场，暂停相关改动。已有[远程资源登记](#远程资源登记)时沿原表或原指针人工回读，核对别名、SMG 引用和授权状态未被改动。
+3. **补齐导航。** 在执行根从 README.md 链接两份正本，按[Agent 指令文档](../../../standards/documentation/README.md#agent-指令文档)从 AGENTS.md 核对适用入口。下例以 README 为索引，按实际采用范围裁剪。入口文件缺失时按授权创建。按实际路径和完整提交替换示例，有等效入口就复用。重复接续逐项对照，只补缺项，不整段追加或覆盖。发现正本冲突先保留现场，暂停相关改动。已有[远程资源登记](#远程资源登记)时沿原表或原指针人工回读，核对别名、SMG 引用和授权状态未被改动。
 
 ```markdown
 先读[长期原则](docs/CONSTITUTION.md)和[本期项目定义](docs/PROJECT.md)。
+从[项目索引](README.md)查找文档和工具，从当前任务定位计划与验收记录。复杂工作按工作标识查找 `plans/` 或已有工作目录。
 从本地交接记录定位 SPE 检出根，核对仓库及提交 `〈SPE 完整提交〉`。下列路径相对该根。
 文档按 `standards/documentation/README.md` 维护。按需选用 `supporting-library/templates/` 下的
 `CONSTITUTION.md`、`PROJECT.md`、`INTENT.md`、`DESIGN.md`、`PLAN.md`。
 配置、脚本、执行批次和运行产物按 `standards/documentation/local-assets.md` 归属。
-正式证据和恢复点按 `standards/documentation/engineering-assets.md` 定位，使用 `supporting-library/automation/eac.mjs` 读回。
+从 PROJECT 核对实际环境、授权依据、批准根、绑定引用和预算，从任务核对 Work ID 和批次号。
+按 `standards/documentation/engineering-assets.md` 使用 `supporting-library/automation/eac.mjs`。
+有输出才用 `createRun` 建批。交付时核对 Git 正本，按同批次封存必要证据，凭根外回执复读。恢复点和已选制品沿用各自入口。
 收到需求读 `supporting-library/skills/intake-requirement/REFERENCE.md`，实施和恢复读 `supporting-library/skills/execute-task/REFERENCE.md`。
 文档变化读 `supporting-library/skills/maintain-docs/REFERENCE.md`，交付核验读 `supporting-library/skills/verify-delivery/REFERENCE.md`。
 在目标项目根用 Node 运行 SPE 的 `supporting-library/automation/check-docs.mjs`，传入目标根和各入口的相对路径。

@@ -3,7 +3,11 @@
 格式基于 [Keep a Changelog](https://keepachangelog.com/zh-CN/)，
 版本号遵循 [语义化版本](https://semver.org/lang/zh-CN/)。
 
-## [Unreleased]
+## [8.5.0] - 2026-12-31
+
+### Added
+
+- Marketplace 8.5.0 中的 [SPE Framework 0.4.0](https://github.com/MJ-AgentLab/spe-framework/releases/tag/v0.4.0) 新增显式入口 `$spe-framework:project-adoption`，供已有项目预览首次接入和增量采用差异。新项目继续用 `$spe-framework:bootstrap-project`。两者均先核验安装副本，审定与授权前只读。
 
 ### Changed
 
