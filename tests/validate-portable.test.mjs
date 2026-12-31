@@ -25,7 +25,7 @@ test("communication listing and native prompts stay within the actual client bud
  }
 });
 const manifest=()=>JSON.parse(read("plugins/diagram-kit/plugin.json"));
-test("six approved portable plugins, nine public skills and all 20 repository skills satisfy contracts",()=>{
+test("six approved portable plugins, ten public skills and all 20 repository skills satisfy contracts",()=>{
  const r=validateRepository(root);assert.equal(r.ok,true,r.errors.join("\n"));assert.equal(r.repositorySkills,20);assert.deepEqual(r.publicSkills,[...PUBLIC_SKILLS]);
 });
 test("strict repository validation rejects every retired instruction surface",t=>{
@@ -72,19 +72,26 @@ test("native pop-quiz metadata requires a boolean explicit-only policy",()=>{
  for(const policy of ["",'policy:\n  allow_implicit_invocation: true\n','policy:\n  allow_implicit_invocation: "false"\n','policy:\n  allow_implicit_invocation: false\n  allow_implicit_invocation: true\n']) assert.throws(()=>validateOpenAIConfig(quizConfig(policy),"learning-evidence-kit","pop-quiz"));
  assert.throws(()=>validateOpenAIConfig(quizConfig('policy:\n  allow_implicit_invocation: false\n').replace('$learning-evidence-kit:pop-quiz','$diagram-kit:arch-diagram'),"learning-evidence-kit","pop-quiz"));
 });
-test("SPE exposes only the explicit bootstrap-project route with Read and Write",()=>{
- const plugin="spe-framework",route="spe-framework:bootstrap-project";
+test("SPE exposes exactly two explicit routes with Read and Write",()=>{
+ const plugin="spe-framework",skills=["bootstrap-project","project-adoption"];
  const m=JSON.parse(read("plugins/spe-framework/plugin.json"));
- const native=read("plugins/spe-framework/skills/bootstrap-project/agents/openai.yaml");
- assert.deepEqual(PUBLIC_SKILLS.filter(name=>name.startsWith(plugin+":")),[route]);
+ const ui=m.extensions["com.openai"].interface;
+ assert.deepEqual(PUBLIC_SKILLS.filter(name=>name.startsWith(plugin+":")),skills.map(skill=>plugin+":"+skill));
  validateManifest(m,plugin);
- assert.deepEqual(m.extensions["com.openai"].interface.capabilities,["Read","Write"]);
- assert.equal(validateSkillInterface(native,route).policy.allow_implicit_invocation,false);
- assert.throws(()=>validateSkillInterface(native.replace("allow_implicit_invocation: false","allow_implicit_invocation: true"),route),/explicit invocation/);
- for(const other of ["$spe-framework:bootstrap-project-extra","$spe-framework:execute-task","$explain-kit:concept"]){
-  m.extensions["com.openai"].interface.defaultPrompt=[other];
-  assert.throws(()=>validateManifest(m,plugin),/routing/);
-  assert.throws(()=>validateSkillInterface(native.replace("$"+route,other),route),/own skill/);
+ assert.deepEqual(ui.capabilities,["Read","Write"]);
+ const prompts=ui.defaultPrompt;
+ for(const skill of skills){
+  const route=plugin+":"+skill;
+  const native=read("plugins/spe-framework/skills/"+skill+"/agents/openai.yaml");
+  assert.equal(validateSkillInterface(native,route).policy.allow_implicit_invocation,false);
+  assert.throws(()=>validateSkillInterface(native.replace("allow_implicit_invocation: false","allow_implicit_invocation: true"),route),/explicit invocation/);
+  ui.defaultPrompt=prompts.filter(prompt=>!prompt.includes("$"+route));
+  assert.throws(()=>validateManifest(m,plugin),/every public skill/);
+  for(const other of ["$"+route+"-extra","$spe-framework:execute-task","$explain-kit:concept"]){
+   ui.defaultPrompt=[other];
+   assert.throws(()=>validateManifest(m,plugin),/routing/);
+   assert.throws(()=>validateSkillInterface(native.replace("$"+route,other),route),/own skill/);
+  }
  }
 });
 function repositoryFixture(t){

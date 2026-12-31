@@ -25,6 +25,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { verifySpeArtifact } from "../scripts/verify-spe-artifact.mjs";
 import { RUNTIME_PLUGINS } from "../scripts/validate-portable.mjs";
 
 const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -194,13 +195,20 @@ test("no CHANGELOG has a heading that only looks like a section heading", () => 
   }
 });
 
-test("every CHANGELOG section heading has the exact shape run-release.mjs greps for", () => {
+test("release headings are dated except the two exact upstream SPE headings in the pinned artifact", () => {
   for (const rel of CHANGELOGS) {
     for (const s of parseChangelog(read(rel)).sections) {
       if (s.label === "Unreleased") {
         assert.equal(s.heading.trim(), "## [Unreleased]", `${rel}:${s.line}: malformed Unreleased heading`);
       } else {
         assert.ok(isReleaseLabel(s.label), `${rel}:${s.line}: label must be [Unreleased] or [X.Y.Z], got "${s.label}"`);
+        // The Marketplace release reads only the root CHANGELOG. SPE ships these
+        // headings without dates. Verify the whole upstream package before accepting them.
+        if (rel === "plugins/spe-framework/CHANGELOG.md" && ["0.4.0", "0.3.1"].includes(s.label)) {
+          verifySpeArtifact(path.join(repoRoot, "plugins/spe-framework"));
+          assert.equal(s.heading, "## [" + s.label + "]");
+          continue;
+        }
         assert.match(
           s.heading,
           RELEASED_HEADING,

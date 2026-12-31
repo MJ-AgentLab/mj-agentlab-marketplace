@@ -2,9 +2,16 @@
 
 <img src="assets/brand/marketplace/logo.svg" width="128" height="128" alt="MJ AgentLab Marketplace — MJ letters with connected modules">
 
-![Version](https://img.shields.io/badge/version-8.4.0-blue)
+![Version](https://img.shields.io/badge/version-8.5.0-blue)
 
-**Marketplace 8.4.0 候选** · [SPE Framework 0.3.1](plugins/spe-framework/README.md) 来自 [SPE v0.3.1](https://github.com/MJ-AgentLab/spe-framework/releases/tag/v0.3.1) 对应的独立插件制品。首次使用前，按包内说明用独立回执和同版验证器核对安装副本。需要 Node.js 22。市场发行进度见 [#310](https://github.com/MJ-AgentLab/mj-agentlab-marketplace/issues/310)。
+**Marketplace 8.5.0 候选** · [SPE Framework 0.4.0](plugins/spe-framework/README.md) 来自 [SPE v0.4.0 正式制品](https://github.com/MJ-AgentLab/spe-framework/releases/tag/v0.4.0)。下方公开安装命令仍固定已发布版。候选只在隔离环境按准确提交验证。
+
+使用 0.4.0 前，从已核实的市场提交取[包外回执](plans/MPU-spe-update/evidence/sources/spc-receipt.json)，从[上游固定提交](https://github.com/MJ-AgentLab/spe-framework/blob/6ceba3ec9ffdd81cbd6f0dee8901ee53d2bf59ae/supporting-library/automation/verify-spe-plugin.mjs)取独立验证器。保留原始字节，按包内 README 用 Node.js 22 核对实际安装路径、八字段和上游公布的双摘要。取件或核验失败即停止。
+
+| 文件 | SHA-256 |
+|---|---|
+| spc-receipt.json | `198edfa74592a154d6ba3fb0cb607b267c94b4bd86fdde8208fd8d390c2c8c9d` |
+| verify-spe-plugin.mjs | `4f5677b729ff33c12929e6f1bec0be6e2d515b8bf219e0193eafa5709de7b4dd` |
 
 面向 ChatGPT 桌面端与 Codex 本地环境（CLI验收基线0.147.0）的插件市场，无需MCP服务。[Marketplace v8.3.5](https://github.com/MJ-AgentLab/mj-agentlab-marketplace/releases/tag/v8.3.5)已于2026-10-21经#303合入main并自动公开，发行时main/tag/Release同为8e90f560839eefd733ff47a9c7bb807c55b9387d。HTML Guide Kit0.1.40修复Windows自有浏览器进程回收；Communication Kit0.1.1正式发布新显示名和英文简介，标识与显式入口保持。五包八技能/五显式保持，实际main与真实tag资源树同已验候选，按Owner授权复用未变验收；发布身份核验与既有安装/Python运行分开记录。实际bypass/批准NOT_MET、历史FAIL、延期与Owner接受分别保留，见[8.3.5发布记录](docs/runbook/[RUNBOOK]_Marketplace_8_3_5_Release_Readiness.md)。
 
@@ -19,26 +26,27 @@
 | **learning-evidence-kit / pop-quiz、learning-record-check** | 显式诊断并移交完整记录，保留本机原件；分开核验指定记录有效性与任务应用，按授权共享 | 0.1.0，已随市场 v8.2.0 发布 |
 | **html-guide-kit / guide、site** | guide新建聊天指南；site按设计共识制作学习网页，按约定本地交付或Sites发布 | 0.1.40，已随市场v8.3.5发布；guide运行字节和已知限制保留 |
 | **communication-kit / communicate** | 显式调用，沟通、编写与保义改写；关键缺口先问并等待，交付成稿和关键提示 | 0.1.1，已随市场v8.3.5发布；显示名为Communication Kit |
-| **spe-framework / bootstrap-project** | 显式调用 `$spe-framework:bootstrap-project`，在已关联的项目中起草或接续项目定义，经审定和授权后再初始化 | 0.3.1，随市场 8.4.0 候选验证 |
+| **spe-framework / bootstrap-project、project-adoption** | 新项目显式调用 `$spe-framework:bootstrap-project` 起草或接续项目定义，已有项目用 `$spe-framework:project-adoption` 预览采用差异。写入另核授权 | 0.4.0，随市场 8.5.0 候选验证 |
 
 历史 [Marketplace v8.1.1](https://github.com/MJ-AgentLab/mj-agentlab-marketplace/releases/tag/v8.1.1) 于 2026-10-10 随 #205 合入 main 自动发布，该历史版本包含 Understanding Kit 0.1.2 / pop-quiz，采用 A 仓库主标和 D 插件图标。该次发布后的四种隔离安装、图标内容比较与实际 Python 校验通过；Owner 截图、两端完整客户端记录缺项及未提供的 GitHub 独立批准见 [8.1.1 发布记录](docs/runbook/[RUNBOOK]_Marketplace_8_1_1_Release_Readiness.md)。这些历史结果不证明新候选的客户端或窗口通过。
 
 ### Codex
 
-下列命令固定在已发布的 8.3.5，仅安装原有五包。8.4.0 正式上线后，从已注册的市场刷新并选择 SPE Framework。核验来源后可输入 `$spe-framework:bootstrap-project 请先梳理项目目标和验收条件，给我预览，暂不初始化。`
+下列命令固定已发布的 [v8.4.0](https://github.com/MJ-AgentLab/mj-agentlab-marketplace/releases/tag/v8.4.0)，含 SPE 0.3.1。该版本仅支持 bootstrap-project，须使用[该版核验材料](https://github.com/MJ-AgentLab/mj-agentlab-marketplace/blob/v8.4.0/plugins/spe-framework/README.md)。
 
 ~~~text
-codex plugin marketplace add MJ-AgentLab/mj-agentlab-marketplace --ref v8.3.5
+codex plugin marketplace add MJ-AgentLab/mj-agentlab-marketplace --ref v8.4.0
 codex plugin add diagram-kit@mj-agentlab-marketplace
 codex plugin add learning-evidence-kit@mj-agentlab-marketplace
 codex plugin add explain-kit@mj-agentlab-marketplace
 codex plugin add communication-kit@mj-agentlab-marketplace
 codex plugin add html-guide-kit@mj-agentlab-marketplace
+codex plugin add spe-framework@mj-agentlab-marketplace
 codex plugin list --json
 codex debug prompt-input '$diagram-kit:arch-diagram'
 ~~~
 
-上面固定已发布的五插件集合，各插件可按需独立安装。调用 `$diagram-kit:arch-diagram` 或请求“给这个仓库画架构图”；Communication 和 HTML 使用下文的显式入口。开发测试使用独立候选目录或精确 SHA；历史上，远端 develop 在 #241 合并后恢复原 head32e32c5，当时的同步记录见[8.3.0 账本](docs/runbook/[RUNBOOK]_Marketplace_8_3_0_Release_Readiness.md)。
+上面固定已发布的六插件集合，各插件可按需独立安装。调用 `$diagram-kit:arch-diagram` 或请求“给这个仓库画架构图”；Communication 和 HTML 使用下文的显式入口。开发测试使用独立候选目录或精确 SHA；历史上，远端 develop 在 #241 合并后恢复原 head32e32c5，当时的同步记录见[8.3.0 账本](docs/runbook/[RUNBOOK]_Marketplace_8_3_0_Release_Readiness.md)。
 
 ~~~text
 codex plugin marketplace add MJ-AgentLab/mj-agentlab-marketplace --ref ae2754dbae2a9acaedf6965ecc4a7b3df7dadd64
@@ -56,13 +64,13 @@ codex plugin list --json
 
 安装后显式调用 `$html-guide-kit:guide` 并提供文档或明确对话快照。先获得 2–3 套读者、任务和理解问题选项；明确选择或修改确认后才编排。输出为聊天指南文本，篇幅按材料调整。技能能力 Read，不制作 HTML、代码或文件，不提供具体制作工具操作说明；只新建指南，既有指南修订、方案比较和 HTML 审查另属范围。使用方法见 [指南](docs/guide/[GUIDE]_HTML_Guide_Kit.md)。
 
-上面的v8.3.5安装包含HTML Guide Kit0.1.40。guide四份运行资源保持0.1.36原字节，已知失败与未覆盖客户端结果仍保留，见下方验收边界；正式公开和真实入口资格分别记录。
+上面的v8.4.0安装包含HTML Guide Kit0.1.40。guide四份运行资源保持0.1.36原字节，已知失败与未覆盖客户端结果仍保留，见下方验收边界；正式公开和真实入口资格分别记录。
 
 HTML0.1.37已随Marketplace8.3.2公开，增加显式 `$html-guide-kit:site`：从材料、读者/任务和理解目标出发，用包内方法、主题和工具制作中文学习网页，再按当前 Sites 流程发布。guide 四份运行资源保持原字节；候选安装、真实 Sites 交付、受保护合并、插件公开和 Owner 体检分别记录，见[使用指南](docs/guide/[GUIDE]_HTML_Learning_Artifact.md)及[任务 #274](plans/274-html-learning-artifact/INDEX.md)。该公开标签包含site；实际合入、公开与发布后验证见[8.3.2 账本](docs/runbook/[RUNBOOK]_Marketplace_8_3_2_Release_Readiness.md)。
 
 ### ChatGPT desktop
 
-在repo marketplace中核对实际标签v8.3.5与插件版本；索引包含上列五包。既有桌面端安装、发现和实际调用证据按其原来源和客户端身份登记，没有执行新的发布后界面验收。代理执行可用自动化；能力限制和延期入口据实记录，CLI 发现不替代桌面或窗口证据。
+在repo marketplace中核对实际标签v8.4.0与插件版本，索引包含上列六包。既有桌面端安装、发现和实际调用证据按其原来源和客户端身份登记，没有执行新的发布后界面验收。代理执行可用自动化；能力限制和延期入口据实记录，CLI 发现不替代桌面或窗口证据。
 
 ### Learning Evidence Kit
 
@@ -90,11 +98,11 @@ main 是唯一集成主线。短期任务分支向 main 提 PR，公开首推前
 
 维护者从[项目定义](docs/PROJECT.md)了解当前范围，从[工程宪法](docs/CONSTITUTION.md)查决策责任。任务材料和规范见[文档索引](docs/INDEX.md)。
 
-README badge 跟随当前 checkout 的 VERSION。默认安装固定已核验的 v8.3.5，见[8.3.5 账本](docs/runbook/[RUNBOOK]_Marketplace_8_3_5_Release_Readiness.md)。#305 同步与 #306 的 develop 预升记录见[MGA 实查](plans/MGA-marketplace-governance-alignment/PLAN.md)。8.3.6 仅为历史预升，未发布。普通 PR 保持 VERSION，发布后不再预升。
+README badge 跟随当前 checkout 的 VERSION。默认安装固定已发布的 [v8.4.0](https://github.com/MJ-AgentLab/mj-agentlab-marketplace/releases/tag/v8.4.0)。#305 同步与 #306 的 develop 预升记录见[MGA 实查](plans/MGA-marketplace-governance-alignment/PLAN.md)。8.3.6 仅为历史预升，未发布。普通 PR 保持 VERSION，发布后不再预升。
 
 历史 Learning [8.2.0 Release](https://github.com/MJ-AgentLab/mj-agentlab-marketplace/releases/tag/v8.2.0) 于 2026-10-13 发布。#241 已将完整五包作为 v8.3.0 公开，Diagram 0.3.1、Learning Evidence 0.1.0、Explain 0.1.1、Communication 0.1.0、HTML 0.1.36 均保持实际版本。当时的同步与未发布补丁预升采用独立 PR 和实际门禁，见[8.3.0 账本](docs/runbook/[RUNBOOK]_Marketplace_8_3_0_Release_Readiness.md)。共用 Learning 脚本归属安装包，不依赖仓库过渡路径。
 
-20 个开发技能位于 .agents/skills；当前开发候选公开技能为 arch-diagram、pop-quiz、learning-record-check、glossary、concept、guide、site 和 communicate。pop-quiz、learning-record-check、guide、site 与 communicate 为显式入口；全量普通发现预期为三个技能，原生清单为八个；Communication 独装普通发现为零、原生清单为一个。十三组合安装、包内资源字节核对、实际 Python 回归与无 MCP 检查的执行结果单独记录。
+开发技能 20 项，仅在仓内发现。候选全装原生清单共 10 项。arch-diagram、glossary、concept 支持普通发现。pop-quiz、learning-record-check、guide、site、communicate、bootstrap-project、project-adoption 需要显式调用。15 种安装组合、实际 Python 与客户端调用分别取证。
 
 [Epic #222](https://github.com/MJ-AgentLab/mj-agentlab-marketplace/issues/222) 管理 Communication PR1–PR5。PR1–PR4 已交付，原四包 PR5 #237 关闭且未合并，由实际五包发布 #241 替代。发布身份与上线后安装已核实；历史规则审计 bypass 与空 reviews、限定客户端覆盖和后续维护分别记录。项目指令见 [AGENTS.md](AGENTS.md)，规范和历史见 [文档索引](docs/INDEX.md)，贡献见 [CONTRIBUTING.md](CONTRIBUTING.md)。代理运行 npm ci、npm run validate、npm test、npm run check:baseline-tools 和 npm run smoke:codex。历史批准缺项保留，正式发行另按[发布操作](docs/runbook/[RUNBOOK]_Release_Operations.md)核验。
 

@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "spe-framework",
-  "version": "0.3.1",
-  "description": "在已关联的目标项目中起草或接续 PROJECT，经审定后按所选工程配置初始化。",
+  "version": "0.4.0",
+  "description": "起草项目定义，预览已有项目的 SPE 能力差异。",
   "author": {
     "name": "MJ-AgentLab"
   },
@@ -12,14 +12,15 @@
   "keywords": [
     "spe",
     "project",
-    "bootstrap"
+    "bootstrap",
+    "adoption"
   ],
   "extensions": {
     "com.openai": {
       "interface": {
         "displayName": "SPE Framework",
-        "shortDescription": "根据已有规划起草或接续项目定义，经你审定后再初始化工程。",
-        "longDescription": "在已关联的项目中读取已有规划和项目定义，只追问缺项与冲突。先预览目标、交付范围和验收条件，经你审定并授权后，再按选定的 Git 布局和协作方式初始化或接续工程。",
+        "shortDescription": "预览新项目初始化或存量项目能力采用。",
+        "longDescription": "新项目起草或接续项目定义。已有项目按能力核对当前版本和证据，区分首次接入与增量采用。审定前只读，写入需另获授权。",
         "logo": "./assets/icon.png",
         "composerIcon": "./assets/icon.png",
         "developerName": "MJ-AgentLab",
@@ -29,7 +30,8 @@
           "Write"
         ],
         "defaultPrompt": [
-          "$spe-framework:bootstrap-project 请核对当前项目和已有规划，只追问缺项及冲突，先给我审定项目定义和验收条件。"
+          "$spe-framework:bootstrap-project 请核对当前项目和已有规划，只追问缺项及冲突，先给我审定项目定义和验收条件。",
+          "$spe-framework:project-adoption 只读核实已有项目的能力版本、范围与证据，先给出差异预览。"
         ]
       }
     }
