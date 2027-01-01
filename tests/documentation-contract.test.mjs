@@ -195,7 +195,7 @@ test("no CHANGELOG has a heading that only looks like a section heading", () => 
   }
 });
 
-test("release headings are dated except the two exact upstream SPE headings in the pinned artifact", () => {
+test("release headings are dated except the three exact upstream SPE headings in the pinned artifact", () => {
   for (const rel of CHANGELOGS) {
     for (const s of parseChangelog(read(rel)).sections) {
       if (s.label === "Unreleased") {
@@ -204,7 +204,7 @@ test("release headings are dated except the two exact upstream SPE headings in t
         assert.ok(isReleaseLabel(s.label), `${rel}:${s.line}: label must be [Unreleased] or [X.Y.Z], got "${s.label}"`);
         // The Marketplace release reads only the root CHANGELOG. SPE ships these
         // headings without dates. Verify the whole upstream package before accepting them.
-        if (rel === "plugins/spe-framework/CHANGELOG.md" && ["0.4.0", "0.3.1"].includes(s.label)) {
+        if (rel === "plugins/spe-framework/CHANGELOG.md" && ["0.5.0", "0.4.0", "0.3.1"].includes(s.label)) {
           verifySpeArtifact(path.join(repoRoot, "plugins/spe-framework"));
           assert.equal(s.heading, "## [" + s.label + "]");
           continue;

@@ -3,6 +3,12 @@
 格式基于 [Keep a Changelog](https://keepachangelog.com/zh-CN/)，
 版本号遵循 [语义化版本](https://semver.org/lang/zh-CN/)。
 
+## [8.6.0] - 2027-01-01
+
+### Changed
+
+- Marketplace 8.6.0 中的 [SPE Framework 0.5.0](https://github.com/MJ-AgentLab/spe-framework/releases/tag/v0.5.0) 支持跨工作树复用项目本地配置。新项目用 `$spe-framework:bootstrap-project` 按需核对配置归属和引用。已有项目用 `$spe-framework:project-adoption` 预览差异，位置、使用方或权限变化时复核条件。预览不迁移配置，也不读取秘密值。
+
 ## [8.5.0] - 2026-12-31
 
 ### Added
