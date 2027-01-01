@@ -2,9 +2,9 @@
 
 ## 项目上下文
 
-[MPU](plans/MPU-spe-update/INTENT.md) 8.5.0 候选。SPE 0.4.0 仅显式提供 bootstrap-project、project-adoption。先以包外回执核副本，禁重建或修包。发行与正式安装另授权。
+[MPU-02](plans/MPU02-spe-update/INTENT.md) 8.6.0 候选。SPE 0.5.0 仅显式提供 bootstrap-project、project-adoption。按包外回执核对实际缓存及本地配置差异预览，禁重建或修包。发行与正式安装另授权。
 
-先读[项目](docs/PROJECT.md)、[宪法](docs/CONSTITUTION.md)、[索引](docs/INDEX.md)。仅 main 集成。远端 develop 已移除，不合回、不预升。v8.4.0 已公开。保留 [8.3.5 发行记录](docs/runbook/[RUNBOOK]_Marketplace_8_3_5_Release_Readiness.md)，8.3.6 仅历史预升。
+先读[项目](docs/PROJECT.md)、[宪法](docs/CONSTITUTION.md)、[索引](docs/INDEX.md)。仅 main 集成。远端 develop 已移除，不合回、不预升。v8.5.0 已公开。保留 [8.3.5 发行记录](docs/runbook/[RUNBOOK]_Marketplace_8_3_5_Release_Readiness.md)，8.3.6 仅历史预升。
 
 manifest 的公开示例按[插件契约](docs/spec/[SPEC]_Plugin_Json_Schema.md)保留完整路由，最多三条，各原值不超过 128 个 Unicode scalar values；严格校验防止客户端忽略超长示例而丢失公开入口，不依赖空白归一化。
 

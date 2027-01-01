@@ -56,7 +56,7 @@ Refs: TASK-42
 
 新规则默认从获接受并生效的版本开始适用。采用项目确认升级时，记录生效提交、适用任务、提交范围和例外。按固定的基线与候选列出本次新增的任务提交，区分已有历史、同步带入的提交与本次工作。跨越生效点的在途任务沿用已确认约定，提前切换需明确过渡决定。按适用版本报告违规项，边界不明时先核实，保留历史 `feature:` 提交、旧分支和已有 Issue、PR 的原名。平台生成的合并提交及必要的同步合并按项目明示的例外处理。
 
-SPE 自身继续按[项目协作约定](https://github.com/MJ-AgentLab/spe-framework/blob/6ceba3ec9ffdd81cbd6f0dee8901ee53d2bf59ae/docs/PROJECT.md#6-本项目的协作约定)使用单主线和 merge commit。新提交约定正式接受生效前，任务提交仍与分支同类型，沿用[现行命名约定](https://github.com/MJ-AgentLab/spe-framework/blob/6ceba3ec9ffdd81cbd6f0dee8901ee53d2bf59ae/docs/PROJECT.md#命名约定)。前表演示升级后的用法。当前 SPE 的 PR 命名检查没有逐条检查提交，仍需审查实际提交记录。
+SPE 自身继续按[项目协作约定](https://github.com/MJ-AgentLab/spe-framework/blob/7201d0f38d2eacc6b3a21d1f2a051ab8ec7a729b/docs/PROJECT.md#6-本项目的协作约定)使用单主线和 merge commit。新提交约定正式接受生效前，任务提交仍与分支同类型，沿用[现行命名约定](https://github.com/MJ-AgentLab/spe-framework/blob/7201d0f38d2eacc6b3a21d1f2a051ab8ec7a729b/docs/PROJECT.md#命名约定)。前表演示升级后的用法。当前 SPE 的 PR 命名检查没有逐条检查提交，仍需审查实际提交记录。
 
 ## 3. 同步与共享写入
 
