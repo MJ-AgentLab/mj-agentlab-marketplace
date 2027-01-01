@@ -4,9 +4,9 @@ scope: marketplace
 summary: "Canonical and working layers, reusable task documents, history and A6"
 owner: marketplace-maintainers
 created: 2026-10-09
-updated: 2026-12-31
+updated: 2027-01-01
 state: active
-version: v3.6
+version: v3.7
 layer: canonical
 supersedes:
   - ../archive/[DEPRECATED]_[STANDARD]_Documentation_Framework_v2.0.md
@@ -16,7 +16,7 @@ supersedes:
 
 ## Scope, layers and formats
 
-本次依据 [SPE 文档管理标准](https://github.com/MJ-AgentLab/spe-framework/blob/35d49be572eda3f496e04ee84fb327c4c2b9c323/standards/documentation/README.md)接入项目正本和新任务格式。适用范围见 [PROJECT](../PROJECT.md)，决策与修订权见 [CONSTITUTION](../CONSTITUTION.md)。沿用[原任务分层 ADR](../adr/[ADR]_Task_Documentation_Layers_And_Delivery.md)中的分层、来源与证据要求。两种格式并行，不回填历史或改变保护、审批和发行机制。
+MGA 依据 [SPE 文档管理标准](https://github.com/MJ-AgentLab/spe-framework/blob/35d49be572eda3f496e04ee84fb327c4c2b9c323/standards/documentation/README.md)接入项目正本和新任务格式。适用范围见 [PROJECT](../PROJECT.md)，决策与修订权见 [CONSTITUTION](../CONSTITUTION.md)。沿用[原任务分层 ADR](../adr/[ADR]_Task_Documentation_Layers_And_Delivery.md)中的分层、来源与证据要求。两种格式并行，不回填历史或改变保护、审批和发行机制。
 
 | 维度 | 含义 | 判定 |
 |---|---|---|
@@ -36,6 +36,8 @@ docs 普通文档及原制任务文档必需 `type/scope/summary/owner/created/u
 ## 选择任务入口
 
 简单且一次交付的工作用 Issue 记录原意、成功条件、行动、验证、结果和必要决定。跨会话、多阶段或复杂工作先查既有身份。已有任务复用原路径和格式，后建 Issue 只追加关联，禁止另建第二目录。实时进度归主跟踪项。工作文档标明草稿、执行中或已完成，只有本计划覆盖条件和证据均满足才能标完成。
+
+接收新需求或实质变更时，从 PROJECT 核对责任、实际消费者、使用条件与已有保障。在 Issue 或 INTENT 说明变化、排除项、影响、依赖、可核实的成功条件和证据。沿任务能找到交付版本与验证结果，沿成果能查回任务及接受依据。范围内的小修沿原记录接续。改变项目责任或能力边界时，由 Owner 审定后定向修订 PROJECT。
 
 ### 新工作
 
@@ -80,6 +82,14 @@ PLAN 保存范围/非目标、原意/接受来源、完整接受基线、顺序/
 
 混合 RUNBOOK 先用入口定位章节，按有界范围迁移，不强制整份分类或批量重排。兼容通过不代表改造全部完成。Communication 原计划与 provenance 现由[任务入口](../../plans/222-communication-kit/INDEX.md)导航，固定 Git 身份和同字节快照保留；根 plan/ 路径及其当前兼容已撤除，不再新增旧路径 alias、回退或豁免。冻结 HTML 来源和其他历史兼容范围保持，不把来源记录中的历史字符串当作当前依赖。
 
+### 按能力维护采用依据
+
+[PROJECT 的能力采用清单](../PROJECT.md#能力采用清单)是唯一登记。初核与差异预览留在原任务。按稳定能力名区分正式目标与现行来源，记录仓库、完整提交和有据可查的版本，列明消费者、实际入口、裁剪、依赖、状态、限制及可取回的同版审验与接受依据。自有实现按本仓来源记录。没有已验值的只列计划或待核缺口，不能从插件安装、预览、单次试用或关单推定采用。
+
+接续先核原件。来源、范围和适用条件均未变且验证仍覆盖时直接复用。配置、消费者、权限或风险变化时，即使版本相同也复核受影响项。提交生成后在原任务绑定准确候选，独立审查和验收通过、Main 核收、Owner 接受后才按项更新生效值，合入后核对实际提交。未验或失败保留旧值与待办，实际受损则明确不可用范围和恢复点。
+
+[MPA](../../plans/MPA-engineering-adoption/INTENT.md) 仅为新材料约定适用条件，现役正本按差异原位校准，历史零迁移。旧任务、独立原意、冻结来源及已封存证据沿原路径、原回执和对应版本工具取回，不补造批次、重封或回填。活动依赖无法取回时先核来源、权限与指针，能修指针就只修指针。仍不可读时停用受影响项，记录影响与恢复依据。迁移另核授权。
+
 ## Historical preservation
 
 替换/退役前先保存历史正文、版本和来源，归档放 docs/archive 扁平目录；只修复移动造成的链接，已删除资源指向精确历史 Git 提交。保留旧 CHANGELOG 披露和发布资产。归档含 archived、replaced-by 与 banner，后继用 supersedes 建立关系；无后继说明原因。历史 ADR 可留原路径并说明范围。
@@ -89,6 +99,12 @@ PLAN 保存范围/非目标、原意/接受来源、完整接受基线、顺序/
 ## §2.7 A6 synchronization
 
 根 AGENTS.md 是摘要、执行原则及按需读取规范入口。PR 触及 scripts/check-a6.mjs 的 isA6Trigger 所定义路径时，同 PR 更新相关摘要/指针；运行版本/技能清单以权威文件为准。触发覆盖 STANDARD、VERSION、市场索引、manifest、公开技能/UI、.agents/skills 和发布关键脚本，过渡旧路径继续检测退役/删除。
+
+### 首读与临时指令退出
+
+从实际生效的根 [AGENTS](../../AGENTS.md) 逐项复读项目与宪法、索引、工作记录、已采用的工程资产入口、规范与技能。第五类直达 PROJECT 内同一清单，再核执行入口和检查器。保留手写约定及各目录、对象的有效限制，权限另据真实授权。资产仅给安全引用。
+
+一次性安排留在原任务。确需首读时，在适用层级简记对象、范围、有效条件或期限、原依据及退出条件。接手、变更与收尾回查原决定和证据。撤回、到期、取消或越界即停相应动作，依据缺失或冲突则暂停并保留待核指引。确认条件已结束、原证据可读且无在途依赖，才移除失效指令或改成中性指针。有依赖时保留必要指路和仍有效的限制，标明停用部分。不得按 Work ID 或关单状态批量删除。
 
 ## §4.3.1 A6 / Check
 

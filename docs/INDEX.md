@@ -6,7 +6,7 @@ owner: marketplace-maintainers
 created: 2026-10-09
 updated: 2027-01-01
 state: active
-version: v2.126
+version: v2.127
 layer: canonical
 ---
 
@@ -17,18 +17,20 @@ layer: canonical
 | 要查的内容 | 入口与维护责任 |
 |---|---|
 | 安装、公开能力及版本 | 产品维护者更新 [README](../README.md) 与 [CHANGELOG](../CHANGELOG.md)，术语见 [GLOSSARY](../GLOSSARY.md) |
-| MPU-02｜市场 8.6.0 候选 | [原意](../plans/MPU02-spe-update/INTENT.md) · [方案](../plans/MPU02-spe-update/DESIGN.md) · [计划](../plans/MPU02-spe-update/PLAN.md) · [SPE 0.5.0 核验](../plugins/spe-framework/README.md) |
+| MPA｜工程能力增量采用 | [唯一能力采用清单](PROJECT.md#能力采用清单) · [原意](../plans/MPA-engineering-adoption/INTENT.md) · [方案](../plans/MPA-engineering-adoption/DESIGN.md) · [计划](../plans/MPA-engineering-adoption/PLAN.md) · [跟踪 #318](https://github.com/MJ-AgentLab/mj-agentlab-marketplace/issues/318) |
+| MPU-02｜[市场 v8.6.0 已发布](https://github.com/MJ-AgentLab/mj-agentlab-marketplace/releases/tag/v8.6.0) | [原意](../plans/MPU02-spe-update/INTENT.md) · [方案](../plans/MPU02-spe-update/DESIGN.md) · [计划](../plans/MPU02-spe-update/PLAN.md) · [SPE 0.5.0 核验](../plugins/spe-framework/README.md) · [包外回执](../plans/MPU02-spe-update/evidence/sources/spc-receipt.json) |
+| 现役六包十技能 | [市场登记](spec/[SPEC]_Marketplace_Json_Schema.md) · [根清单与七项显式策略](spec/[SPEC]_Plugin_Json_Schema.md#现役清单与调用策略) · [升级指南](guide/[GUIDE]_ChatGPT_Codex_Upgrade.md) |
 | MPU｜市场 8.5.0 | [原意](../plans/MPU-spe-update/INTENT.md) · [方案](../plans/MPU-spe-update/DESIGN.md) · [计划](../plans/MPU-spe-update/PLAN.md) · [SPE 0.4.0 使用与核验](https://github.com/MJ-AgentLab/mj-agentlab-marketplace/blob/v8.5.0/plugins/spe-framework/README.md) |
 | SPD｜市场 8.4.0 | [跟踪 #310](https://github.com/MJ-AgentLab/mj-agentlab-marketplace/issues/310) · [SPE 0.3.1 使用与核验](https://github.com/MJ-AgentLab/mj-agentlab-marketplace/blob/v8.4.0/plugins/spe-framework/README.md) · [上游版本与正式制品摘要](https://github.com/MJ-AgentLab/spe-framework/releases/tag/v0.3.1) |
 | 本期需求、工程原则 | Owner 决定，维护者原位更新 [PROJECT](PROJECT.md) 和 [CONSTITUTION](CONSTITUTION.md)。主线和分支保护见[执行规范](rule/[STANDARD]_AI_Engineering_Execution_HITL_Prompt.md#epic-and-pull-requests) |
 | 工作区与领域规则 | 工程维护者维护 [AGENTS](../AGENTS.md)、[贡献入口](../CONTRIBUTING.md)和[文档框架](rule/[STANDARD]_Documentation_Framework.md)。各领域以对应规范和实际配置为准 |
 | 新工作 | 执行人按[三份工作文档模板](_templates/TEMPLATE_WORK.md)登记复杂任务。小任务用 Issue。进度和决定据真实任务记录 |
-| 个人项目合并与发布 | [MRG 需求](../plans/MRG-merge-governance/INTENT.md) · [方案](../plans/MRG-merge-governance/DESIGN.md) · [计划](../plans/MRG-merge-governance/PLAN.md) · [主线门禁](rule/[STANDARD]_AI_Engineering_Execution_HITL_Prompt.md#epic-and-pull-requests) · [发布操作](runbook/[RUNBOOK]_Release_Operations.md) |
-| 单主线治理 | [MGA 原意](../plans/MGA-marketplace-governance-alignment/INTENT.md) · [审定方案](../plans/MGA-marketplace-governance-alignment/DESIGN.md) · [计划与实查](../plans/MGA-marketplace-governance-alignment/PLAN.md) · [#307](https://github.com/MJ-AgentLab/mj-agentlab-marketplace/issues/307) |
+| 个人项目合并与发布 | [MRG 需求](../plans/MRG-merge-governance/INTENT.md) · [方案](../plans/MRG-merge-governance/DESIGN.md) · [计划](../plans/MRG-merge-governance/PLAN.md) · [#312 最终验收](https://github.com/MJ-AgentLab/mj-agentlab-marketplace/issues/312#issuecomment-8199773831) · [主线门禁](rule/[STANDARD]_AI_Engineering_Execution_HITL_Prompt.md#epic-and-pull-requests) · [发布操作](runbook/[RUNBOOK]_Release_Operations.md) |
+| 单主线治理 | [MGA 原意](../plans/MGA-marketplace-governance-alignment/INTENT.md) · [审定方案](../plans/MGA-marketplace-governance-alignment/DESIGN.md) · [计划与实查](../plans/MGA-marketplace-governance-alignment/PLAN.md) · [跟踪 #307](https://github.com/MJ-AgentLab/mj-agentlab-marketplace/issues/307) · [收尾依据](PROJECT.md#已交付范围与原依据) |
 
 ## Current8.3.5 publication and continuation
 
-本节及下方各批次保留当时的版本与审批口径。MRG 核定的 [v8.4.0 公开基线](PROJECT.md)和现行合并、发布规则见上表。
+本节及下方各批次保留当时的版本与审批口径。MRG 核定的 [v8.4.0 公开基线](https://github.com/MJ-AgentLab/mj-agentlab-marketplace/releases/tag/v8.4.0) 属于历史。现行版本与合并、发布规则见[首读导航](#从这里开始)。
 
 2026-10-21（Asia/Taipei）：[#303](https://github.com/MJ-AgentLab/mj-agentlab-marketplace/pull/303)已合入main，Marketplace8.3.5/HTML0.1.40/Communication0.1.1已真实公开；实际身份、资源复用与批准NOT_MET见[835账本当前结果](runbook/[RUNBOOK]_Marketplace_8_3_5_Release_Readiness.md#actual-pr303-publication-and-continuation)及[274唯一任务](../plans/274-html-learning-artifact/INDEX.md#actual-pr303-publication-and-continuation)。独立actualmain/tag闭包已取得PASS_LIMITED_IDENTITY_AND_REUSED_ACCEPTANCE（资源身份与既有验收复用），原.37限定接受、延期、NOT_MEASURED和完整计划OPEN保持。
 
@@ -42,7 +44,7 @@ layer: canonical
 
 ## 工程任务与文档分层
 
-2026-12-28 按主 Issue 与后续决定核对六个原制目录。沿 INDEX 查来源清单，按 PLAN 核范围，按 REPORT 查当时结果。目录、原文与证据原位保留。后续决定按所指版本接续，历史失败、未覆盖项与批准缺口仍按原记录解释。
+2026-12-28 按主 Issue 与后续决定核对六个原制目录。沿 INDEX 查来源清单，按 PLAN 核范围，按 REPORT 查当时结果。目录、原文与证据原位保留。后续决定按所指版本查证，历史失败、未覆盖项与批准缺口仍按原记录解释。
 
 ### 已完成任务的原位历史归档
 
@@ -51,16 +53,18 @@ layer: canonical
 | [HTML Guide Kit #217](https://github.com/MJ-AgentLab/mj-agentlab-marketplace/issues/217) | [INDEX](../plans/217-html-guide-kit/INDEX.md) · [PLAN](../plans/217-html-guide-kit/[PLAN]_HTML_Guide_Kit.md) · [REPORT](../plans/217-html-guide-kit/[REPORT]_HTML_Guide_Kit.md) | 0.1.36 按调整后的工程范围收尾。目录事后整理 PR1 交付链，[43 项资源回执](../plans/217-html-guide-kit/evidence/pr1-resource-verification.json)仅覆盖原清单。自检题前提缺失与使用反馈转 [#239](https://github.com/MJ-AgentLab/mj-agentlab-marketplace/issues/239)。 |
 | [任务文档分层 #257](https://github.com/MJ-AgentLab/mj-agentlab-marketplace/issues/257) | [INDEX](../plans/257-task-documentation/INDEX.md) · [PLAN](../plans/257-task-documentation/[PLAN]_Task_Documentation.md) · [REPORT](../plans/257-task-documentation/[REPORT]_Task_Documentation.md) | [Q12](../plans/257-task-documentation/evidence/sources/owner-final-acceptance-q12.json) 接受文档机制与 HTML PR1 阅读试行，按需推广。[Q13](https://github.com/MJ-AgentLab/mj-agentlab-marketplace/issues/257#issuecomment-6257443714) 接受本次收尾。#258、#262 的批准缺口保留，接受范围不含 HTML 整体产品。 |
 
-### 开放任务的原路径接续
+### 已停止的工作路线
 
-开放状态本身不表示正在实施。恢复前从原 Issue 核对当期责任、剩余范围及授权。
+下表四项于 2026-12-29 以 `CLOSED`（`not_planned`）关闭，停止原路线。旧目录仅供原位查证，历史计划和授权不自动恢复。关闭不追认修复、通过或最终接受。新问题从当前 main 另立项，按新范围核验授权。
 
-| 主任务 | 复用原目录 | 已交付或已接受 | 保留事项 |
+另见 Learning Evidence 的 [#209 关闭决定](https://github.com/MJ-AgentLab/mj-agentlab-marketplace/issues/209#issuecomment-8193002422)与 [#215 关闭决定](https://github.com/MJ-AgentLab/mj-agentlab-marketplace/issues/215#issuecomment-8193000000)。原授权仅限当时范围，延期与未测项按原记录查证。
+
+| 主任务与关闭依据 | 原始目录 | 当时交付或接受范围 | 历史限制与缺口 |
 |---|---|---|---|
-| [Communication Kit #222](https://github.com/MJ-AgentLab/mj-agentlab-marketplace/issues/222) | [INDEX](../plans/222-communication-kit/INDEX.md) · [PLAN](../plans/222-communication-kit/[PLAN]_Communication_Kit.md) · [REPORT](../plans/222-communication-kit/[REPORT]_Communication_Kit.md) | 0.1.1 随市场 8.3.5 公开。原计划及捕获记录仅供恢复。 | CLI 部分通过、客户端和窗口覆盖有限，现实效果未测。最终接受与关闭另核。 |
-| [INTENT 机制 #263](https://github.com/MJ-AgentLab/mj-agentlab-marketplace/issues/263) | [INDEX](../plans/263-intent-mechanism/INDEX.md) · [PLAN](../plans/263-intent-mechanism/[PLAN]_Intent_Mechanism.md) · [REPORT](../plans/263-intent-mechanism/[REPORT]_Intent_Mechanism.md) | #264 交付核心。[后续接受决定](https://github.com/MJ-AgentLab/mj-agentlab-marketplace/issues/263#issuecomment-6259305438)覆盖核心与文档成品，保留整理稿的草稿状态。 | 原生未答窗口持续显示延期，长期效果未测，历史批准缺口保留。 |
-| [计划路径统一 #269](https://github.com/MJ-AgentLab/mj-agentlab-marketplace/issues/269) | [INDEX](../plans/269-plans-path-unification/INDEX.md) · [PLAN](../plans/269-plans-path-unification/[PLAN]_Plans_Path_Unification.md) · [REPORT](../plans/269-plans-path-unification/[REPORT]_Plans_Path_Unification.md) | [INT-2026-002](intent/[INTENT]_INT-2026-002_Plans_Path_Unification.md) 的 B1 已接受。#270 统一目录并撤除旧路径兼容，#273 已合入收尾记录。 | 原生未答窗口持续显示延期，Owner 最终成品接受待确认。其他历史兼容范围不变。 |
-| [HTML 学习制品 #274](https://github.com/MJ-AgentLab/mj-agentlab-marketplace/issues/274) | [INDEX](../plans/274-html-learning-artifact/INDEX.md) · [PLAN](../plans/274-html-learning-artifact/[PLAN]_HTML_Learning_Artifact.md) · [REPORT](../plans/274-html-learning-artifact/[REPORT]_HTML_Learning_Artifact.md) | HTML 0.1.40 已公开，#304–306 导航、同步和预升已收尾。8.3.6 未发布。 | 0.1.37 限定接受不外推。D01 等客户端验证延期，效果未测，全计划与最终接受仍待接续。 |
+| [Communication Kit #222](https://github.com/MJ-AgentLab/mj-agentlab-marketplace/issues/222) · [关闭决定](https://github.com/MJ-AgentLab/mj-agentlab-marketplace/issues/222#issuecomment-8192997654) | [INDEX](../plans/222-communication-kit/INDEX.md) · [PLAN](../plans/222-communication-kit/[PLAN]_Communication_Kit.md) · [REPORT](../plans/222-communication-kit/[REPORT]_Communication_Kit.md) | 0.1.1 随市场 8.3.5 公开。原计划及捕获记录仅供查证。 | CLI 部分通过、客户端和窗口覆盖有限，现实效果未测。关闭不补足最终接受。 |
+| [INTENT 机制 #263](https://github.com/MJ-AgentLab/mj-agentlab-marketplace/issues/263) · [关闭决定](https://github.com/MJ-AgentLab/mj-agentlab-marketplace/issues/263#issuecomment-8192993424) | [INDEX](../plans/263-intent-mechanism/INDEX.md) · [PLAN](../plans/263-intent-mechanism/[PLAN]_Intent_Mechanism.md) · [REPORT](../plans/263-intent-mechanism/[REPORT]_Intent_Mechanism.md) | #264 交付核心。[后续接受决定](https://github.com/MJ-AgentLab/mj-agentlab-marketplace/issues/263#issuecomment-6259305438)覆盖核心与文档成品，保留整理稿的草稿状态。 | 原生未答窗口持续显示延期，长期效果未测，历史批准缺口保留。 |
+| [计划路径统一 #269](https://github.com/MJ-AgentLab/mj-agentlab-marketplace/issues/269) · [关闭决定](https://github.com/MJ-AgentLab/mj-agentlab-marketplace/issues/269#issuecomment-8192990371) | [INDEX](../plans/269-plans-path-unification/INDEX.md) · [PLAN](../plans/269-plans-path-unification/[PLAN]_Plans_Path_Unification.md) · [REPORT](../plans/269-plans-path-unification/[REPORT]_Plans_Path_Unification.md) | [INT-2026-002](intent/[INTENT]_INT-2026-002_Plans_Path_Unification.md) 的 B1 已接受。#270 统一目录并撤除旧路径兼容，#273 已合入收尾记录。 | 原生未答窗口持续显示延期，当时未确认 Owner 最终成品接受。其他历史兼容范围不变。 |
+| [HTML 学习制品 #274](https://github.com/MJ-AgentLab/mj-agentlab-marketplace/issues/274) · [关闭决定](https://github.com/MJ-AgentLab/mj-agentlab-marketplace/issues/274#issuecomment-8192987988) | [INDEX](../plans/274-html-learning-artifact/INDEX.md) · [PLAN](../plans/274-html-learning-artifact/[PLAN]_HTML_Learning_Artifact.md) · [REPORT](../plans/274-html-learning-artifact/[REPORT]_HTML_Learning_Artifact.md) | HTML 0.1.40 已公开，#304–306 导航、同步和预升已收尾。8.3.6 未发布。 | 0.1.37 限定接受不外推。D01 等客户端验证延期，效果未测，当时全计划未完成，最终接受未确认。 |
 
 ### 原制规范、模板与历史依据
 
